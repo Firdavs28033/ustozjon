@@ -1,0 +1,26 @@
+# Risk Register
+
+Scale: Likelihood (L) and Impact (I) 1–5; Score = L×I. Reviewed at every phase end.
+
+| ID | Risk | L | I | Score | Mitigation | Owner | Status |
+|---|---|---|---|---|---|---|---|
+| R-01 | Exam format changes or is misread → mock exams mislead families | 3 | 5 | 15 | Templates as data; source + verification status; UNVERIFIED label; yearly review (OD-01) | Head teacher | Open |
+| R-02 | Child personal data breach | 2 | 5 | 10 | Minimization, authz matrix, encryption, audits, pen test | Tech lead | Open |
+| R-03 | Non-compliance with Uzbek personal-data rules (localization, registration, cross-border AI processing) | 3 | 5 | 15 | Legal review before any real data; hosting decision OD-07 | Owner | Open |
+| R-04 | AI tutor gives wrong or unsafe answers to children | 3 | 5 | 15 | RAG on approved content, math verifier, safety filters, red-team suite, reporting, kill switch | AI lead | Open |
+| R-05 | AI/speech costs exceed budget | 3 | 4 | 12 | Quotas, global cap auto-pause, caching, routing, cost dashboards | Owner | Open |
+| R-06 | Uzbek-language AI/speech quality insufficient | 3 | 4 | 12 | Bake-off with native reviewers; text-first; teacher-approved explanations | AI lead | Open |
+| R-07 | Content production bottleneck (bilingual, reviewed) | 4 | 4 | 16 | Studio workflow efficiency, import tools, clear content plan (OD-12) | Owner | Open |
+| R-08 | Ranking manipulation / cheating damages trust | 3 | 3 | 9 | Rated-only rating, server timing, item exposure control, anomaly review | Tech lead | Open |
+| R-09 | Gamification drives unhealthy use | 2 | 4 | 8 | No punitive streaks, time limits, parent controls, no night notifications | Product | Open |
+| R-10 | Performance poor on low-end devices / weak networks | 3 | 4 | 12 | Budgets in CI, lite mode, SSR, lazy assets | Frontend lead | Open |
+| R-11 | Scope creep from large vision | 4 | 3 | 12 | Phased roadmap, P0–P3, approval gates | Owner | Open |
+| R-12 | Over-engineering slows delivery | 3 | 3 | 9 | Simplicity guardrails (ARCHITECTURE §9), ADRs with trade-offs | Tech lead | Open |
+| R-13 | Dependency incompatibility (newest versions) | 2 | 3 | 6 | Version policy ADR-0009, spike, pinning | Tech lead | Open |
+| R-14 | Public repository leaks secrets or sensitive plans | 3 | 4 | 12 | gitleaks, .gitignore, review before push; owner to make private (OD-19) | Owner | Open |
+| R-15 | Brand/legal risk from implying official affiliation ("Presidential Schools") | 2 | 4 | 8 | Copy review, disclaimers, legal review of naming | Owner | Open |
+| R-16 | Payment fraud / webhook forgery | 2 | 4 | 8 | Signature verification, idempotency, reconciliation | Tech lead | Open |
+| R-17 | Copyright infringement in question content | 3 | 4 | 12 | Original content policy, source/licence fields, takedown process | Head teacher | Open |
+| R-18 | Single-person dependency (owner as only reviewer/approver) | 3 | 3 | 9 | Document decisions; define backup approver | Owner | Open |
+| R-19 | Hosting provider in Uzbekistan lacks managed services → ops burden | 3 | 3 | 9 | Docker Compose simplicity, backup automation, runbooks | DevOps | Open |
+| R-20 | Mock implementations mistaken for real features | 2 | 4 | 8 | `Mock*` naming, `[MOCK]` labels, production startup guard | Tech lead | Open |
