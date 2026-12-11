@@ -40,7 +40,7 @@ erDiagram
 | `role` | code (`SUPER_ADMIN`…`STUDENT`), name_key | seeded; extensible |
 | `permission` | code (e.g. `cms.lesson.publish`) | seeded from code |
 | `role_permission`, `user_role` | — | `user_role` may be scoped: `scope_type` (`GLOBAL`,`COURSE`,`SUBJECT`), `scope_id` |
-| `student_profile` | user_id, display_name (pseudonym, moderated), avatar_config_json, birth_year (not full DOB), grade, district_id, ranking_visibility (`PUBLIC_PSEUDONYM`,`HIDDEN`) | display_name unique per platform; moderation status |
+| `student_profile` | user_id, display_name (pseudonym, moderated), first_name (optional, private, pii), avatar_config_json, birth_year (not full DOB), grade, district_id, ranking_visibility (`PUBLIC_PSEUDONYM`,`HIDDEN`) | display_name unique per platform; moderation status |
 | `parent_profile` | user_id, full_name (pii), verified_phone_at | — |
 | `parent_child_link` | parent_id, student_id, relation, status (`ACTIVE`,`PENDING_INVITE`,`REVOKED`), created_via (`CREATED_CHILD`,`GUARDIAN_INVITE`) | unique(parent_id, student_id); invite requires token + primary parent approval |
 | `consent_document` | code, version, locale, body_md, effective_at | immutable |
@@ -54,7 +54,7 @@ erDiagram
 |---|---|
 | `feature_flag` | key unique, enabled, rollout_percent, roles text[], allow_user_ids bigint[], description, owner |
 | `app_setting` | key unique, value_json, schema_json, updated_by |
-| `audit_event` | actor_id, actor_role, action, object_type, object_id, ip_hash, request_id, diff_json (PII-redacted), created_at — append-only, partitioned by month |
+| `audit_event` | actor_id, actor_role, action, object_type, object_id, ip_hash, request_id, diff_json (PII-redacted), created_at — append-only (partitioning later if volume requires) |
 | `outbox_event` | id, topic, payload_json (IDs only), status, attempts, available_at, dispatched_at |
 | `idempotency_key` | key, actor_id, endpoint, request_hash, response_json, created_at — unique(actor_id, endpoint, key), TTL cleanup |
 
@@ -129,7 +129,7 @@ erDiagram
 | `roadmap_migration` | from_version_id, to_version_id, mapping_json | explicit mapping for progress preservation |
 | `student_roadmap` | student_id, roadmap_version_id, started_at | unique(student_id, roadmap_id) |
 | `mastery_state` | student_id, competency_id, theta, mastery, evidence_count, next_review_at | unique(student_id, competency_id); keyed on stable competency IDs, so survives roadmap versions |
-| `learning_event` | student_id, kind, object_type, object_id, payload_json, occurred_at | append-only, partitioned by month |
+| `learning_event` | student_id, kind, object_type, object_id, payload_json, occurred_at | append-only |
 | `mistake_entry` | student_id, question_version_id, attempt_answer_id, status (`OPEN`,`RESOLVED`), resolved_at | — |
 | `diagnostic_session` | student_id, template_id, status, result_json | — |
 
@@ -178,7 +178,7 @@ erDiagram
 
 ## 11. Indexing and performance notes
 - Composite indexes on (`student_id`, `created_at`) for ledgers/events; partial indexes for `status = 'PUBLISHED'`.
-- `learning_event`, `audit_event`: monthly range partitions (declarative partitioning) from Phase 3/1.
+- `learning_event`, `audit_event`: designed so that monthly range partitioning can be added when measured volume justifies it (not expected before launch); start with plain tables + indexes.
 - Leaderboards read from Redis sorted sets; `leaderboard_snapshot` is the durable copy.
 - `pgvector` HNSW index on `kb_chunk.embedding` (Phase 6), only for published content.
 

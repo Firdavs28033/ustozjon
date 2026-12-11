@@ -66,6 +66,7 @@ Two frontends keep the child bundle small and allow stricter CSP and a separate 
 | NFR-04 | Student first load ≤ 250 KB JS gzip; LCP ≤ 3 s on "Slow 4G" Lighthouse profile on mid/low Android | Lighthouse CI budget |
 | NFR-05 | WCAG 2.2 AA contrast, focus, labels; reduced motion | axe-core in Playwright + manual review |
 | NFR-06 | All UI strings localized | i18n key lint: no raw strings in templates; missing-key test |
+| NFR-07 | Privacy-by-design, minimization, configurable retention | Deletion tests, retention jobs, CHILD_SAFETY review |
 | NFR-08 | RPO ≤ 24 h, RTO ≤ 4 h at launch [PROPOSED] | Restore drill in Phase 9 |
 | NFR-09 | Every list endpoint paginated (max page size 100) | API contract tests |
 

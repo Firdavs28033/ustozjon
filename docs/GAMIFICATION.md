@@ -24,7 +24,7 @@ no punitive engagement (no streak loss penalties, no "your friend passed you!" p
 | Spaced revision completed | 10 | (student, competency, review_due_date) |
 | Mock exam completed (any score) | 50 | (student, attempt) |
 | Daily mission completed | 15 | (student, mission, period_start) |
-- **Daily XP soft cap** 300 [PROPOSED] — beyond it XP still counts for levels at 0 extra rewards, preventing grinding.
+- **Daily XP cap** 300 [PROPOSED] — after the cap no further XP is awarded that day (learning still counts for mastery), which removes any incentive to grind.
 - Repeating the same easy item does not award XP again (key above).
 - Levels: `level = floor(sqrt(total_xp / 50))` [PROPOSED], purely cosmetic.
 

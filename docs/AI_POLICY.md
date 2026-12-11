@@ -71,7 +71,7 @@ chosen TTS provider returns them; otherwise a lightweight phoneme approximation.
 ## 3. Safety pipeline
 | Layer | Control |
 |---|---|
-| Access | Flag on; parent `ai_enabled`; consent recorded; account in good standing |
+| Access | Flag on; parent `ai_enabled`; consent recorded; account in good standing; **AI unavailable during rated attempts and mock exams** |
 | Quota | Per-child daily messages/minutes (parent-set ≤ platform max); per-message token cap; global daily spend cap → AI pauses with friendly message |
 | Input filter | Length limit; PII detector (phone, address, full names) → warn child and redact before sending; self-harm/abuse/sexual/violence classifier → safe response + moderation flag (no diagnosis, show trusted-adult guidance) |
 | Prompt-injection defence | System policy separated from user text; retrieved content wrapped as quoted data; model has **no tools with side effects** (cannot change grades, rewards, accounts); output schema validation; refuse "ignore previous instructions" patterns gracefully |

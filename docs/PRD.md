@@ -147,7 +147,7 @@ Full rules: [`GAMIFICATION.md`](GAMIFICATION.md).
 - **FR-142 (P2)** Server-authoritative timing, reconnect, immutable match record, idempotent rating update.
 
 ### 4.9 Educational games
-- **FR-160 (P1)** A game framework where each game is a **template** (code) plus **content/config** (Studio data). MVP templates: mental arithmetic, number patterns, memory, balance scale equations.
+- **FR-160 (P1)** A game framework where each game is a **template** (code) plus **content/config** (Studio data). Initial templates: mental arithmetic, number patterns, memory, balance scale equations.
 - **FR-161 (P2)** Geometry lab, fraction lab, logic puzzles, English vocabulary, quests, module completion challenges.
 
 ### 4.10 AI Ustozjon
