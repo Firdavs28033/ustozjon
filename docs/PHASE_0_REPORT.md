@@ -21,6 +21,11 @@ ROADMAP (phase acceptance criteria), DEPLOYMENT, PHASE_0_REPORT.
 docs/adr/: 11 ADRs + index. docs/governance/: FEATURE_INVENTORY, TRACEABILITY, RISK_REGISTER, OPEN_DECISIONS,
 EXAM_SOURCES, CROSS_REVIEW.
 
+## 3a. Design package v1 (added 2026-12-11)
+Owner's design package reviewed: tokens and layout rules adopted, six screens specified in `docs/design/UI_SCREENS.md`,
+14 conflicts and 2 accessibility issues recorded in `docs/design/DESIGN_PACKAGE_REVIEW.md`, OD-21…OD-28 added.
+Mockup PNGs are not committed (unknown asset licence).
+
 ## 4. Key architecture decisions (all Proposed)
 Modular monolith (ADR-0001); transactional outbox (0002); versioned per-locale content (0003); append-only ledgers
 (0004); cookie sessions (0005); separate Studio app (0006); provider adapters + mock guard (0007); exam templates

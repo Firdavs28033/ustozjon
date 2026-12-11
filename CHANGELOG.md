@@ -14,5 +14,7 @@ All notable changes to this project are documented here. Format based on Keep a 
 - Risk register, open decisions register, exam source log, cross-review log, Phase 0 report.
 - CLAUDE.md with the owner's permanent engineering rules.
 - Repository ignore rules.
+- Design package v1 review: adopted tokens/layout/motion rules, screen specs (`docs/design/UI_SCREENS.md`),
+  conflicts and accessibility findings (`docs/design/DESIGN_PACKAGE_REVIEW.md`), OD-21…OD-28, R-21.
 ### Notes
 - No application code; no tests run; nothing deployed; no spending.

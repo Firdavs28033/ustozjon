@@ -20,7 +20,7 @@ and no money has been spent (see [BUDGET.md](BUDGET.md)).
 | Database | [docs/DATABASE.md](docs/DATABASE.md) |
 | API | [docs/API_SPEC.md](docs/API_SPEC.md) |
 | Bilingual content | [docs/CONTENT_LOCALIZATION.md](docs/CONTENT_LOCALIZATION.md) |
-| Design system | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) |
+| Design system | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), [screens](docs/design/UI_SCREENS.md), [package review](docs/design/DESIGN_PACKAGE_REVIEW.md) |
 | Gamification & ranking | [docs/GAMIFICATION.md](docs/GAMIFICATION.md) |
 | AI Ustozjon | [docs/AI_POLICY.md](docs/AI_POLICY.md) |
 | Video & live classes | [docs/MEDIA_AND_LIVE.md](docs/MEDIA_AND_LIVE.md) |
