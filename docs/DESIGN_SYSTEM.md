@@ -14,7 +14,25 @@ layouts, icon sets or sounds).
 
 ## 2. Color
 
-### 2.1 Proposed palette and measured contrast
+### 2.0 Current palette — Design Package v1 (owner, 2026-12-11) [PROPOSED, OD-21]
+The owner's design package supersedes the earlier palette as the main proposal. Contrast measured with the WCAG
+relative-luminance formula; details in [`design/DESIGN_PACKAGE_REVIEW.md`](design/DESIGN_PACKAGE_REVIEW.md) §3.
+
+| Role | Token | Hex | Measured |
+|---|---|---|---|
+| Brand / primary action (white text) | `brand` | `#5B36C9` | white on it 7.46 ✔ |
+| Brand hover | `brand-hover` | `#4B29B0` | 9.36 ✔ |
+| Ink / muted ink | `ink`, `ink-muted` | `#211B3D` / `#514B68` | 15.10 / 7.61 on canvas ✔ |
+| Canvas / surface | `canvas`, `surface` | `#F7F5FF` / `#FFFFFF` | — |
+| Border (decorative) | `border` | `#DAD4EC` | 1.44 — decorative only |
+| Control border (inputs, checkboxes) | `border-control` | `#857DA0` | 3.86 ✔ (≥ 3:1 non-text) — added by review |
+| Pale violet / sky surface | `surface-violet`, `surface-sky` | `#EDE6FF` / `#E6F4FF` | muted ink on them ≥ 6.79 ✔ |
+| Success / warning / danger ink | `success`, `warning`, `danger` | `#146443` / `#805200` / `#A42536` | 7.16 / 6.72 / 7.25 on white ✔ |
+| Celebration accents (fills, dark text only) | `accent-gold`, `accent-sky`, `accent-lilac` | `#FFCA53`, `#8CCEFF`, `#BB9CFF` | ink on them ≥ 7.23 ✔; white on gold 1.52 ✘ |
+
+The palette below (§2.1–2.2) remains available as an **illustration/accent set** for worlds, subjects and charts.
+
+### 2.1 Earlier proposed palette (master prompt) and measured contrast
 Contrast ratios computed with the WCAG 2.x relative-luminance formula (script run 2026-12-11).
 
 | Token | Hex | On white | White text on it | Dark text (#1E293B) on it | Verdict |
@@ -52,6 +70,9 @@ for text, `#FEE2E2` fill), `color.reward`, `color.ai`, `color.focus.ring` (`#4F4
 Tokens live in `packages/design-tokens` (JSON → Tailwind theme + CSS variables) so Studio and Flutter can share them.
 
 ## 3. Typography [PROPOSED]
+- Design package v1 proposes **Inter** with body 16/24, helper 14/20, card headings 20/28, page headings 32/40 desktop
+  and 26/34 mobile, tabular figures for clocks and scores. Adopted for Studio and Parent; the student reading area uses
+  18 px body for lesson text (younger readers).
 - Family: an open-licence font with full Uzbek Latin (`Oʻ oʻ Gʻ gʻ` with U+02BB) and Cyrillic coverage, e.g.
   **Nunito** or **Inter** (SIL OFL). Must be **self-hosted** (no third-party font CDN → privacy and offline). Verify
   glyph coverage for `ʻ` (U+02BB) and `’` before selecting. [OPEN OD-08]
@@ -60,9 +81,13 @@ Tokens live in `packages/design-tokens` (JSON → Tailwind theme + CSS variables
 - Uzbek apostrophe handling: content editor normalizes `o'`, `o‘`, `oʻ` variants to `oʻ` (U+02BB) for display and search.
 
 ## 4. Layout and components
-- Mobile-first, breakpoints 360 / 640 / 1024 / 1280.
-- Touch targets ≥ 48×48 px (child app), spacing scale 4 px base.
-- Rounded cards (radius 16–24 px), soft shadows, generous padding.
+- Mobile-first. Breakpoints (design package v1): < 768 compact header + navigation drawer + stacked content;
+  768–1199 sidebar with contextual rail folded into page flow; ≥ 1200 sidebar + main + optional contextual rail.
+  Minimum supported width 360 px; layouts tolerate Russian label expansion.
+- Touch targets ≥ 48×48 px in the child app, ≥ 44×44 px in Studio/Parent. Spacing 4, 8, 12, 16, 24, 32 px.
+- Radii: 12 px inputs, 16–20 px cards, capsule badges. Mild shadows with clear borders.
+- Shared app shell with role-specific sidebar, locale switch (text labels, no flags) and profile menu.
+- Screen-level specifications: [`design/UI_SCREENS.md`](design/UI_SCREENS.md).
 - Core child components: `AdventureMap`, `WorldCard`, `LessonCard`, `BigButton`, `ProgressRing`, `XPBar`,
   `RewardToast`, `QuestionRenderer` (per type), `MathBlock` (KaTeX), `Timer` (calm, no flashing), `MascotBubble`,
   `LeaderboardRow` (pseudonym + avatar only), `ParentGate` (adult check before settings/links).
@@ -70,6 +95,9 @@ Tokens live in `packages/design-tokens` (JSON → Tailwind theme + CSS variables
   import preview grid.
 
 ## 5. Mascot — "Ustozjon" requirements [PROPOSED]
+The design package mockups show a cartoon boy with glasses as the AI teacher. Its creator and licence are not yet
+confirmed (OD-26); it is a **direction reference only** until rights are documented.
+
 - **Original character**, commissioned or created in-house with full IP assignment to the owner. No resemblance to
   existing mascots (e.g. no green owl, no well-known cartoon styles).
 - Friendly, culturally respectful, gender-neutral or owner-chosen; works at 48 px and full-screen.
@@ -81,7 +109,8 @@ Tokens live in `packages/design-tokens` (JSON → Tailwind theme + CSS variables
 - Budget: mascot runtime + asset ≤ 150 KB gzip, lazy-loaded after first content paint.
 
 ## 6. Motion
-- Durations 150–300 ms for UI, ≤ 1.5 s for celebrations; no infinite loops on learning screens.
+- Durations 120–180 ms for hover/press, 200–250 ms for panels, ≤ 1.5 s for celebrations (earned events only); no
+  infinite loops on learning screens. Avatar audio is always user-initiated; text chat works independently.
 - `prefers-reduced-motion` and an in-app "calm mode" toggle disable non-essential motion and sound.
 - No flashing > 3 times per second (photosensitivity).
 - Sounds off by default in exams; optional elsewhere; always mutable.
@@ -107,6 +136,9 @@ color alone; zoom to 200% without loss.
 - No chat UI between children. Reactions in Arena (Phase 11) are a fixed set of positive emotes.
 - Leaderboards show pseudonym, avatar, league and rating only.
 - Reward screens never show countdowns pressuring return ("come back or lose your streak").
+- No subscription or "Premium" upsell inside the child app; plans live in the parent portal behind the parent gate (OD-23).
+- No national flags, state emblems or official-looking school buildings in UI or illustrations (OD-27); language
+  switch uses text labels.
 
 ## 11. Deliverables in later phases
 Phase 1: design tokens package, base components, i18n-ready layouts. Phase 2: Studio UI kit. Phase 3: adventure map.
