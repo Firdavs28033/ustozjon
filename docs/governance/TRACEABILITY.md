@@ -60,3 +60,14 @@ Functional requirements (FR-xxx) are traced to features in [FEATURE_INVENTORY.md
 | Parents only linked children | `is_linked_parent`, SECURITY T13 | SAC-13 |
 | Admin MFA + audit | FR-006, FR-261 | AC1-3, SAC-21 |
 | Consent, recovery, sessions, lifecycle | PRD §4.1, CHILD_SAFETY §3, §6 | Phase 1/8 tests |
+
+## 4. Owner design decisions (2026-12-12)
+| Decision | Design reference | Phase | Verification |
+|---|---|---|---|
+| No imagery implying government affiliation; text language selectors | DESIGN_SYSTEM §10, PRD §3.1a | 1, 3 | AC1-10, AC3-6 |
+| Subscriptions/payments only in parent portal | PRD FR-105, DESIGN_SYSTEM §10 | 5, 8 | AC5-6, AC8 tests |
+| Rankings by U-Rating, safe pseudonyms | GAMIFICATION §7 | 5 | AC5-3 |
+| No streaks, artificial urgency, promotional countdowns; timers only for exams/competitions | PRD FR-104, GAMIFICATION §4 | 4, 5, 11 | AC5-6 |
+| Input border correction with verified states | DESIGN_PACKAGE_REVIEW §4.1 | 1 | AC1-10 |
+| Adventure-game student identity; professional Studio/Parent | DESIGN_SYSTEM §0 | 1–5 | Design review at each phase |
+| Asset provenance recorded; references not production assets | design/ASSET_PROVENANCE.md | 3+ | AC3-6 |

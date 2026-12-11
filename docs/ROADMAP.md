@@ -40,7 +40,9 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC1-7 CI runs ruff, mypy, bandit, semgrep, pip-audit, npm audit/osv, gitleaks, pytest, vitest, Playwright smoke — all green.
   - AC1-8 Lock files pinned; ADR-0009 updated with tested versions.
   - AC1-9 Mock providers refuse to load in production mode (test).
-- **Dependencies:** Phase 0 approval; OD-04, OD-05, OD-07 (hosting region assumption for dev only), OD-08.
+  - AC1-10 Design tokens implemented with verified contrast for all control states (DESIGN_PACKAGE_REVIEW §4.1);
+    language selector uses text labels `O‘zbekcha` / `Русский`; no flags or state imagery.
+- **Dependencies:** Phase 0 approval; OD-04, OD-05, OD-07 (hosting region assumption for dev only), OD-08, OD-21.
 - **Implementation plan:** (1) repo skeleton + CI; (2) Docker dev stack; (3) core/platform; (4) identity + consent;
   (5) frontend shells + i18n + tokens; (6) E2E smoke; (7) docs update.
 - **Tests:** unit, integration, authz matrix, E2E journeys 1, 6, 7.
@@ -59,7 +61,7 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC2-4 Student API never returns unpublished content or another locale's content (tests).
   - AC2-5 Content renderer passes XSS corpus; CSP enforced.
   - AC2-6 Image upload validated (type, size, re-encode).
-- **Dependencies:** Phase 1. Content team availability (OD-12).
+- **Dependencies:** Phase 1. Content team availability (OD-12); hierarchy (OD-24); subject scope (OD-25).
 - **Tests:** workflow state-machine tests, renderer tests, authz matrix, E2E journey 3.
 - **Security:** T4, T8 (images), T22.
 - **Out of scope:** video, question bank, roadmap. **Rollback:** flags `studio`, `media_library`; additive migrations.
@@ -73,6 +75,8 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC3-3 Recommendations deterministic for given state; reasons returned.
   - AC3-4 Video-less topics fully completable (FR-047 test).
   - AC3-5 Adventure map meets performance budget on low-end profile and has list fallback.
+  - AC3-6 Production mascot and world illustrations are original, listed in `design/ASSET_PROVENANCE.md` with a
+    similarity review; reference mockups are not shipped as assets.
 - **Dependencies:** Phase 2 content; question types from Phase 4 for diagnostics (diagnostic may use QUIZ lessons first).
 - **Tests:** algorithm unit tests with fixtures, E2E journey 2. **Security:** object policies on progress data.
 - **Out of scope:** exams, rewards. **Rollback:** `spaced_revision` flag; roadmap versions immutable.
@@ -99,6 +103,8 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC5-2 Rating changes only from rated attempts; provisional players hidden.
   - AC5-3 Leaderboards expose only pseudonym/avatar/league/rating; hidden children excluded; small-district protection.
   - AC5-4 No purchasable XP/U-Coin/rating anywhere (code + schema review).
+  - AC5-6 No streak mechanics, urgency counters or promotional countdowns; no subscription offers in the child app;
+    timers only in exams and competitive rounds.
   - AC5-5 Games configured from Studio data against template schemas.
 - **Dependencies:** Phase 4. OD-11 (league thresholds). **Security:** T12, T14, T15.
 - **Rollback:** flags per feature; ledgers corrected by compensating entries.
