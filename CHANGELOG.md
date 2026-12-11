@@ -16,5 +16,10 @@ All notable changes to this project are documented here. Format based on Keep a 
 - Repository ignore rules.
 - Design package v1 review: adopted tokens/layout/motion rules, screen specs (`docs/design/UI_SCREENS.md`),
   conflicts and accessibility findings (`docs/design/DESIGN_PACKAGE_REVIEW.md`), OD-21…OD-28, R-21.
+- Owner design decisions (2026-12-12) applied across PRD, design system, gamification, child safety, roadmap and
+  traceability; asset provenance inventory (`docs/design/ASSET_PROVENANCE.md`); conflict resolution status;
+  analysis of OD-21…OD-28; second cross-review.
+### Changed
+- FR-243 (pricing) priority P0 → P1; F-61 phase set to 12; placeholder text color `#514B68`.
 ### Notes
 - No application code; no tests run; nothing deployed; no spending.

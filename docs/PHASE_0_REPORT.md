@@ -26,6 +26,12 @@ Owner's design package reviewed: tokens and layout rules adopted, six screens sp
 14 conflicts and 2 accessibility issues recorded in `docs/design/DESIGN_PACKAGE_REVIEW.md`, OD-21…OD-28 added.
 Mockup PNGs are not committed (unknown asset licence).
 
+## 3b. Owner design decisions (2026-12-12)
+Accepted child-safety/privacy/accessibility corrections; no government imagery; text language selectors; subscriptions
+only in parent portal; U-Rating rankings with safe pseudonyms; no streaks/urgency/promotional countdowns; adopted input
+border correction after state verification; adventure-game student identity. Asset provenance recorded in
+`docs/design/ASSET_PROVENANCE.md`. OD-22, OD-23, OD-26, OD-27 resolved; OD-21, OD-24, OD-25, OD-28 open.
+
 ## 4. Key architecture decisions (all Proposed)
 Modular monolith (ADR-0001); transactional outbox (0002); versioned per-locale content (0003); append-only ledgers
 (0004); cookie sessions (0005); separate Studio app (0006); provider adapters + mock guard (0007); exam templates

@@ -40,3 +40,17 @@ providers for AI/speech/live/payments (approval needed), legal review list (SECU
   still required.
 - Official exam specification PDFs were located but not analysed in detail (OD-01).
 - Package versions are registry observations; compatibility is verified only in the Phase 1 spike.
+
+## 6. Second review — after design package and owner decisions (2026-12-12)
+| Check | Method | Result |
+|---|---|---|
+| Owner design decisions reflected | Manual review of PRD §3.1a, FR-104, FR-105, DESIGN_SYSTEM §0/§10, GAMIFICATION §4/§7, CHILD_SAFETY §5, ROADMAP AC1-10/AC3-6/AC5-6, TRACEABILITY §4 | Done |
+| 14 design package conflicts | DESIGN_PACKAGE_REVIEW §4 | 11 resolved, 3 open (C8 → OD-24, C9 → OD-25, C13 → OD-28) |
+| Input border correction across component states | Contrast script on 4 surfaces × 8 states | Pass; placeholder color changed to `#514B68` (first proposal failed on pale violet at 4.33) |
+| PRD FR priorities vs feature inventory | Script mapping every FR to features | 10 FRs were not referenced by any feature → mapped. FR-243 changed P0 → P1 (pricing is needed for launch, not beta). Remaining differences are intentional: FR-060 and FR-121 list sub-item priorities inline (image P1, audio/interactive P2, friend/group boards P2) |
+| Feature counts | Parser over FEATURE_INVENTORY; grep in CHANGELOG, PHASE_0_REPORT, CROSS_REVIEW | 66 = 33 P0 + 21 P1 + 8 P2 + 4 P3, identical everywhere |
+| Screen spec phases vs inventory | Script | One mismatch (F-61 tournaments) fixed: Phase 12 everywhere |
+| Binary/private assets in git | `git ls-files` for image, font, video, archive extensions | None tracked; mockup PNGs only in private project storage |
+| Secrets | Pattern grep (cloud keys, private keys, GitHub/Slack/Google tokens) | None |
+| Real personal data | Grep for phone formats, personal e-mail domains, mockup sample names | None in tracked files. Commit author metadata includes the owner's own Git identity on the owner's initial commit (pre-existing, not personal data of users) |
+| Copyrighted third-party content | Manual review | Only short factual summaries with links to sources; no copied exam questions, texts or images |
