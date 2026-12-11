@@ -30,10 +30,11 @@ Lesson (id, topic_id, type, order, ... non-text fields)
 - `source_hash` stores a hash of the source-locale text the translation was made from. When the source changes,
   the other translation is flagged **`OUTDATED`** (a derived flag, shown in Studio) and cannot be published until
   re-approved.
-- A student sees a lesson in locale L only if `LessonTranslation(L).status = PUBLISHED`.
-  **No silent fallback** to the other language for educational content (a Russian-medium child should not
-  suddenly see Uzbek). The roadmap hides items without a published translation in the child's locale and Studio
-  shows a "missing translation" report. [PROPOSED; OD-03b: owner may prefer fallback with a visible label]
+- A student sees a lesson body in locale L only if `LessonTranslation(L).status = PUBLISHED`.
+  **No silent fallback.** If only the other locale is published, the item is shown with a label naming its available
+  language and the child (or parent setting) makes an **explicit choice** to open it in that language (design
+  package v1 rule; resolves OD-03b). Studio shows a "missing translation" report.
+- Changing the UI language keeps the selected course, progress and in-progress answers.
 - Rich text stored as a structured JSON document (ProseMirror/TipTap schema) — not raw HTML — rendered by a
   whitelist renderer. Math stored as LaTeX nodes rendered by KaTeX. This avoids stored XSS and keeps content portable
   to Flutter.
