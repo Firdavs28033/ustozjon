@@ -40,33 +40,49 @@ non-negotiables (master prompt) still take precedence where they conflict.
 Other observations from mockups: small 11–12 px secondary labels (e.g. mission and stat captions) are below the
 package's own 14 px helper size — implement at ≥ 14 px; dense dashboards need the stacked mobile layout the spec describes (mockups are desktop only).
 
-## 4. Conflicts with Phase 0 requirements and how they are handled
-| # | Mockup element | Conflict | Resolution in docs |
+## 4. Conflicts with Phase 0 requirements — resolution status (updated 2026-12-12)
+Owner decisions of 2026-12-12 are marked **Resolved (owner)**.
+
+| # | Mockup element | Conflict | Resolution | Status |
+|---|---|---|---|---|
+| C1 | National flag and "PREZIDENT MAKTABI" building with flag (01, 06) | Could imply official government affiliation | Remove all such imagery; generic "goal castle" illustration | **Resolved (owner)** — OD-27 |
+| C2 | Country flags as language icons | Languages ≠ countries; sensitivity | Text selectors `O‘zbekcha` / `Русский` | **Resolved (owner)** — OD-27 |
+| C3 | "Premium" upsell in student sidebar (02, 04) | Monetization aimed at children | Subscription offers and payment controls only in the parent portal | **Resolved (owner)** — OD-23 |
+| C4 | Leaderboard by XP with name + initial (04) | Rankings must be knowledge-based; child privacy | Competitive rankings use U-Rating; public profiles use safe pseudonyms | **Resolved (owner)** |
+| C5 | "12 / 7 kunlik seriya" streaks (01, 06) | Punitive/manipulative engagement | Streak mechanics removed; neutral "days learned this week" statistic may be shown without rewards or loss messages | **Resolved (owner)** — OD-22 |
+| C6 | LIVE participant counter, "starts in 02:36", tournament countdowns (04) | Artificial urgency, FOMO | No promotional countdowns or urgency counters; timers only where objectively required (exam attempts, active competitive rounds, and the start of an event the learner has joined) | **Resolved (owner)** |
+| C7 | Parent control "Muloqot va jamoa" (06) | No messaging/community for children | Control removed from MVP | **Resolved (owner — accepted correction)** |
+| C8 | Hierarchy course → subject (spec 05) | Phase 0 uses Subject → Course | Keep Phase 0 order until decided | **Open** — OD-24 |
+| C9 | Extra subjects "O‘qish va tahlil", "Ona tili" | Not in official exam spec subjects | Subjects as data; not labelled exam subjects unless spec includes them | **Open** — OD-25 |
+| C10 | Mockup 03 shows both languages at once | Single active UI language rule | One UI language at a time | **Resolved (owner — accepted correction)** |
+| C11 | "AI bilan ishlash" in Studio (05) | AI authoring is P2 | Shown only when `ai_authoring` flag is on | **Resolved (accepted correction)** |
+| C12 | AI tutor as video call with "Onlayn" + hang-up (02) | AI must clearly identify as AI | Visible "AI" badge; "AI yordamchi" status; mic only when STT enabled | **Resolved (accepted correction)** |
+| C13 | "Kutubxona" (Library) nav item | Not in feature inventory | Not in MVP until scoped | **Open** — OD-28 |
+| C14 | Arena win → +300 XP mission (04) | XP rewards learning; rating from competition | Missions do not reward wins with XP; reward values are configuration | **Resolved (accepted correction)** |
+
+Summary: **11 resolved, 3 open (C8, C9, C13)**.
+
+### 4.1 Input border correction — component state verification
+Measured against all four surfaces (`#FFFFFF`, `#F7F5FF`, `#EDE6FF`, `#E6F4FF`); requirement ≥ 3:1 for control
+boundaries (WCAG 1.4.11) and ≥ 4.5:1 for text.
+
+| State | Color | surface / canvas / violet / sky | Result |
 |---|---|---|---|
-| C1 | National flag and a "PREZIDENT MAKTABI" building with flag (01, 06) | Risk of implying official affiliation (non-negotiable positioning) | Do not use state symbols or official-looking school buildings; use a generic "goal castle" illustration. OD-27 |
-| C2 | Country flags as language icons (all screens) | Languages ≠ countries; political sensitivity | Text labels `Oʻzbekcha` / `Русский` without flags. OD-27 |
-| C3 | "Premium" upsell cards in the **student** sidebar (02, 04) | Manipulative monetization toward children | Subscription UI only in the parent portal behind a parent gate; no upsell in the child app. OD-23 |
-| C4 | Public leaderboard ranked by **XP** with first name + surname initial (04) | U-Rating only; pseudonyms only | Package spec already marks XP figures illustrative; boards use U-Rating and moderated aliases |
-| C5 | "12 / 7 kunlik seriya" day streaks (01, 06) | Risk of punitive engagement | Non-punitive "days learned this week" or streaks that never show loss. OD-22 |
-| C6 | "LIVE … 1 248 oʻquvchi … boshlanishi 02:36" and tournament countdowns (04) | Pressure/FOMO patterns; Arena and tournaments are P2/P3 | Show only when flags are on; no ticking countdowns on home screens; neutral scheduled times |
-| C7 | Parent control "Muloqot va jamoa" (communication & community) (06) | No messaging/community features exist or are planned for children | Remove from MVP; reintroduce only with a future, approved, moderated feature |
-| C8 | Studio hierarchy "course → subject → module → topic → activity" (spec 05) | Phase 0 docs use Subject → Course → Module → Topic → Lesson | Keep Phase 0 order pending owner decision; "activity" = lesson item. OD-24 |
-| C9 | Subjects "Oʻqish va tahlil", "Ona tili va oʻqish savodxonligi" (01, 05, 06) | Official 2026/2027 Presidential School specs list English, Mathematics, Thinking Skills | Subjects are data; adding others is a content decision, not tied to "exam format". OD-25 |
-| C10 | Mockup 03 shows Uzbek and Russian text side by side | Package itself requires a single active UI language | Follow the written rule: one UI language at a time |
-| C11 | "AI bilan ishlash" in Studio (05) | AI authoring is P2 (`ai_authoring`) | Show only when flag enabled |
-| C12 | AI tutor framed as a video call with "Onlayn" status and hang-up button (02) | AI must clearly identify as AI; avoid implying a human on a call | Keep visible "AI" badge on avatar and header; replace "Onlayn" with "AI yordamchi"; microphone only when STT (P2) is enabled |
-| C13 | "Kutubxona" (Library) navigation item (02, 03) | Not in Phase 0 feature inventory | Candidate feature, needs scope decision. OD-28 |
-| C14 | Arena win grants +300 XP mission (04) | XP should reward learning; Arena affects U-Rating | Missions may reward *participation in practice*, not wins; reward values are configuration. Covered by GAMIFICATION rules |
+| Default border | `#857DA0` | 3.86 / 3.58 / 3.19 / 3.45 | ✔ ≥ 3:1 on all |
+| Hover border | `#6E6790` | 5.24 / 4.86 / 4.33 / 4.68 | ✔ |
+| Focus ring (2 px, with 2 px surface offset) | `#5B36C9` | 7.46 / 6.91 / 6.17 / 6.66 | ✔ (offset needed on brand-filled buttons: ring vs button only 1.26) |
+| Error border + text | `#A42536` | 7.25 / 6.72 / 5.99 / 6.47 | ✔ (always paired with an error message) |
+| Correct/selected-success | `#146443` | 7.16 / 6.63 / 5.92 / 6.39 | ✔ (paired with icon + text) |
+| Checked fill + white check | `#5B36C9` / white | 7.46 | ✔ |
+| Disabled | `#DAD4EC` | 1.44 / 1.33 / 1.19 / 1.28 | Exempt (WCAG excludes inactive controls); also show disabled state with text/`aria-disabled` |
+| Placeholder text (first proposal `#6E6790`) | — | 4.33 on violet | ✘ → use `ink-muted #514B68` (≥ 6.79 on all) |
+**Adopted:** `#857DA0` default control border with the states above; placeholder uses `#514B68`.
 
 ## 5. Originality and asset provenance
-- The mascot (cartoon boy with glasses), child avatars and world illustrations appear to be generated or stock-style
-  3D cartoon art. **Provenance and licence are unknown** to the Phase 0 team. Before any of these images or the
-  character design is used in the product, the owner must confirm who created them and that the rights allow
-  commercial use and modification (OD-26). Generic 3D cartoon style is common; we did not identify a specific copied
-  product, but this is not a legal clearance.
-- Mockups contain sample names, scores and dates; they must not become production defaults (package rule).
-- **The PNG mockups are not committed to this public repository** (unknown asset licence, state symbols, sample
-  personal-looking names). They are kept in the project's private file storage and referenced by file name.
+Owner statement (2026-12-12): the mockups were generated with OpenAI ChatGPT image generation for Ustozjon; commercial
+use intended subject to law and third-party rights; no guarantee of exclusivity or non-infringement. Recorded in
+[`ASSET_PROVENANCE.md`](ASSET_PROVENANCE.md) with an asset inventory. PNGs stay outside the public repository and are
+design guidance only, not production assets.
 
 ## 6. Feature and phase impact
 No priority changes were made; mockups depict features from P0 to P3 on single screens. `UI_SCREENS.md` marks
