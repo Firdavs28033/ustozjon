@@ -57,6 +57,13 @@ no hardcoded annual exam rules; no unmoderated private messaging, targeted ads, 
 privacy/security by design; no secrets in frontend; no spending without approval; no real student data in dev/test;
 no unverified compliance claims; no fake implementations or fake test results.
 
+### 3.1a Design decisions (owner, 2026-12-12) [CONFIRMED]
+Accepted child-safety, privacy and accessibility corrections from the design package review; no imagery implying
+government affiliation; text language selectors `O‘zbekcha` / `Русский`; subscriptions and payments only in the parent
+portal; competitive rankings by U-Rating, not XP; safe pseudonyms; no manipulative streaks, artificial urgency or
+promotional countdowns; colorful, playful, animated, adventure-based student experience; professional Studio and
+Parent Portal. Details: [design/DESIGN_PACKAGE_REVIEW.md](design/DESIGN_PACKAGE_REVIEW.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §0.
+
 ### 3.2 Out of scope for the whole MVP [PROPOSED]
 - Direct chat between users (child↔child, child↔teacher). Only moderated, structured interactions.
 - Public user-generated content (forums, comments).
@@ -131,7 +138,9 @@ and to phases in [`ROADMAP.md`](ROADMAP.md). Priority scale:
 - **FR-101 (P1)** U-Coin ledger: non-monetary, earned only, spent only on cosmetics. Cannot be bought, transferred or cashed out.
 - **FR-102 (P1)** Achievements, daily missions and educational quests configurable in Studio.
 - **FR-103 (P1)** Avatar customization with moderated, pre-approved assets only.
-- **FR-104 (P0)** No loot boxes, random paid rewards, paid boosts, streak-loss punishment, or pressure notifications.
+- **FR-104 (P0)** No loot boxes, random paid rewards, paid boosts, streak mechanics, artificial urgency, promotional
+  countdowns or pressure notifications. Countdown timers only for exams and competitive events. [CONFIRMED 2026-12-12]
+- **FR-105 (P0)** Subscription offers and payment controls appear only in the parent portal, never in the child app. [CONFIRMED 2026-12-12]
 Full rules: [`GAMIFICATION.md`](GAMIFICATION.md).
 
 ### 4.7 Rankings and leagues
@@ -177,7 +186,7 @@ Architecture: [`MEDIA_AND_LIVE.md`](MEDIA_AND_LIVE.md).
 - **FR-240 (P1)** Plans, entitlements, usage quotas and subscriptions configured as data.
 - **FR-241 (P1)** Payment provider interface with Click and Payme adapters; real integration requires owner approval and merchant contracts. No simulated success in any non-test environment.
 - **FR-242 (P1)** Signed/verified webhooks, idempotency keys, immutable payment event log.
-- **FR-243 (P0)** Pricing is **not defined** in Phase 0. [OPEN OD-10]
+- **FR-243 (P1)** Pricing is **not defined** in Phase 0. [OPEN OD-10]
 
 ### 4.14 Platform configuration
 - **FR-260 (P0)** Server-enforced feature flags (global, per role, per percentage, per user allowlist). Frontend reads flags from the API only for display.

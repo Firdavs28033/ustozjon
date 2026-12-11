@@ -45,6 +45,9 @@ biometric data, voice recordings (unless STT feature is explicitly enabled — t
 
 ## 5. Wellbeing by design
 - Session length nudges ("time for a break") configurable; respects parent daily limit.
+- No streaks, artificial urgency or promotional countdowns; timers only in exams and competitive events [CONFIRMED].
+- Subscription offers and payment controls only in the parent portal [CONFIRMED].
+- No imagery implying government affiliation [CONFIRMED].
 - No notifications to children at night (22:00–07:00 local) [PROPOSED]; no guilt-based messages.
 - Mistakes framed positively; no public display of failures.
 - Leaderboards optional to view; parent can hide child.

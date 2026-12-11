@@ -22,7 +22,7 @@ browser state; single active UI language; widths 360 / 768 / 1440 px verified in
 | Arena, Games, Exam simulator shortcuts | F-60, F-42, F-30 | 11 / 5 / 4 | `arena`, `games`, `mock_exams` |
 **Acceptance:** resume opens the expected activity; a new student is sent to the diagnostic or first eligible topic;
 locked node explains prerequisites in text; empty states for missing rankings/history; a confirmed reward updates each
-counter exactly once. **Departures from mockup:** no flags/state symbols (C1, C2); streak shown non-punitively (C5).
+counter exactly once. **Departures from mockup:** no flags/state symbols (C1, C2); no streak mechanics (C5) — owner decisions 2026-12-12.
 
 ## 02 · AI Ustozjon — `/learn/tutor`
 | Element | Feature | Phase | Flag |
@@ -56,11 +56,11 @@ release point. **Departures:** one UI language at a time (C10).
 | League card (Bronze…Elite) | F-38 | 5 | `rating` |
 | Mini-games tab | F-42, F-43 | 5 / 11 | `games` |
 | Competitions/Arena: queue, active match, reconnect, results; AI practice labelled | F-60 | 11 | `arena` |
-| Tournament calendar | F-61 | 12+ | `arena_tournaments` |
+| Tournament calendar | F-61 | 12 | `arena_tournaments` |
 **Acceptance:** filters update standings and own rank consistently; unranked/provisional account sees a qualification
 explanation; disabled competitions show an availability message; reconnect restores round without duplicate submission.
-**Departures:** rank by U-Rating with moderated aliases, not XP and names (C4); no live participant counters or ticking
-countdowns as pressure (C6); no Premium card (C3); Arena win does not grant XP (C14).
+**Departures:** rank by U-Rating with moderated aliases, not XP and names (C4); no live participant counters or promotional
+countdowns; timers only for active rounds and joined events (C6); no Premium card (C3); Arena win does not grant XP (C14).
 
 ## 05 · Ustozjon Studio — `/studio` (separate Studio app, ADR-0006)
 | Element | Feature | Phase | Flag |

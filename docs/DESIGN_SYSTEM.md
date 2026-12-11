@@ -4,6 +4,14 @@ Status: Draft (Phase 0). Visual directions are **[PROPOSED]**; the owner provide
 All assets must be original. Nothing may be copied from existing educational products (no look-alike mascots,
 layouts, icon sets or sounds).
 
+## 0. Identity (owner decision, 2026-12-12) [CONFIRMED]
+Ustozjon keeps a distinctive identity: an original friendly animated AI teacher mascot; child-friendly 2D and 3D
+illustrations; an adventure-based learning roadmap; interactive educational games; large accessible buttons; colorful
+visual feedback; knowledge leagues and competitions; Uzbek and Russian localization; responsive desktop, tablet and
+mobile layouts; performance on low-end Android; reduced-motion support.
+**The student app must feel like a high-quality educational adventure game, never a generic administrative
+dashboard.** Ustozjon Studio and the Parent Portal stay professional and easy to use.
+
 ## 1. Principles
 1. **Learning first** — motion and rewards support understanding; they never interrupt a task.
 2. **Readable by a 9-year-old** — short sentences, large type, one main action per screen.
@@ -25,7 +33,9 @@ relative-luminance formula; details in [`design/DESIGN_PACKAGE_REVIEW.md`](desig
 | Ink / muted ink | `ink`, `ink-muted` | `#211B3D` / `#514B68` | 15.10 / 7.61 on canvas ✔ |
 | Canvas / surface | `canvas`, `surface` | `#F7F5FF` / `#FFFFFF` | — |
 | Border (decorative) | `border` | `#DAD4EC` | 1.44 — decorative only |
-| Control border (inputs, checkboxes) | `border-control` | `#857DA0` | 3.86 ✔ (≥ 3:1 non-text) — added by review |
+| Control border (inputs, checkboxes) | `border-control` | `#857DA0` | 3.86 ✔ (≥ 3:1 non-text) — adopted by owner 2026-12-12 after state verification |
+| Control border hover | `border-control-hover` | `#6E6790` | 5.24 ✔ |
+| Placeholder text | `ink-muted` | `#514B68` | ≥ 6.79 on all surfaces ✔ |
 | Pale violet / sky surface | `surface-violet`, `surface-sky` | `#EDE6FF` / `#E6F4FF` | muted ink on them ≥ 6.79 ✔ |
 | Success / warning / danger ink | `success`, `warning`, `danger` | `#146443` / `#805200` / `#A42536` | 7.16 / 6.72 / 7.25 on white ✔ |
 | Celebration accents (fills, dark text only) | `accent-gold`, `accent-sky`, `accent-lilac` | `#FFCA53`, `#8CCEFF`, `#BB9CFF` | ink on them ≥ 7.23 ✔; white on gold 1.52 ✘ |
@@ -89,14 +99,16 @@ Tokens live in `packages/design-tokens` (JSON → Tailwind theme + CSS variables
 - Shared app shell with role-specific sidebar, locale switch (text labels, no flags) and profile menu.
 - Screen-level specifications: [`design/UI_SCREENS.md`](design/UI_SCREENS.md).
 - Core child components: `AdventureMap`, `WorldCard`, `LessonCard`, `BigButton`, `ProgressRing`, `XPBar`,
-  `RewardToast`, `QuestionRenderer` (per type), `MathBlock` (KaTeX), `Timer` (calm, no flashing), `MascotBubble`,
+  `RewardToast`, `QuestionRenderer` (per type), `MathBlock` (KaTeX), `Timer` (calm, no flashing; used **only** for exam
+  attempts, active competitive rounds and the start of an event the learner has joined), `MascotBubble`,
   `LeaderboardRow` (pseudonym + avatar only), `ParentGate` (adult check before settings/links).
 - Studio components: data table, split-pane translation editor, version diff, workflow status badge, flag toggle,
   import preview grid.
 
 ## 5. Mascot — "Ustozjon" requirements [PROPOSED]
-The design package mockups show a cartoon boy with glasses as the AI teacher. Its creator and licence are not yet
-confirmed (OD-26); it is a **direction reference only** until rights are documented.
+The design package mockups (OpenAI ChatGPT image generation, see [`design/ASSET_PROVENANCE.md`](design/ASSET_PROVENANCE.md))
+show a cartoon teacher character. They are **direction references only**; the production mascot is an original design
+with its own documented provenance and a similarity review before use.
 
 - **Original character**, commissioned or created in-house with full IP assignment to the owner. No resemblance to
   existing mascots (e.g. no green owl, no well-known cartoon styles).
@@ -135,10 +147,12 @@ color alone; zoom to 200% without loss.
 - Parent gate before external links, settings, purchases and account linking.
 - No chat UI between children. Reactions in Arena (Phase 11) are a fixed set of positive emotes.
 - Leaderboards show pseudonym, avatar, league and rating only.
-- Reward screens never show countdowns pressuring return ("come back or lose your streak").
-- No subscription or "Premium" upsell inside the child app; plans live in the parent portal behind the parent gate (OD-23).
-- No national flags, state emblems or official-looking school buildings in UI or illustrations (OD-27); language
-  switch uses text labels.
+- No streak mechanics, artificial urgency or promotional countdowns [CONFIRMED 2026-12-12]. Countdown timers appear
+  only where objectively required: exam attempts and competitive events (active rounds, start of a joined event).
+- Subscription offers and payment controls appear **only in the parent portal** behind the parent gate [CONFIRMED].
+- No national flags, state emblems or imagery implying official government affiliation [CONFIRMED]; the language
+  selector shows text labels `O‘zbekcha` and `Русский` [CONFIRMED].
+- Competitive rankings show U-Rating (never XP) with safe, moderated pseudonyms [CONFIRMED].
 
 ## 11. Deliverables in later phases
 Phase 1: design tokens package, base components, i18n-ready layouts. Phase 2: Studio UI kit. Phase 3: adventure map.

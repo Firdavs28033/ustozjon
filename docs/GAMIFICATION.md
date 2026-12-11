@@ -39,7 +39,9 @@ no punitive engagement (no streak loss penalties, no "your friend passed you!" p
 - Rule engine with declarative JSON rules (e.g. `{"event":"lesson.completed","count":10,"subject":"MATH"}`),
   evaluated by consumers of domain events. Rules validated against a schema in Studio.
 - Daily missions: max 3 per day, achievable in ≤ 20 minutes total, educational (e.g. "fix 2 mistakes").
-- Missing a day has **no penalty**. "Streaks" if used count *days learned this week* (resets weekly, never shames).
+- Missing a day has **no penalty**. **No streak mechanics** [CONFIRMED 2026-12-12]: no streak counters, streak
+  rewards or loss warnings. A neutral statistic "days learned this week" may be shown to the child and parent.
+- No artificial urgency or promotional countdowns; timers only for exams and competitive events [CONFIRMED].
 - Educational quests: ordered sets of lessons/games with a story; content configured in Studio.
 
 ## 5. U-Rating [PROPOSED, ADR-0010]
@@ -59,6 +61,8 @@ Bronze, Silver, Gold, Platinum, Diamond, Elite [CONFIRMED names]. Thresholds are
 fixed rating thresholds drift as the population grows.
 
 ## 7. Leaderboards
+Competitive rankings use **U-Rating only, never XP**, and display **safe pseudonyms** only [CONFIRMED 2026-12-12].
+
 - Scopes: national, region, district, subject, season [P1]; friends, group [P2, parent-approved connections only].
 - Rows: rank, pseudonym, avatar, league, rating. No real names, schools, photos, ages or exact location.
 - Parents can hide a child from public boards (child still sees own rating).
