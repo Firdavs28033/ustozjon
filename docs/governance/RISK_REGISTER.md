@@ -24,4 +24,4 @@ Scale: Likelihood (L) and Impact (I) 1–5; Score = L×I. Reviewed at every phas
 | R-18 | Single-person dependency (owner as only reviewer/approver) | 3 | 3 | 9 | Document decisions; define backup approver | Owner | Open |
 | R-19 | Hosting provider in Uzbekistan lacks managed services → ops burden | 3 | 3 | 9 | Docker Compose simplicity, backup automation, runbooks | DevOps | Open |
 | R-20 | Mock implementations mistaken for real features | 2 | 4 | 8 | `Mock*` naming, `[MOCK]` labels, production startup guard | Tech lead | Open |
-| R-21 | Mockup art (mascot, avatars) has unknown licence/provenance | 3 | 4 | 12 | Direction reference only; written rights before use (OD-26); PNGs kept out of public repo | Owner | Open |
+| R-21 | AI-generated reference art may resemble third-party works; copyright in AI output may be limited | 2 | 4 | 8 | Provenance recorded (ASSET_PROVENANCE.md); references only; original production mascot with similarity review; PNGs kept out of public repo | Owner | Open (reduced 2026-12-12) |

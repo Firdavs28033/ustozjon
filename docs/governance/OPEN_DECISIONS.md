@@ -26,11 +26,23 @@ that is blocked without a decision.
 | OD-18 | Team size, timeline and phase durations | Owner to provide | Needed to estimate schedule | Phase 1 planning | Yes |
 | OD-19 | Repository visibility (currently public by owner's choice) | Keep secrets out; owner plans to make it private later | Public repo exposes docs and future code | Any time | Owner |
 | OD-20 | Geographic scope (Uzbekistan only?) | Uzbekistan only at launch | Avoid foreign child-privacy regimes initially | Phase 9 | Yes |
-| OD-21 | Final palette: design package v1 (`#5B36C9` brand) vs master-prompt palette (`#6366F1`) | Package v1 as main UI palette; earlier colors as accents | Package is newer owner input and passes AA | Phase 1 | Yes |
-| OD-22 | Day streaks shown in mockups | "Days learned this week", no loss messaging | Avoid punitive engagement | Phase 5 | Yes |
-| OD-23 | "Premium" upsell in child screens | Remove from child app; parent portal only | No manipulative monetization toward children | Phase 5/8 | Yes |
-| OD-24 | Content hierarchy order (package: course → subject; Phase 0: subject → course) | Keep Subject → Course → Module → Topic → Lesson | Subjects span courses; reversible until Phase 2 | Phase 2 | Yes |
-| OD-25 | Extra subjects in mockups ("Oʻqish va tahlil", "Ona tili") beyond official spec subjects | Allowed as content data; not labelled as exam subjects unless the spec includes them | Content scope | Phase 2 | Yes |
-| OD-26 | Mascot and illustration provenance/licence (mockup art) | Use as direction only until rights confirmed in writing | IP risk | Before Phase 3 assets | Yes |
-| OD-27 | Flags, state symbols, "Prezident maktabi" building imagery | Not used; text language labels; generic goal castle | Avoid implying official affiliation | Phase 1 | Yes |
-| OD-28 | "Kutubxona" (Library) section seen in mockups | Not in MVP; define scope if wanted | Scope control | Phase 2+ | Yes |
+| OD-21 | Final palette: design package v1 (`#5B36C9` brand) vs master-prompt palette (`#6366F1`) | Package v1 as main UI palette; earlier colors as accents | Package is newer owner input and passes AA | Phase 1 | **Open** (input border correction already approved 2026-12-12) |
+| OD-22 | Day streaks shown in mockups | **Resolved 2026-12-12:** no streak mechanics; optional neutral "days learned this week" | Owner decision | — | Done |
+| OD-23 | "Premium" upsell in child screens | **Resolved 2026-12-12:** subscription offers and payment controls only in parent portal | Owner decision | — | Done |
+| OD-24 | Content hierarchy order (package: course → subject; Phase 0: subject → course) | Keep Subject → Course → Module → Topic → Lesson | Subjects span courses; reversible until Phase 2 | Phase 2 | **Open** |
+| OD-25 | Extra subjects in mockups ("O‘qish va tahlil", "Ona tili") beyond official spec subjects | MVP: only subjects in the verified official spec (OD-01); others later as content data, never labelled exam subjects | Content scope, R-07 | Phase 2 | **Open** |
+| OD-26 | Mascot and illustration provenance/licence (mockup art) | **Resolved 2026-12-12:** OpenAI ChatGPT-generated references, recorded in `design/ASSET_PROVENANCE.md`; reference only; PNGs outside public repo | Owner statement | — | Done (residual risk R-21) |
+| OD-27 | Flags, state symbols, "Prezident maktabi" building imagery | **Resolved 2026-12-12:** removed; text selectors `O‘zbekcha` / `Русский` | Owner decision | — | Done |
+| OD-28 | "Kutubxona" (Library) section seen in mockups | Not in MVP; define scope if wanted | Scope control | Phase 2+ | **Open** |
+
+## Analysis of OD-21 … OD-28 (excluding OD-26)
+
+| ID | Problem | Options | Recommendation | Technical justification | Security / child-safety implications | Estimated cost | MVP impact | Reversible? |
+|---|---|---|---|---|---|---|---|---|
+| OD-21 | Two palettes exist (master prompt vs package v1) | A: package v1 as main + earlier as accents; B: master-prompt palette with darker text shades; C: new palette | **A** | All package text pairs measured ≥ 4.5:1; earlier `#6366F1` fails 4.5:1 for body text; tokens make later change cheap | Better legibility for children; no safety effect | No external cost; design time only | None (token values only) | Yes — tokens |
+| OD-22 | Streak counters can pressure children | A: none; B: weekly days-learned stat; C: classic streaks | **A + optional neutral B stat** (owner decided) | Stat derived from learning events; no reward rules needed | Removes compulsive-use pressure | None | Slightly less engagement hooks | Yes |
+| OD-23 | Upsell shown to children | A: parent portal only; B: child app with parent gate | **A** (owner decided) | Billing UI lives in `parents`/`billing` modules only | Avoids manipulative monetization to minors | None | None | Yes |
+| OD-24 | Package says course → subject; Phase 0 says subject → course | A: Subject → Course → Module → Topic → Lesson; B: Course → Subject → …; C: configurable tree | **A** | A subject (e.g. Mathematics) spans several courses and competencies; mastery and ranking are per subject, so subject as the root keeps reporting simple. C adds complexity without need | None | None | Defines Phase 2 schema | Yes until Phase 2 data exists; costly afterwards |
+| OD-25 | Mockups include subjects not in the official Presidential School spec | A: allow as general content, not labelled as exam subjects; B: only exam-spec subjects at MVP; C: add as full exam subjects | **B for MVP, A later** | Fewer subjects = less bilingual content to author and review (R-07); subjects are data so adding later needs no code | Prevents misleading "exam subject" claims | None for code; content production cost per subject (unknown) | Narrower MVP content scope | Yes |
+| OD-27 | State symbols and flags in mockups | A: remove; B: keep | **A** (owner decided) | Illustration and i18n component change only | Avoids implying official affiliation | None | None | Yes |
+| OD-28 | "Kutubxona" (Library) nav item not in inventory | A: not in MVP; B: MVP library of published lessons/glossary; C: downloadable materials (PDF) | **A**, revisit as P2 | Published lessons are already browsable through roadmap; downloads add copyright and storage work | Downloadable files raise copyright and file-safety questions | None now; storage cost if C | Keeps MVP scope | Yes |
