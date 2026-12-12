@@ -54,5 +54,6 @@ class Command(BaseCommand):
                     },
                 )
         call_command("load_regions")
+        call_command("load_districts")
         call_command("ensure_flags")
         self.stdout.write(self.style.SUCCESS("Development seed complete (draft consent texts are NOT legal texts)"))

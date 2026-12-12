@@ -1,0 +1,1260 @@
+{
+ "_source": "District names (uz Latin, ru) compiled from public administrative-division lists of the Republic of Uzbekistan, cross-checked against an open dataset (PyPI package 'uzbekistan' 2.9.0). Verification status: UNVERIFIED until checked against the official SOATO classifier (stat.uz). Uzbek apostrophes normalized to U+2018 (o‘, g‘) and U+2019 (tutuq belgisi). Some cities of regional subordination are included as listed in the source; completeness is part of the SOATO check.",
+ "verification_status": "UNVERIFIED",
+ "districts": [
+  {
+   "code": "QR-01",
+   "name_uz": "Amudaryo tumani",
+   "name_ru": "Амударьинский район",
+   "sort": 1
+  },
+  {
+   "code": "QR-02",
+   "name_uz": "Beruniy tumani",
+   "name_ru": "Берунийский район",
+   "sort": 2
+  },
+  {
+   "code": "QR-03",
+   "name_uz": "Kegayli tumani",
+   "name_ru": "Кегейлийский район",
+   "sort": 3
+  },
+  {
+   "code": "QR-04",
+   "name_uz": "Qonliko‘l tumani",
+   "name_ru": "Канлыкульский район",
+   "sort": 4
+  },
+  {
+   "code": "QR-05",
+   "name_uz": "Qorao‘zak tumani",
+   "name_ru": "Караузякский район",
+   "sort": 5
+  },
+  {
+   "code": "QR-06",
+   "name_uz": "Qo‘ng‘irot tumani",
+   "name_ru": "Кунградский район",
+   "sort": 6
+  },
+  {
+   "code": "QR-07",
+   "name_uz": "Mo‘ynoq tumani",
+   "name_ru": "Муйнакский район",
+   "sort": 7
+  },
+  {
+   "code": "QR-08",
+   "name_uz": "Nukus tumani",
+   "name_ru": "Нукусский район",
+   "sort": 8
+  },
+  {
+   "code": "QR-09",
+   "name_uz": "Nukus shahri",
+   "name_ru": "город Нукус",
+   "sort": 9
+  },
+  {
+   "code": "QR-10",
+   "name_uz": "Taxtako‘pir tumani",
+   "name_ru": "Тахтакупырский район",
+   "sort": 10
+  },
+  {
+   "code": "QR-11",
+   "name_uz": "To‘rtko‘l tumani",
+   "name_ru": "Турткульский район",
+   "sort": 11
+  },
+  {
+   "code": "QR-12",
+   "name_uz": "Xo‘jayli tumani",
+   "name_ru": "Ходжейлийский район",
+   "sort": 12
+  },
+  {
+   "code": "QR-13",
+   "name_uz": "Chimboy tumani",
+   "name_ru": "Чимбайский район",
+   "sort": 13
+  },
+  {
+   "code": "QR-14",
+   "name_uz": "Shumanay tumani",
+   "name_ru": "Шуманайский район",
+   "sort": 14
+  },
+  {
+   "code": "QR-15",
+   "name_uz": "Ellikqal’a tumani",
+   "name_ru": "Элликкалинский район",
+   "sort": 15
+  },
+  {
+   "code": "QR-16",
+   "name_uz": "Taxiatosh shahri",
+   "name_ru": "Тахиаташский район",
+   "sort": 16
+  },
+  {
+   "code": "QR-17",
+   "name_uz": "Bo‘zatov tumani",
+   "name_ru": "Бозатовский район",
+   "sort": 17
+  },
+  {
+   "code": "AN-01",
+   "name_uz": "Andijon shahri",
+   "name_ru": "город Андижан",
+   "sort": 1
+  },
+  {
+   "code": "AN-02",
+   "name_uz": "Andijon tumani",
+   "name_ru": "Андижанский район",
+   "sort": 2
+  },
+  {
+   "code": "AN-03",
+   "name_uz": "Asaka tumani",
+   "name_ru": "Асакинский район",
+   "sort": 3
+  },
+  {
+   "code": "AN-04",
+   "name_uz": "Baliqchi tumani",
+   "name_ru": "Балыкчинский район",
+   "sort": 4
+  },
+  {
+   "code": "AN-05",
+   "name_uz": "Buloqboshi tumani",
+   "name_ru": "Булакбашинский район",
+   "sort": 5
+  },
+  {
+   "code": "AN-06",
+   "name_uz": "Bo‘z tumani",
+   "name_ru": "Бозский район",
+   "sort": 6
+  },
+  {
+   "code": "AN-07",
+   "name_uz": "Jalaquduq tumani",
+   "name_ru": "Джалакудукский район",
+   "sort": 7
+  },
+  {
+   "code": "AN-08",
+   "name_uz": "Izbosgan tumani",
+   "name_ru": "Избасканский район",
+   "sort": 8
+  },
+  {
+   "code": "AN-09",
+   "name_uz": "Qorasuv shahri",
+   "name_ru": "город Карасув",
+   "sort": 9
+  },
+  {
+   "code": "AN-10",
+   "name_uz": "Qo‘rg‘ontepa tumani",
+   "name_ru": "Кургантепинский район",
+   "sort": 10
+  },
+  {
+   "code": "AN-11",
+   "name_uz": "Marhamat tumani",
+   "name_ru": "Мархаматский район",
+   "sort": 11
+  },
+  {
+   "code": "AN-12",
+   "name_uz": "Oltinko‘l tumani",
+   "name_ru": "Алтынкульский район",
+   "sort": 12
+  },
+  {
+   "code": "AN-13",
+   "name_uz": "Paxtaobod tumani",
+   "name_ru": "Пахтаабадский район",
+   "sort": 13
+  },
+  {
+   "code": "AN-14",
+   "name_uz": "Ulug‘nor tumani",
+   "name_ru": "Улугнорский район",
+   "sort": 14
+  },
+  {
+   "code": "AN-15",
+   "name_uz": "Xonabod tumani",
+   "name_ru": "город Ханабад",
+   "sort": 15
+  },
+  {
+   "code": "AN-16",
+   "name_uz": "Xo‘jaobod tumani",
+   "name_ru": "Ходжаабадский район",
+   "sort": 16
+  },
+  {
+   "code": "AN-17",
+   "name_uz": "Shahrixon tumani",
+   "name_ru": "Шахриханский район",
+   "sort": 17
+  },
+  {
+   "code": "AN-18",
+   "name_uz": "Asaka shahri",
+   "name_ru": "Асакинский район",
+   "sort": 18
+  },
+  {
+   "code": "BU-01",
+   "name_uz": "Buxoro shahri",
+   "name_ru": "город Бухара",
+   "sort": 1
+  },
+  {
+   "code": "BU-02",
+   "name_uz": "Buxoro tumani",
+   "name_ru": "Бухарский район",
+   "sort": 2
+  },
+  {
+   "code": "BU-03",
+   "name_uz": "Vobkent tumani",
+   "name_ru": "Вабкентский район",
+   "sort": 3
+  },
+  {
+   "code": "BU-04",
+   "name_uz": "G‘ijduvon tumani",
+   "name_ru": "Гиждуванский район",
+   "sort": 4
+  },
+  {
+   "code": "BU-05",
+   "name_uz": "Jondor tumani",
+   "name_ru": "Жондорский район",
+   "sort": 5
+  },
+  {
+   "code": "BU-06",
+   "name_uz": "Kogon tumani",
+   "name_ru": "Каганский район",
+   "sort": 6
+  },
+  {
+   "code": "BU-07",
+   "name_uz": "Kogon shahri",
+   "name_ru": "город Каган",
+   "sort": 7
+  },
+  {
+   "code": "BU-08",
+   "name_uz": "Qorako‘l tumani",
+   "name_ru": "Каракульский район",
+   "sort": 8
+  },
+  {
+   "code": "BU-09",
+   "name_uz": "Qorovulbozor tumani",
+   "name_ru": "Караулбазарский район",
+   "sort": 9
+  },
+  {
+   "code": "BU-10",
+   "name_uz": "Olot tumani",
+   "name_ru": "Алатский район",
+   "sort": 10
+  },
+  {
+   "code": "BU-11",
+   "name_uz": "Peshku tumani",
+   "name_ru": "Пешкунский район",
+   "sort": 11
+  },
+  {
+   "code": "BU-12",
+   "name_uz": "Romitan tumani",
+   "name_ru": "Ромитанский район",
+   "sort": 12
+  },
+  {
+   "code": "BU-13",
+   "name_uz": "Shofirkon tumani",
+   "name_ru": "Шафирканский район",
+   "sort": 13
+  },
+  {
+   "code": "JI-01",
+   "name_uz": "Arnasoy tumani",
+   "name_ru": "Арнасайский район",
+   "sort": 1
+  },
+  {
+   "code": "JI-02",
+   "name_uz": "Baxmal tumani",
+   "name_ru": "Бахмальский район",
+   "sort": 2
+  },
+  {
+   "code": "JI-03",
+   "name_uz": "G‘allaorol tumani",
+   "name_ru": "Галляаральский район",
+   "sort": 3
+  },
+  {
+   "code": "JI-04",
+   "name_uz": "Do‘stlik tumani",
+   "name_ru": "Дустликский район",
+   "sort": 4
+  },
+  {
+   "code": "JI-05",
+   "name_uz": "Sh.Rashidov tumani",
+   "name_ru": "Шараф-Рашидовский район",
+   "sort": 5
+  },
+  {
+   "code": "JI-06",
+   "name_uz": "Jizzax shahri",
+   "name_ru": "город Джизак",
+   "sort": 6
+  },
+  {
+   "code": "JI-07",
+   "name_uz": "Zarbdor tumani",
+   "name_ru": "Зарбдарский район",
+   "sort": 7
+  },
+  {
+   "code": "JI-08",
+   "name_uz": "Zafarobod tumani",
+   "name_ru": "Зафарабадский район",
+   "sort": 8
+  },
+  {
+   "code": "JI-09",
+   "name_uz": "Zomin tumani",
+   "name_ru": "Зааминский район",
+   "sort": 9
+  },
+  {
+   "code": "JI-10",
+   "name_uz": "Mirzacho‘l tumani",
+   "name_ru": "Мирзачульский район",
+   "sort": 10
+  },
+  {
+   "code": "JI-11",
+   "name_uz": "Paxtakor tumani",
+   "name_ru": "Пахтакорский район",
+   "sort": 11
+  },
+  {
+   "code": "JI-12",
+   "name_uz": "Forish tumani",
+   "name_ru": "Фаришский район",
+   "sort": 12
+  },
+  {
+   "code": "JI-13",
+   "name_uz": "Yangiobod tumani",
+   "name_ru": "Янгиабадский район",
+   "sort": 13
+  },
+  {
+   "code": "QA-01",
+   "name_uz": "G‘uzor tumani",
+   "name_ru": "Гузарский район",
+   "sort": 1
+  },
+  {
+   "code": "QA-02",
+   "name_uz": "Dehqonobod tumani",
+   "name_ru": "Дехканабадский район",
+   "sort": 2
+  },
+  {
+   "code": "QA-03",
+   "name_uz": "Qamashi tumani",
+   "name_ru": "Камашинский район",
+   "sort": 3
+  },
+  {
+   "code": "QA-04",
+   "name_uz": "Qarshi tumani",
+   "name_ru": "Каршинский район",
+   "sort": 4
+  },
+  {
+   "code": "QA-05",
+   "name_uz": "Qarshi shahri",
+   "name_ru": "город Карши",
+   "sort": 5
+  },
+  {
+   "code": "QA-06",
+   "name_uz": "Kasbi tumani",
+   "name_ru": "Касбийский район",
+   "sort": 6
+  },
+  {
+   "code": "QA-07",
+   "name_uz": "Kitob tumani",
+   "name_ru": "Китабский район",
+   "sort": 7
+  },
+  {
+   "code": "QA-08",
+   "name_uz": "Koson tumani",
+   "name_ru": "Касанский район",
+   "sort": 8
+  },
+  {
+   "code": "QA-09",
+   "name_uz": "Mirishkor tumani",
+   "name_ru": "Миришкорский район",
+   "sort": 9
+  },
+  {
+   "code": "QA-10",
+   "name_uz": "Muborak tumani",
+   "name_ru": "Мубарекский район",
+   "sort": 10
+  },
+  {
+   "code": "QA-11",
+   "name_uz": "Nishon tumani",
+   "name_ru": "Нишанский район",
+   "sort": 11
+  },
+  {
+   "code": "QA-12",
+   "name_uz": "Chiroqchi tumani",
+   "name_ru": "Чиракчинский район",
+   "sort": 12
+  },
+  {
+   "code": "QA-13",
+   "name_uz": "Shahrisabz tumani",
+   "name_ru": "Шахрисабзский район",
+   "sort": 13
+  },
+  {
+   "code": "QA-14",
+   "name_uz": "Yakkabog‘ tumani",
+   "name_ru": "Яккабагский район",
+   "sort": 14
+  },
+  {
+   "code": "QA-15",
+   "name_uz": "Shahrisabz shahri",
+   "name_ru": "Город Шахрисабз",
+   "sort": 15
+  },
+  {
+   "code": "QA-16",
+   "name_uz": "Ko‘kdala tumani",
+   "name_ru": "Кукдалинский район",
+   "sort": 16
+  },
+  {
+   "code": "NW-01",
+   "name_uz": "Zarafshon shahri",
+   "name_ru": "город Зарафшан",
+   "sort": 1
+  },
+  {
+   "code": "NW-02",
+   "name_uz": "Karmana tumani",
+   "name_ru": "Карманинский район",
+   "sort": 2
+  },
+  {
+   "code": "NW-03",
+   "name_uz": "Qiziltepa tumani",
+   "name_ru": "Кызылтепинский район",
+   "sort": 3
+  },
+  {
+   "code": "NW-04",
+   "name_uz": "Konimex tumani",
+   "name_ru": "Канимехский район",
+   "sort": 4
+  },
+  {
+   "code": "NW-05",
+   "name_uz": "Navbahor tumani",
+   "name_ru": "Навбахорский район",
+   "sort": 5
+  },
+  {
+   "code": "NW-06",
+   "name_uz": "Navoiy shahri",
+   "name_ru": "город Навои",
+   "sort": 6
+  },
+  {
+   "code": "NW-07",
+   "name_uz": "Nurota tumani",
+   "name_ru": "Нуратинский район",
+   "sort": 7
+  },
+  {
+   "code": "NW-08",
+   "name_uz": "Tomdi tumani",
+   "name_ru": "Тамдынский район",
+   "sort": 8
+  },
+  {
+   "code": "NW-09",
+   "name_uz": "Uchquduq tumani",
+   "name_ru": "Учкудукский район",
+   "sort": 9
+  },
+  {
+   "code": "NW-10",
+   "name_uz": "Xatirchi tumani",
+   "name_ru": "Хатырчинский район",
+   "sort": 10
+  },
+  {
+   "code": "NW-11",
+   "name_uz": "G‘ozg‘on shahri",
+   "name_ru": "Город Гозган",
+   "sort": 11
+  },
+  {
+   "code": "NG-01",
+   "name_uz": "Kosonsoy tumani",
+   "name_ru": "Касансайский район",
+   "sort": 1
+  },
+  {
+   "code": "NG-02",
+   "name_uz": "Mingbuloq tumani",
+   "name_ru": "Мингбулакский район",
+   "sort": 2
+  },
+  {
+   "code": "NG-03",
+   "name_uz": "Namangan tumani",
+   "name_ru": "Наманганский район",
+   "sort": 3
+  },
+  {
+   "code": "NG-04",
+   "name_uz": "Namangan shahri",
+   "name_ru": "город Наманган",
+   "sort": 4
+  },
+  {
+   "code": "NG-05",
+   "name_uz": "Norin tumani",
+   "name_ru": "Нарынский район",
+   "sort": 5
+  },
+  {
+   "code": "NG-06",
+   "name_uz": "Pop tumani",
+   "name_ru": "Папский район",
+   "sort": 6
+  },
+  {
+   "code": "NG-07",
+   "name_uz": "To‘raqo‘rg‘on tumani",
+   "name_ru": "Туракурганский район",
+   "sort": 7
+  },
+  {
+   "code": "NG-08",
+   "name_uz": "Uychi tumani",
+   "name_ru": "Уйчинский район",
+   "sort": 8
+  },
+  {
+   "code": "NG-09",
+   "name_uz": "Uchqo‘rg‘on tumani",
+   "name_ru": "Учкурганский район",
+   "sort": 9
+  },
+  {
+   "code": "NG-10",
+   "name_uz": "Chortoq tumani",
+   "name_ru": "Чартакский район",
+   "sort": 10
+  },
+  {
+   "code": "NG-11",
+   "name_uz": "Chust tumani",
+   "name_ru": "Чустский район",
+   "sort": 11
+  },
+  {
+   "code": "NG-12",
+   "name_uz": "Yangiqo‘rg‘on tumani",
+   "name_ru": "Янгикурганский район",
+   "sort": 12
+  },
+  {
+   "code": "NG-13",
+   "name_uz": "Davlatobod tumani",
+   "name_ru": "Давлатабадский район",
+   "sort": 13
+  },
+  {
+   "code": "SA-01",
+   "name_uz": "Bulung‘ur tumani",
+   "name_ru": "Булунгурский район",
+   "sort": 1
+  },
+  {
+   "code": "SA-02",
+   "name_uz": "Jomboy tumani",
+   "name_ru": "Джамбайский район",
+   "sort": 2
+  },
+  {
+   "code": "SA-03",
+   "name_uz": "Ishtixon tumani",
+   "name_ru": "Иштыханский район",
+   "sort": 3
+  },
+  {
+   "code": "SA-04",
+   "name_uz": "Kattaqo‘rg‘on tumani",
+   "name_ru": "Каттакурганский район",
+   "sort": 4
+  },
+  {
+   "code": "SA-05",
+   "name_uz": "Kattaqo‘rg‘on shahri",
+   "name_ru": "город Каттакурган",
+   "sort": 5
+  },
+  {
+   "code": "SA-06",
+   "name_uz": "Qo‘shrabot tumani",
+   "name_ru": "Кошрабадский район",
+   "sort": 6
+  },
+  {
+   "code": "SA-07",
+   "name_uz": "Narpay tumani",
+   "name_ru": "Нарпайский район",
+   "sort": 7
+  },
+  {
+   "code": "SA-08",
+   "name_uz": "Nurabod tumani",
+   "name_ru": "Нурабадский район",
+   "sort": 8
+  },
+  {
+   "code": "SA-09",
+   "name_uz": "Oqdaryo tumani",
+   "name_ru": "Акдарьинский район",
+   "sort": 9
+  },
+  {
+   "code": "SA-10",
+   "name_uz": "Payariq tumani",
+   "name_ru": "Пайарыкский район",
+   "sort": 10
+  },
+  {
+   "code": "SA-11",
+   "name_uz": "Pastarg‘om tumani",
+   "name_ru": "Пастдаргомский район",
+   "sort": 11
+  },
+  {
+   "code": "SA-12",
+   "name_uz": "Paxtachi tumani",
+   "name_ru": "Пахтачийский район",
+   "sort": 12
+  },
+  {
+   "code": "SA-13",
+   "name_uz": "Samarqand tumani",
+   "name_ru": "Самаркандский район",
+   "sort": 13
+  },
+  {
+   "code": "SA-14",
+   "name_uz": "Samarqand shahri",
+   "name_ru": "город Самарканд",
+   "sort": 14
+  },
+  {
+   "code": "SA-15",
+   "name_uz": "Toyloq tumani",
+   "name_ru": "Тайлакский район",
+   "sort": 15
+  },
+  {
+   "code": "SA-16",
+   "name_uz": "Urgut tumani",
+   "name_ru": "Ургутский район",
+   "sort": 16
+  },
+  {
+   "code": "SU-01",
+   "name_uz": "Angor tumani",
+   "name_ru": "Ангорский район",
+   "sort": 1
+  },
+  {
+   "code": "SU-02",
+   "name_uz": "Boysun tumani",
+   "name_ru": "Байсунский район",
+   "sort": 2
+  },
+  {
+   "code": "SU-03",
+   "name_uz": "Denov tumani",
+   "name_ru": "Денауский район",
+   "sort": 3
+  },
+  {
+   "code": "SU-04",
+   "name_uz": "Jarqo‘rg‘on tumani",
+   "name_ru": "Джаркурганский район",
+   "sort": 4
+  },
+  {
+   "code": "SU-05",
+   "name_uz": "Qiziriq tumani",
+   "name_ru": "Кизирикский район",
+   "sort": 5
+  },
+  {
+   "code": "SU-06",
+   "name_uz": "Qo‘mqo‘rg‘on tumani",
+   "name_ru": "Кумкурганский район",
+   "sort": 6
+  },
+  {
+   "code": "SU-07",
+   "name_uz": "Muzrabot tumani",
+   "name_ru": "Музрабадский район",
+   "sort": 7
+  },
+  {
+   "code": "SU-08",
+   "name_uz": "Oltinsoy tumani",
+   "name_ru": "Алтынсайский район",
+   "sort": 8
+  },
+  {
+   "code": "SU-09",
+   "name_uz": "Sariosiyo tumani",
+   "name_ru": "Сариасийский район",
+   "sort": 9
+  },
+  {
+   "code": "SU-10",
+   "name_uz": "Termiz tumani",
+   "name_ru": "Термезский район",
+   "sort": 10
+  },
+  {
+   "code": "SU-11",
+   "name_uz": "Termiz shahri",
+   "name_ru": "город Термез",
+   "sort": 11
+  },
+  {
+   "code": "SU-12",
+   "name_uz": "Uzun tumani",
+   "name_ru": "Узунский район",
+   "sort": 12
+  },
+  {
+   "code": "SU-13",
+   "name_uz": "Sherobod tumani",
+   "name_ru": "Шерабадский район",
+   "sort": 13
+  },
+  {
+   "code": "SU-14",
+   "name_uz": "Sho‘rchi tumani",
+   "name_ru": "Шурчинский район",
+   "sort": 14
+  },
+  {
+   "code": "SU-15",
+   "name_uz": "Bandixon tumani",
+   "name_ru": "Бандиханский район",
+   "sort": 15
+  },
+  {
+   "code": "SI-01",
+   "name_uz": "Boyovut tumani",
+   "name_ru": "Баяутский район",
+   "sort": 1
+  },
+  {
+   "code": "SI-02",
+   "name_uz": "Guliston tumani",
+   "name_ru": "Гулистанский район",
+   "sort": 2
+  },
+  {
+   "code": "SI-03",
+   "name_uz": "Guliston shahri",
+   "name_ru": "город Гулистан",
+   "sort": 3
+  },
+  {
+   "code": "SI-04",
+   "name_uz": "Mirzaobod tumani",
+   "name_ru": "Мирзаабадский район",
+   "sort": 4
+  },
+  {
+   "code": "SI-05",
+   "name_uz": "Oqoltin tumani",
+   "name_ru": "Акалтынский район",
+   "sort": 5
+  },
+  {
+   "code": "SI-06",
+   "name_uz": "Sayxunobod tumani",
+   "name_ru": "Сайхунабадский район",
+   "sort": 6
+  },
+  {
+   "code": "SI-07",
+   "name_uz": "Sardoba tumani",
+   "name_ru": "Сардобский район",
+   "sort": 7
+  },
+  {
+   "code": "SI-08",
+   "name_uz": "Sirdaryo tumani",
+   "name_ru": "Сырдарьинский район",
+   "sort": 8
+  },
+  {
+   "code": "SI-09",
+   "name_uz": "Xavos tumani",
+   "name_ru": "Хавастский район",
+   "sort": 9
+  },
+  {
+   "code": "SI-10",
+   "name_uz": "Shirin shahri",
+   "name_ru": "город Ширин",
+   "sort": 10
+  },
+  {
+   "code": "SI-11",
+   "name_uz": "Yangiyer shahri",
+   "name_ru": "город Янгиер",
+   "sort": 11
+  },
+  {
+   "code": "TO-01",
+   "name_uz": "Angiren shahri",
+   "name_ru": "город Ангрен",
+   "sort": 1
+  },
+  {
+   "code": "TO-02",
+   "name_uz": "Bekabod tumani",
+   "name_ru": "Бекабадский район",
+   "sort": 2
+  },
+  {
+   "code": "TO-03",
+   "name_uz": "Bekabod shahri",
+   "name_ru": "город Бекабад",
+   "sort": 3
+  },
+  {
+   "code": "TO-04",
+   "name_uz": "Bo‘ka tumani",
+   "name_ru": "Букинский район",
+   "sort": 4
+  },
+  {
+   "code": "TO-05",
+   "name_uz": "Bo‘stonliq tumani",
+   "name_ru": "Бостанлыкский район",
+   "sort": 5
+  },
+  {
+   "code": "TO-06",
+   "name_uz": "Zangiota tumani",
+   "name_ru": "Зангиатинский район",
+   "sort": 6
+  },
+  {
+   "code": "TO-07",
+   "name_uz": "Qibray tumani",
+   "name_ru": "Кибрайский район",
+   "sort": 7
+  },
+  {
+   "code": "TO-08",
+   "name_uz": "Quyichirchiq tumani",
+   "name_ru": "Куйичирчикский район",
+   "sort": 8
+  },
+  {
+   "code": "TO-09",
+   "name_uz": "Oqqo‘rg‘on tumani",
+   "name_ru": "Аккурганский район",
+   "sort": 9
+  },
+  {
+   "code": "TO-10",
+   "name_uz": "Olmaliq shahri",
+   "name_ru": "город Алмалык",
+   "sort": 10
+  },
+  {
+   "code": "TO-11",
+   "name_uz": "Ohangaron tumani",
+   "name_ru": "Ахангаранский район",
+   "sort": 11
+  },
+  {
+   "code": "TO-12",
+   "name_uz": "Parkent tumani",
+   "name_ru": "Паркентский район",
+   "sort": 12
+  },
+  {
+   "code": "TO-13",
+   "name_uz": "Piskent tumani",
+   "name_ru": "Пскентский район",
+   "sort": 13
+  },
+  {
+   "code": "TO-14",
+   "name_uz": "O‘rtachirchiq tumani",
+   "name_ru": "Уртачирчикский район",
+   "sort": 14
+  },
+  {
+   "code": "TO-15",
+   "name_uz": "Chinoz tumani",
+   "name_ru": "Чиназский район",
+   "sort": 15
+  },
+  {
+   "code": "TO-16",
+   "name_uz": "Chirchiq shahri",
+   "name_ru": "город Чирчик",
+   "sort": 16
+  },
+  {
+   "code": "TO-17",
+   "name_uz": "Yuqorichirchiq tumani",
+   "name_ru": "Юкоричирчикский район",
+   "sort": 17
+  },
+  {
+   "code": "TO-18",
+   "name_uz": "Yangiyo‘l tumani",
+   "name_ru": "Янгиюльский район",
+   "sort": 18
+  },
+  {
+   "code": "TO-19",
+   "name_uz": "Ohangaron shahri",
+   "name_ru": "город Ахангаранский",
+   "sort": 19
+  },
+  {
+   "code": "TO-20",
+   "name_uz": "Yangiyo‘l shahri",
+   "name_ru": "город Янгиюль",
+   "sort": 20
+  },
+  {
+   "code": "TO-21",
+   "name_uz": "Toshkent tumani",
+   "name_ru": "Ташкентский район",
+   "sort": 21
+  },
+  {
+   "code": "FA-01",
+   "name_uz": "Beshariq tumani",
+   "name_ru": "Бешарыкский район",
+   "sort": 1
+  },
+  {
+   "code": "FA-02",
+   "name_uz": "Bog‘dod tumani",
+   "name_ru": "Багдадский район",
+   "sort": 2
+  },
+  {
+   "code": "FA-03",
+   "name_uz": "Buvayda tumani",
+   "name_ru": "Бувайдинский район",
+   "sort": 3
+  },
+  {
+   "code": "FA-04",
+   "name_uz": "Dang‘ara tumani",
+   "name_ru": "Дангаринский район",
+   "sort": 4
+  },
+  {
+   "code": "FA-05",
+   "name_uz": "Yozyovon tumani",
+   "name_ru": "Язъяванский район",
+   "sort": 5
+  },
+  {
+   "code": "FA-06",
+   "name_uz": "Quva tumani",
+   "name_ru": "Кувинский район",
+   "sort": 6
+  },
+  {
+   "code": "FA-07",
+   "name_uz": "Quvasoy shahri",
+   "name_ru": "город Кувасай",
+   "sort": 7
+  },
+  {
+   "code": "FA-08",
+   "name_uz": "Qo‘qon shahri",
+   "name_ru": "город Коканд",
+   "sort": 8
+  },
+  {
+   "code": "FA-09",
+   "name_uz": "Qo‘shtepa tumani",
+   "name_ru": "Куштепинский район",
+   "sort": 9
+  },
+  {
+   "code": "FA-10",
+   "name_uz": "Marg‘ilon shahri",
+   "name_ru": "город Маргилан",
+   "sort": 10
+  },
+  {
+   "code": "FA-11",
+   "name_uz": "Oltiariq tumani",
+   "name_ru": "Алтыарыкский район",
+   "sort": 11
+  },
+  {
+   "code": "FA-12",
+   "name_uz": "Rishton tumani",
+   "name_ru": "Риштанский район",
+   "sort": 12
+  },
+  {
+   "code": "FA-13",
+   "name_uz": "So‘x tumani",
+   "name_ru": "Сохский район",
+   "sort": 13
+  },
+  {
+   "code": "FA-14",
+   "name_uz": "Toshloq tumani",
+   "name_ru": "Ташлакский район",
+   "sort": 14
+  },
+  {
+   "code": "FA-15",
+   "name_uz": "Uchko‘prik tumani",
+   "name_ru": "Учкуприкский район",
+   "sort": 15
+  },
+  {
+   "code": "FA-16",
+   "name_uz": "O‘zbekiston tumani",
+   "name_ru": "Узбекистанский район",
+   "sort": 16
+  },
+  {
+   "code": "FA-17",
+   "name_uz": "Farg‘ona tumani",
+   "name_ru": "Ферганский район",
+   "sort": 17
+  },
+  {
+   "code": "FA-18",
+   "name_uz": "Farg‘ona shahri",
+   "name_ru": "город Фергана",
+   "sort": 18
+  },
+  {
+   "code": "FA-19",
+   "name_uz": "Furqat tumani",
+   "name_ru": "Фуркатский район",
+   "sort": 19
+  },
+  {
+   "code": "XO-01",
+   "name_uz": "Bog‘ot tumani",
+   "name_ru": "Багатский район",
+   "sort": 1
+  },
+  {
+   "code": "XO-02",
+   "name_uz": "Gurlan tumani",
+   "name_ru": "Гурленский район",
+   "sort": 2
+  },
+  {
+   "code": "XO-03",
+   "name_uz": "Qo‘shko‘pir tumani",
+   "name_ru": "Кошкупырский район",
+   "sort": 3
+  },
+  {
+   "code": "XO-04",
+   "name_uz": "Urganch tumani",
+   "name_ru": "Ургенчский район",
+   "sort": 4
+  },
+  {
+   "code": "XO-05",
+   "name_uz": "Urganch shahri",
+   "name_ru": "город Ургенч",
+   "sort": 5
+  },
+  {
+   "code": "XO-06",
+   "name_uz": "Xiva tumani",
+   "name_ru": "Хивинский район",
+   "sort": 6
+  },
+  {
+   "code": "XO-07",
+   "name_uz": "Xazarasp tumani",
+   "name_ru": "Хазараспский район",
+   "sort": 7
+  },
+  {
+   "code": "XO-08",
+   "name_uz": "Xonqa tumani",
+   "name_ru": "Ханкинский район",
+   "sort": 8
+  },
+  {
+   "code": "XO-09",
+   "name_uz": "Shavot tumani",
+   "name_ru": "Шаватский район",
+   "sort": 9
+  },
+  {
+   "code": "XO-10",
+   "name_uz": "Yangiariq tumani",
+   "name_ru": "Янгиарыкский район",
+   "sort": 10
+  },
+  {
+   "code": "XO-11",
+   "name_uz": "Yangibozor tumani",
+   "name_ru": "Янгибазарский район",
+   "sort": 11
+  },
+  {
+   "code": "XO-12",
+   "name_uz": "Xiva shahri",
+   "name_ru": "город Хива",
+   "sort": 12
+  },
+  {
+   "code": "XO-13",
+   "name_uz": "Do‘stlik shahri",
+   "name_ru": "Дўстлик",
+   "sort": 13
+  },
+  {
+   "code": "XO-14",
+   "name_uz": "Tuproqqala tumani",
+   "name_ru": "Тироккальский район",
+   "sort": 14
+  },
+  {
+   "code": "TK-01",
+   "name_uz": "Bektimer tumani",
+   "name_ru": "Бектемирский район",
+   "sort": 1
+  },
+  {
+   "code": "TK-02",
+   "name_uz": "Mirzo Ulug‘bek tumani",
+   "name_ru": "Мирзо-Улугбекский район",
+   "sort": 2
+  },
+  {
+   "code": "TK-03",
+   "name_uz": "Mirobod tumani",
+   "name_ru": "Мирабадский район",
+   "sort": 3
+  },
+  {
+   "code": "TK-04",
+   "name_uz": "Olmazor tumani",
+   "name_ru": "Алмазарский район",
+   "sort": 4
+  },
+  {
+   "code": "TK-05",
+   "name_uz": "Sirg‘ali tumani",
+   "name_ru": "Сергелийский район",
+   "sort": 5
+  },
+  {
+   "code": "TK-06",
+   "name_uz": "Uchtepa tumani",
+   "name_ru": "Учтепинский район",
+   "sort": 6
+  },
+  {
+   "code": "TK-07",
+   "name_uz": "Yashnobod tumani",
+   "name_ru": "Яшнободский район",
+   "sort": 7
+  },
+  {
+   "code": "TK-08",
+   "name_uz": "Chilonzor tumani",
+   "name_ru": "Чиланзарский район",
+   "sort": 8
+  },
+  {
+   "code": "TK-09",
+   "name_uz": "Shayxontohur tumani",
+   "name_ru": "Шайхантахурский район",
+   "sort": 9
+  },
+  {
+   "code": "TK-10",
+   "name_uz": "Yunusobod tumani",
+   "name_ru": "Юнусабадский район",
+   "sort": 10
+  },
+  {
+   "code": "TK-11",
+   "name_uz": "Yakkasaroy tumani",
+   "name_ru": "Яккасарайский район",
+   "sort": 11
+  },
+  {
+   "code": "TK-12",
+   "name_uz": "Yangihayot tumani",
+   "name_ru": "Янгихаётский район",
+   "sort": 12
+  }
+ ]
+}
