@@ -53,7 +53,8 @@ _handlers: dict[str, list[EventHandler]] = {}
 
 def subscribe(topic: str, handler: EventHandler) -> None:
     """Register an idempotent consumer for a topic. Called from AppConfig.ready()."""
-    _handlers.setdefault(topic, []).append(handler)
+    if handler not in _handlers.setdefault(topic, []):
+        _handlers[topic].append(handler)
 
 
 def publish(topic: str, payload: dict[str, Any]) -> OutboxEvent:
@@ -77,7 +78,8 @@ def dispatch_pending(batch_size: int = 100) -> int:
         for event in events:
             try:
                 for handler in _handlers.get(event.topic, []):
-                    handler(event.payload_json)
+                    # event_id lets consumers deduplicate (at-least-once delivery).
+                    handler({**event.payload_json, "event_id": event.pk})
             except Exception as exc:  # noqa: BLE001 - a failing consumer must not block the queue
                 event.attempts += 1
                 event.last_error = type(exc).__name__

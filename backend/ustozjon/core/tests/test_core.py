@@ -40,7 +40,7 @@ def test_outbox_dispatch_is_at_least_once_and_retries_failures() -> None:
     assert event.attempts == 1
     OutboxEvent.objects.update(available_at=event.created_at)
     assert services.dispatch_pending() == 1
-    assert received == [{"id": 1}]
+    assert received == [{"id": 1, "event_id": event.pk}]
     assert OutboxEvent.objects.get().status == "DISPATCHED"
 
 
