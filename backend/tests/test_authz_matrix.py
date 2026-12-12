@@ -18,7 +18,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from conftest import login_child, login_parent, login_staff
-from ustozjon.identity import crypto
+from ustozjon.identity import crypto, privacy
 from ustozjon.identity.models import (
     AuthIdentity,
     ConsentRecord,
@@ -200,9 +200,8 @@ def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
         requested_by=parent_linked.parent_profile,
         kind=DataRequest.Kind.EXPORT,
         subject=DataRequest.Subject.ACCOUNT,
-        status=DataRequest.Status.READY,
-        export_json={"format": "test"},
     )
+    privacy.complete_export(export.pk)  # encrypted, READY
     deletion = DataRequest.objects.create(
         requested_by=parent_linked.parent_profile,
         kind=DataRequest.Kind.DELETE,

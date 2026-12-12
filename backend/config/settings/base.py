@@ -197,6 +197,9 @@ TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET", "")  # empty: webhook e
 
 # Application-level encryption key for secrets at rest (TOTP secrets). Fernet key, base64.
 FIELD_ENCRYPTION_KEY = env("FIELD_ENCRYPTION_KEY", required=True)
+# Key ring for authenticated encryption of personal-data exports (identity/export_crypto.py, F-05):
+# "<key id>:<secret>[,<key id>:<secret>...]", first entry encrypts. Server environment only; never in git or the DB.
+DATA_EXPORT_KEYS = env("DATA_EXPORT_KEYS", required=True)
 # Salt for hashing IPs and user agents in audit and consent records.
 AUDIT_HASH_SALT = env("AUDIT_HASH_SALT", required=True)
 

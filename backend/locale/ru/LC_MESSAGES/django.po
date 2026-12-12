@@ -215,3 +215,6 @@ msgstr "К вашему аккаунту Ustozjon добавлен способ 
 msgid "A sign-in method (%(method)s) was removed from your Ustozjon account. If this was not you, contact support."
 msgstr "Из вашего аккаунта Ustozjon удалён способ входа (%(method)s). Если это были не вы, обратитесь в поддержку."
 
+
+msgid "This export is no longer available. Please request a new one"
+msgstr "Эта выгрузка больше недоступна. Пожалуйста, запросите новую"
