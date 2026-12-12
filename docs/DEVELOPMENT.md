@@ -41,11 +41,22 @@ Use separate browser profiles for the student app and Studio: on `localhost` the
 4. Log out, open "Men o‘quvchiman" and sign in with the child's login and PIN — or use
    "Shu qurilmada farzandim kirsin" from the parent page.
 
+## Phase 1 parent workflows
+- **Guardians:** parent page → "Vasiylar" → invite a second `+998…` number. The `[MOCK SMS]` invitation with the
+  link appears in Mailpit. The invitee registers with that number, accepts both consents, opens the link and accepts;
+  the first parent gets a notification and approves.
+- **Data and privacy:** parent page → "Ma’lumotlar va maxfiylik". Export and deletion need the current password.
+  Exports are built by the Celery worker (notification when ready); deletions are scheduled 14 days ahead and can be
+  cancelled. `beat` runs `process_due_data_requests` every minute.
+- **Districts:** `seed_dev` loads 14 regions and 209 districts (`load_districts`, marked UNVERIFIED).
+
 ## Staff accounts and Studio
-Staff accounts are created by an operator (no self sign-up):
+The first `SUPER_ADMIN` is created by an operator (no self sign-up, and `SUPER_ADMIN` cannot be invited):
 ```bash
-docker compose exec backend python manage.py create_staff_user --email teacher@example.test --role TEACHER
+docker compose exec backend python manage.py create_staff_user --email admin@example.test --role SUPER_ADMIN
 ```
+A signed-in `SUPER_ADMIN` (after MFA) invites other staff at http://localhost:3001/staff-invites; the e-mail with the
+`/accept-invite#token=…` link appears in Mailpit (72 h, single use).
 Sign in at http://localhost:3001, set up TOTP with an authenticator app, then Studio opens. Without MFA every
 Studio API call returns `403 mfa_required`.
 

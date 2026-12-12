@@ -1,7 +1,9 @@
 # Ustozjon — Phased Implementation Roadmap and Acceptance Criteria
 
-Status: **Phase 0 approved and merged (PR #1) on 2026-12-12. Phase 1 started on 2026-12-12 with the owner's explicit approval.** **Each phase starts only after explicit owner approval** [CONFIRMED]. Durations are not
-estimated here because team size and budget are not yet approved (OD-18); they will be added once known.
+Status: **Phase 0 approved and merged (PR #1) on 2026-12-12. Phase 1 started on 2026-12-12 with the owner's explicit approval.** **Each phase starts only after explicit owner approval** [CONFIRMED]. **Team and
+targets (OD-18, approved 2026-12-12):** Firdavs — founder, CTO and system architect; his sister — head teacher and
+content owner; Claude Code — primary implementation; ChatGPT — independent architecture/security review. Flexible
+planning targets, not strict deadlines: **closed beta March 2027**, **nationwide launch April–May 2027**.
 
 Every phase also inherits the **Definition of Done** (master prompt §14): agreed acceptance criteria met, relevant
 automated tests pass, security checks executed, docs updated, localization verified, limitations and mocks
@@ -42,11 +44,13 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC1-9 Mock providers refuse to load in production mode (test).
   - AC1-10 Design tokens implemented with verified contrast for all control states (DESIGN_PACKAGE_REVIEW §4.1);
     language selector uses text labels `O‘zbekcha` / `Русский`; no flags or state imagery.
-- **Status:** in progress (started 2026-12-12). Part 1 delivered on branch `claude/project-thread-ry2snp` (PR #2):
-  monorepo, Docker dev stack, core/platform/geo/identity, Nuxt student app and Studio shells, CI. Progress per AC is in
+- **Status:** in progress (started 2026-12-12), implementation complete on branch `claude/project-thread-ry2snp`
+  (PR #2, not merged): monorepo, Docker dev stack, core/platform/geo/identity/notifications, districts, guardian and
+  staff invitations, data export/deletion, parent notifications, Nuxt student app and Studio, CI, Lighthouse check,
+  mascot evaluation, auth security review. Awaiting owner review. Progress per AC is in
   [`PHASE_1_STATUS.md`](PHASE_1_STATUS.md).
-- **Start conditions:** met — owner's start approval ✅ (2026-12-12); OD-04, OD-05, OD-08, OD-16, OD-17 ✅ approved
-  2026-12-12; OD-18 (team size/timeline) still open — it affects scheduling only, not the work itself.
+- **Start conditions:** met — owner's start approval ✅ (2026-12-12); OD-04, OD-05, OD-08, OD-16, OD-17, OD-18 ✅ approved
+  2026-12-12.
 - **Environment:** local development environment only (Docker Compose on developer machines, GitHub Actions CI).
   No staging or production resources; OD-07 (production hosting) remains a later-phase decision.
 - **Implementation plan:** (1) repo skeleton + CI; (2) Docker dev stack; (3) core/platform; (4) identity + consent;

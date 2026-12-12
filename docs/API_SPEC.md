@@ -69,9 +69,18 @@ Legend: R read, W write, A approve/publish, — none, (own) only own/linked obje
 | POST | `/staff/mfa/totp/setup/`, `/staff/mfa/totp/verify/` | staff | required before Studio access |
 | GET/POST | `/parent/children/` | parent | create child profile (after consent) |
 | GET/PATCH | `/parent/children/{id}/` | parent (linked) | — |
-| POST | `/parent/children/{id}/guardian-invites/` | parent (primary) | invite second guardian |
+| POST | `/parent/children/{id}/guardian-invites/` | parent (primary) | invite a guardian by phone (mock SMS in dev); per-parent throttle |
+| GET | `/parent/children/{id}/guardians/` | parent (linked) | guardians and their link status |
+| POST | `/parent/children/{id}/guardians/{link_id}/approve/` | parent (primary) | approve a `PENDING_INVITE` link |
+| DELETE | `/parent/children/{id}/guardians/{link_id}/` | parent (primary) | revoke a non-primary guardian |
+| POST | `/parent/guardian-invites/accept/` | parent | `{token}`; phone must match the invite; consent required |
+| GET | `/me/notifications/`; POST `/me/notifications/read-all/`, `/me/notifications/{id}/read/` | auth (own only) | parent notifications from domain events |
 | GET/POST | `/parent/consents/`, POST `/parent/consents/{id}/withdraw/` | parent | versioned consent |
-| POST | `/parent/data-requests/` | parent | `EXPORT` / `DELETE`; Idempotency-Key |
+| GET/POST | `/parent/data-requests/` | parent | `EXPORT` / `DELETE` of `ACCOUNT` or `CHILD`; Idempotency-Key + current `password` (re-auth) |
+| GET | `/parent/data-requests/{id}/download/` | parent (requester) | ready export as JSON attachment; audited; expires after 7 days |
+| POST | `/parent/data-requests/{id}/cancel/` | parent (requester) | cancel a scheduled deletion within the 14-day grace period |
+| GET/POST | `/studio/staff-invites/`, POST `/studio/staff-invites/{id}/revoke/` | SUPER_ADMIN + MFA | e-mail invitation, 72 h, single use; `SUPER_ADMIN` not invitable |
+| POST | `/auth/staff/accept-invite/` | anon | `{token, password}`; creates the staff account; TOTP set up at first sign-in |
 | GET | `/geo/regions/`, `/geo/regions/{id}/districts/` | any | cached |
 
 ### 3.2 Student learning (`learning`, `cms` read side)
@@ -127,6 +136,8 @@ moderation queue; feature flags and settings (SUPER_ADMIN); audit log (SUPER_ADM
 `not_authenticated`, `permission_denied`, `not_found`, `validation_error`, `idempotency_conflict`,
 `deadline_passed`, `quota_exceeded`, `feature_disabled` (internal only; public returns `not_found`),
 `cycle_detected`, `translation_outdated`, `self_review_forbidden`, `consent_required`, `rate_limited`.
+Phase 1 additions (authoritative list: `backend/ustozjon/core/errors.py`): `account_suspended`, `invite_invalid`,
+`guardian_limit_reached`, `idempotency_key_required`, `weak_password`, `reauth_failed`.
 
 ## 5. Contract testing
 - OpenAPI schema is committed and diffed in CI; breaking changes fail CI unless the version is bumped.

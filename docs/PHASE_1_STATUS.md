@@ -13,7 +13,7 @@ This file tracks acceptance criteria (ROADMAP §Phase 1) and is replaced by a Ph
 | AC1-4 Authz matrix for every endpoint | Met | `backend/tests/test_authz_matrix.py` (fails CI if a URL or view method has no entry) |
 | AC1-5 Flags enforced server-side, disabled → 404 | Met | `platform/tests/test_flags.py` |
 | AC1-6 i18n key parity, raw-string lint, uz default verified by E2E | Met | `tests/unit/i18n.test.ts` (both apps), ESLint `no-raw-text`, E2E "Uzbek (Latin) is the default language" |
-| AC1-7 CI: ruff, mypy, bandit, semgrep, pip-audit, npm audit, gitleaks, pytest, vitest, Playwright | Workflow written; first green run pending on PR #2 | `.github/workflows/ci.yml`. Locally run: all except Semgrep (registry blocked in the build sandbox) |
+| AC1-7 CI: ruff, mypy, bandit, semgrep, pip-audit, npm audit, gitleaks, pytest, vitest, Playwright | Met — all CI jobs green on PR #2 (head `ac27dd2`); re-verified after part 2 | `.github/workflows/ci.yml`. Locally run: all except Semgrep (registry blocked in the build sandbox) |
 | AC1-8 Lock files pinned; ADR-0009 updated | Met | `backend/uv.lock`, `pnpm-lock.yaml`, ADR-0009 "Phase 1 result" |
 | AC1-9 Mock providers refused in production | Met | `core/tests/test_core.py` (runtime loader + system check `ustozjon.E001`) |
 | AC1-10 Tokens with verified contrast; text language selector; no flags | Met | `packages/design-tokens` (22 measured pairs), `LanguageSwitcher.vue` |
@@ -25,15 +25,44 @@ T3 (session rotation on login and MFA, revocable sessions, PIN lockout + `identi
 T5 (CSRF on unsafe methods, SameSite=Lax), T10 (gitleaks clean, no secrets in repo or frontend), T18 (JSON logs with
 PII scrubbing, IP hashing in audit/consent).
 
-## Remaining Phase 1 work (next part)
-- F-09 districts: reviewed district list as data (only the 14 regions are loaded now).
-- F-11 base: account export and deletion workflow (flag `data_requests`, off).
-- F-06: staff invitation flow (staff accounts are currently created by an operator command).
-- Guardian invite (`guardian_invites`, off); parent notification delivery for PIN lockout (event already emitted).
-- Native-speaker review of uz/ru strings (R-22); Lighthouse budget check; mascot technology spike (OD-09).
-- OD-18 (team size, timeline) from the owner.
+## Part 2 (same PR #2) — remaining Phase 1 requirements from the owner's 2026-12-12 message
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Uzbekistan districts reference data | Done, **data UNVERIFIED** (R-25) | 209 districts in `geo/data/districts.json`, loader `load_districts`, `geo/tests/test_geo.py` |
+| Account data export and deletion | Done (flag `data_requests` on) | `identity/privacy.py`, `identity/tests/test_privacy.py`, parent page `/parent/privacy`, E2E export test |
+| Secure staff invitation | Done | `identity/invitations.py`, `test_invitations.py`, Studio `/staff-invites`, `/accept-invite`; browser smoke |
+| Guardian invitation | Done (flag `guardian_invites` on) | `test_invitations.py`, `/parent/children/{id}/guardians`, `/guardian-invite`; browser smoke |
+| Parent notifications | Done (in-app; SMS/e-mail delivery is a production blocker) | `ustozjon/notifications/`, `test_notifications.py`, `/parent/notifications` |
+| uz/ru localization verification | Done (automated); native-speaker review still needed (R-22) | key/placeholder parity, every backend error code present in both web catalogs, `.po` completeness, U+2018 apostrophe check (`core/tests/test_localization.py`, `tests/unit/i18n.test.ts`) |
+| Lighthouse performance | Done — budget met | `docs/quality/LIGHTHOUSE_PHASE_1.md` (Perf 100, JS 101–104 KB gzip, LCP ~0.76 s simulated) |
+| AI Ustozjon mascot technology evaluation | Done — recommendation, owner decides (OD-09) | `docs/research/MASCOT_TECHNOLOGY_EVALUATION.md` |
+| Auth/authz security review | Done — 3 findings fixed, 4 open/accepted | `docs/security/AUTH_SECURITY_REVIEW_PHASE_1.md` |
+| OD-18 team and targets | Recorded | `OPEN_DECISIONS.md`, `ROADMAP.md` |
+
+### Test and check results (local, 2026-12-12, actual output)
+- Backend: `pytest` **153 passed**; ruff, ruff format, mypy (83 files), import-linter (6 contracts kept), bandit,
+  pip-audit ("No known vulnerabilities found"), `makemigrations --check` ("No changes detected") — all clean.
+- Web (frontend + studio): ESLint, `nuxt typecheck`, Vitest **5 + 5 passed**, production builds OK.
+- Playwright (compose stack): **4 passed** (uz default; uz and ru parent→child journey; export → notification →
+  download).
+- Browser smoke (not in CI): guardian invite → accept → approve (invitee sees 0 children before, 1 after);
+  child deletion scheduled and cancelled; staff invite accepted once, reuse rejected; new teacher gets 403 from the
+  Studio API before MFA.
+- gitleaks: no leaks. `pnpm audit`: 0 high/critical (CI gate); 6 moderate in build tooling (`glob`, `minimatch`,
+  transitive) — not runtime code, tracked for the next dependency update.
+- Semgrep runs only in CI (registry blocked in the build sandbox). GitHub CI results are in PR #2.
+
+### Open items before Phase 1 can be closed
+- Owner review and approval of PR #2 (not merged).
+- GitGuardian check stays red only because of the historical throwaway CI password in an old commit; the owner can
+  mark incident 43106447 as a false positive in the GitGuardian dashboard (no history rewrite without approval).
+- Native-speaker review of uz/ru texts (R-22); SOATO verification of districts (R-25).
+- OD-09 mascot choice (owner); OD-29 object storage (Phase 2).
 
 ## Known limitations
 - Consent documents are **drafts, not legal text** (`is_legal_draft`), shown as such in the UI.
 - SMS is a mock (`MockSmsProvider`): codes go to the local Mailpit inbox; it cannot run in production.
 - On `localhost` the two web apps share the API session cookie (R-23).
+- Notifications are in-app only. Exports are JSON stored in the database for 7 days (F-05).
+- Production blockers: real SMS/e-mail providers, parent password reset, web CSP, export encryption (R-26).

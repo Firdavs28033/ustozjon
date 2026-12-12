@@ -2,7 +2,27 @@
 
 All notable changes to this project are documented here. Format based on Keep a Changelog.
 
-## [Unreleased] — Phase 1, part 1 (branch `claude/project-thread-ry2snp`, PR #2)
+## [Unreleased] — Phase 1, part 2 (same branch and PR #2)
+### Decided
+- OD-18 approved: team roles (Firdavs — founder/CTO/architect; head teacher — methodology and content owner;
+  Claude Code — implementation; ChatGPT — independent review); flexible targets: closed beta March 2027,
+  nationwide launch April–May 2027.
+### Added
+- 209 Uzbekistan districts as reference data (UNVERIFIED against SOATO) with an idempotent loader.
+- Guardian invitations (phone-bound, primary approval), staff invitations (SUPER_ADMIN + MFA, single use),
+  account/child data export and deletion with a 14-day grace period, `notifications` module with in-app parent
+  notifications from domain events.
+- Parent pages: guardians, guardian-invite acceptance, notifications, data and privacy. Studio: staff invites,
+  invitation acceptance.
+- Localization verification tests (backend catalogs, web catalogs vs. backend error codes, apostrophe rule).
+- Lighthouse report, mascot technology evaluation, authentication/authorization security review.
+### Security
+- Per-IP throttles now also apply to signed-in users (F-01); per-parent limits on invitations and data requests.
+- Current password required for export and deletion requests (F-02). `SUPER_ADMIN` can no longer be invited (F-04).
+### Changed
+- Nuxt apps serve pre-compressed assets (JS 299 KB → 94 KB on the wire for the entry chunk); default page titles.
+
+## Phase 1, part 1 (branch `claude/project-thread-ry2snp`, PR #2)
 **Status (2026-12-12): Phase 1 started with the owner's approval. Local development only; no spending.**
 ### Decided
 - OD-04 parent phone + OTP (mock SMS sink in dev), OD-05 child username + 6-digit PIN with parent-device handoff,

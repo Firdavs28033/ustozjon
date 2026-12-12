@@ -51,6 +51,8 @@ payment provider → webhook endpoint (untrusted until verified).
 `eslint-plugin-vue` (no `v-html`), OpenAPI diff, authz matrix tests, container image scan (Trivy) when images exist.
 DAST (OWASP ZAP baseline) against staging in Phase 9.
 
+Reviews: Phase 1 authentication/authorization review — [`security/AUTH_SECURITY_REVIEW_PHASE_1.md`](security/AUTH_SECURITY_REVIEW_PHASE_1.md).
+
 ## 5. Secure defaults (Django)
 `DEBUG=False` outside dev; `SECURE_*` headers, HSTS (after domain is stable), `X-Content-Type-Options`,
 `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera/mic/geolocation off by default),
