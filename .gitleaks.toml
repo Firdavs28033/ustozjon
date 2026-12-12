@@ -1,0 +1,12 @@
+# Gitleaks configuration: default rules plus allowlisted, clearly labelled local-development placeholders.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local development and test placeholders (not secrets)"
+regexes = [
+  '''local-dev-only[\w-]*''',
+  '''test-only[\w-]*''',
+  '''3q0A{40}=''',
+  '''Synthetic-[\w-]+''',
+]

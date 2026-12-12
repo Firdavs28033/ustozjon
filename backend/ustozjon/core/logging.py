@@ -9,7 +9,7 @@ from .middleware import request_id_var
 
 _PHONE = re.compile(r"\+?998[\s\-]?\d{2}[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}|\+\d{9,15}")
 _EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
-_OTP_OR_PIN = re.compile(r"(?i)\b(otp|pin|code|password|token|secret)(\W{1,3})\S+")
+_OTP_OR_PIN = re.compile(r"(?i)\b(otp|pin|code|password|token|secret)(\s*[:=]\s*)\S+")
 
 
 def scrub(text: str) -> str:

@@ -146,7 +146,8 @@ REST_FRAMEWORK = {
         "anon": "60/min",
         "user": "300/min",
         "auth_ip": "20/min",
-        "otp_request_ip": "10/hour",
+        # Overridable for local E2E runs only (many registrations from one IP); keep defaults elsewhere.
+        "otp_request_ip": env("THROTTLE_OTP_REQUEST_IP", "10/hour"),
         "otp_request_phone": "5/hour",
         "otp_verify": "30/hour",
         "student_login_ip": "30/min",
