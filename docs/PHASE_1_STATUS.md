@@ -56,7 +56,7 @@ PII scrubbing, IP hashing in audit/consent).
 ### Open items before Phase 1 can be closed
 - Owner review and approval of PR #2 (not merged).
 - GitGuardian check stays red only because of the historical throwaway CI password in an old commit; the owner can
-  mark incident 43106447 as a false positive in the GitGuardian dashboard (no history rewrite without approval).
+  mark incidents 43106447 (old CI password) and 43106696 (synthetic test password, literal since removed) as false positives in the GitGuardian dashboard (no history rewrite without approval).
 - Native-speaker review of uz/ru texts (R-22); SOATO verification of districts (R-25).
 - OD-09 mascot choice (owner); OD-29 object storage (Phase 2).
 
