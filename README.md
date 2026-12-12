@@ -7,7 +7,7 @@ to Presidential Schools in Uzbekistan.
 > not guarantee admission.
 
 ## Status
-**Phase 0 — Discovery, architecture and documentation.** There is no application code yet. Nothing is deployed,
+**Phase 0 — Discovery, architecture and documentation: approved by the owner (2026-12-12).** Phase 1 has not started and needs separate approval. There is no application code yet. Nothing is deployed,
 and no money has been spent (see [BUDGET.md](BUDGET.md)).
 
 ## Documentation

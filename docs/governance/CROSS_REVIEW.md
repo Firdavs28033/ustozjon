@@ -54,3 +54,18 @@ providers for AI/speech/live/payments (approval needed), legal review list (SECU
 | Secrets | Pattern grep (cloud keys, private keys, GitHub/Slack/Google tokens) | None |
 | Real personal data | Grep for phone formats, personal e-mail domains, mockup sample names | None in tracked files. Commit author metadata includes the owner's own Git identity on the owner's initial commit (pre-existing, not personal data of users) |
 | Copyrighted third-party content | Manual review | Only short factual summaries with links to sources; no copied exam questions, texts or images |
+
+## 7. Final review — owner approval of Phase 0 and OD-21/24/25/28 (2026-12-12)
+§6 reflects the state before these approvals. Final state:
+
+| Check | Method | Result |
+|---|---|---|
+| Decisions recorded | OPEN_DECISIONS rows + status summary | OD-21, OD-24, OD-25, OD-28 approved; Phase 1 blockers OD-04/05/08/16/17/18 open; OD-07 later phase |
+| Design conflicts | Parser over DESIGN_PACKAGE_REVIEW §4 | 14 resolved, 0 open |
+| Hierarchy consistency | grep for course→subject wording | PRD FR-020, DATABASE §4, UI_SCREENS 05 all use Subject → Course → Module → Topic → Lesson |
+| Subject scope | PRD FR-028, DATABASE `subject`, AI_POLICY, UI_SCREENS | All refer to subjects verified via OD-01; OD-01 itself unchanged (open) |
+| Library | PRD §3.2, UI_SCREENS navigation note | Not in MVP navigation |
+| Palette ambiguity | DESIGN_SYSTEM §2 rewritten | One approved UI palette; earlier colors limited to measured accent uses; old `primary-600/700` shades and old semantic token values removed |
+| Phase status | ROADMAP, PHASE_0_REPORT, CHANGELOG, README, CLAUDE.md | "Phase 0 approved; Phase 1 not authorized" stated consistently |
+| Links, OD IDs, AC IDs, FR↔feature mapping, feature counts | Scripts | No broken links; no undefined IDs; all FRs mapped; 66 = 33/21/8/4 |
+| Docs-only change | `git diff --name-only` | Only `.md` files changed |

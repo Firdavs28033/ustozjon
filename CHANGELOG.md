@@ -3,6 +3,10 @@
 All notable changes to this project are documented here. Format based on Keep a Changelog.
 
 ## [Unreleased] — Phase 0 (branch `phase-0/discovery`)
+**Status (2026-12-12): Phase 0 approved by the owner. PR #1 open, not merged. Phase 1 not authorized.**
+### Decided
+- OD-21 palette (Design Package v1), OD-24 hierarchy (Subject → Course → Module → Topic → Lesson), OD-25 MVP subjects
+  (verified official spec subjects only), OD-28 no Library in MVP. Design conflicts: 14 resolved, 0 open.
 ### Added
 - Product requirements, feature inventory (66 features: 33 P0, 21 P1, 8 P2, 4 P3) and traceability matrix.
 - Technical specification with dependency version policy; architecture with 11 proposed ADRs.

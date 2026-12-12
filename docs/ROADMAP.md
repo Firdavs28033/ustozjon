@@ -1,6 +1,6 @@
 # Ustozjon — Phased Implementation Roadmap and Acceptance Criteria
 
-Status: Draft (Phase 0). **Each phase starts only after explicit owner approval** [CONFIRMED]. Durations are not
+Status: **Phase 0 approved by the owner on 2026-12-12. Phase 1 is NOT authorized to start** — it requires the owner's separate, explicit start approval. **Each phase starts only after explicit owner approval** [CONFIRMED]. Durations are not
 estimated here because team size and budget are not yet approved (OD-18); they will be added once known.
 
 Every phase also inherits the **Definition of Done** (master prompt §14): agreed acceptance criteria met, relevant
@@ -11,7 +11,7 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
 
 ---
 
-## Phase 0 — Discovery, architecture and documentation
+## Phase 0 — Discovery, architecture and documentation — ✅ Approved by owner 2026-12-12 (PR #1 open, not merged)
 - **Scope:** all documents listed in master prompt §11; research of official exam sources, regulation and package
   versions; no application code.
 - **Acceptance criteria:**
@@ -42,7 +42,11 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC1-9 Mock providers refuse to load in production mode (test).
   - AC1-10 Design tokens implemented with verified contrast for all control states (DESIGN_PACKAGE_REVIEW §4.1);
     language selector uses text labels `O‘zbekcha` / `Русский`; no flags or state imagery.
-- **Dependencies:** Phase 0 approval; OD-04, OD-05, OD-07 (hosting region assumption for dev only), OD-08, OD-21.
+- **Status:** not started; not authorized.
+- **Start conditions:** (1) owner's separate, explicit Phase 1 start approval; (2) decisions on OD-04, OD-05, OD-08,
+  OD-16, OD-17, OD-18 (all open). Phase 0 approval ✅ and OD-21 palette ✅ are satisfied.
+- **Environment:** local development environment only (Docker Compose on developer machines, GitHub Actions CI).
+  No staging or production resources; OD-07 (production hosting) remains a later-phase decision.
 - **Implementation plan:** (1) repo skeleton + CI; (2) Docker dev stack; (3) core/platform; (4) identity + consent;
   (5) frontend shells + i18n + tokens; (6) E2E smoke; (7) docs update.
 - **Tests:** unit, integration, authz matrix, E2E journeys 1, 6, 7.
@@ -61,7 +65,7 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC2-4 Student API never returns unpublished content or another locale's content (tests).
   - AC2-5 Content renderer passes XSS corpus; CSP enforced.
   - AC2-6 Image upload validated (type, size, re-encode).
-- **Dependencies:** Phase 1. Content team availability (OD-12); hierarchy (OD-24); subject scope (OD-25).
+- **Dependencies:** Phase 1. Content team availability (OD-12). Hierarchy Subject → Course → Module → Topic → Lesson (OD-24 ✅); MVP subjects limited to those verified in the official spec via OD-01 (OD-25 ✅).
 - **Tests:** workflow state-machine tests, renderer tests, authz matrix, E2E journey 3.
 - **Security:** T4, T8 (images), T22.
 - **Out of scope:** video, question bank, roadmap. **Rollback:** flags `studio`, `media_library`; additive migrations.
