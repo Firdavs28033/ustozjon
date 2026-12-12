@@ -7,7 +7,10 @@ All notable changes to this project are documented here. Format based on Keep a 
 - OD-18 approved: team roles (Firdavs — founder/CTO/architect; head teacher — methodology and content owner;
   Claude Code — implementation; ChatGPT — independent review); flexible targets: closed beta March 2027,
   nationwide launch April–May 2027.
+- OD-09 approved: original SVG mascot + CSS animations for MVP, lazy-loaded Lottie Light later; Rive and Three.js
+  deferred; renderer-independent `UstozjonMascot` component when a phase needs it.
 ### Added
+- Phase 1 report (`docs/PHASE_1_REPORT.md`) and GitGuardian incident record (`docs/security/GITGUARDIAN_INCIDENTS.md`).
 - 209 Uzbekistan districts as reference data (UNVERIFIED against SOATO) with an idempotent loader.
 - Guardian invitations (phone-bound, primary approval), staff invitations (SUPER_ADMIN + MFA, single use),
   account/child data export and deletion with a 14-day grace period, `notifications` module with in-app parent

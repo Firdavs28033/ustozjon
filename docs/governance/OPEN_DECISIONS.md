@@ -14,7 +14,7 @@ that is blocked without a decision.
 | OD-06 | AI monthly budget and per-child quotas | AI disabled until budget set; default quota proposal 30 msgs/day | Cost control | Phase 6 | Yes (spending) |
 | OD-07 | Production hosting location/provider | Decide after legal review. **Phase 1 uses a local development environment only** (Docker Compose on developer machines, no cloud resources) | Personal data localization rules (SECURITY §6) | Later phase (staging Phase 9, production Phase 10) | Yes (spending + legal) |
 | OD-08 | Font family | **Approved by owner 2026-12-12:** self-hosted Nunito (SIL OFL 1.1, `@fontsource/nunito`); U+02BB, U+2018/U+2019 and Cyrillic coverage verified with fontTools on 2026-12-12 | Uzbek glyph support, privacy | Phase 1 | **Approved** |
-| OD-09 | Mascot animation technology (Rive vs Lottie) and mascot design | **Phase 1 evaluation done** (`docs/research/MASCOT_TECHNOLOGY_EVALUATION.md`): recommend static SVG poses for MVP, then Lottie (`lottie_light`, 46 KB gzip, MIT; free Glaxnimate editor); Rive needs a paid plan for production use and 0.4–1 MB WASM | Performance on low-end Android; $0 budget | Owner decision before Phase 3 UI | Yes (design cost) |
+| OD-09 | Mascot animation technology and mascot design | **Approved by owner 2026-12-12:** MVP — original SVG mascot illustrations with lightweight CSS animations; later — lazy-loaded Lottie Light; Rive deferred until a justified requirement and explicit budget approval; Three.js deferred to future advanced 3D. A renderer-independent `UstozjonMascot` component with semantic states (idle, greeting, thinking, speaking, listening, teaching, celebrating, encouraging, resting), static fallback, reduced motion, original artwork with provenance, consistent identity, low-end Android, future TTS/lip-sync hooks, no manipulative mechanics, no paid assets — built when a phase's approved scope needs it | `docs/research/MASCOT_TECHNOLOGY_EVALUATION.md` §7 | — | **Approved** |
 | OD-10 | Pricing, free tier and plans | Not defined; billing built as configuration with no prices | Do not invent pricing | Phase 8 | Yes |
 | OD-11 | League thresholds | Percentile bands recomputed nightly | Robust as population grows | Phase 5 | Yes |
 | OD-12 | Content team (who authors/translates/reviews, how many) | Owner to confirm | Drives Phase 2 timeline | Phase 2 | Yes |
@@ -37,10 +37,10 @@ that is blocked without a decision.
 | OD-29 | Object storage for media (S3-compatible) | MinIO community images were retired upstream in 2025–2026. Candidates: SeaweedFS or Garage locally; managed S3-compatible storage per OD-07 later | Phase 1 stack has no object storage (nothing stores files yet) | Phase 2 | Light |
 
 ## Status summary (2026-12-12)
-- **Approved / resolved:** OD-03b, OD-04, OD-05, OD-08, OD-16, OD-17, OD-18, OD-21, OD-22, OD-23, OD-24, OD-25, OD-26, OD-27, OD-28.
+- **Approved / resolved:** OD-03b, OD-04, OD-05, OD-08, OD-09, OD-16, OD-17, OD-18, OD-21, OD-22, OD-23, OD-24, OD-25, OD-26, OD-27, OD-28.
 - **Phase 1:** started 2026-12-12 with the owner's approval. OD-04, OD-05, OD-08, OD-16, OD-17 approved 2026-12-12.
-  OD-18 approved 2026-12-12 (team roles; closed beta March 2027, launch April–May 2027, flexible). OD-09 evaluated, awaiting owner choice.
-- **Open, later phases:** OD-29 (Phase 2), OD-01, OD-02, OD-03, OD-06, OD-07, OD-09–OD-15, OD-19, OD-20.
+  OD-18 approved 2026-12-12 (team roles; closed beta March 2027, launch April–May 2027, flexible). OD-09 approved 2026-12-12 (SVG + CSS for MVP, Lottie Light later).
+- **Open, later phases:** OD-29 (Phase 2), OD-01, OD-02, OD-03, OD-06, OD-07, OD-10–OD-15, OD-19, OD-20.
 
 ## Analysis of OD-21 … OD-28 (excluding OD-26) — historical, decisions above are final
 

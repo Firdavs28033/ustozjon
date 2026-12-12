@@ -47,7 +47,8 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
 - **Status:** in progress (started 2026-12-12), implementation complete on branch `claude/project-thread-ry2snp`
   (PR #2, not merged): monorepo, Docker dev stack, core/platform/geo/identity/notifications, districts, guardian and
   staff invitations, data export/deletion, parent notifications, Nuxt student app and Studio, CI, Lighthouse check,
-  mascot evaluation, auth security review. Awaiting owner review. Progress per AC is in
+  mascot evaluation, auth security review. CI green on HEAD `3e85bd7` (run 48935701036). Final report:
+  [`PHASE_1_REPORT.md`](PHASE_1_REPORT.md). Awaiting the owner's explicit merge approval. Progress per AC is in
   [`PHASE_1_STATUS.md`](PHASE_1_STATUS.md).
 - **Start conditions:** met — owner's start approval ✅ (2026-12-12); OD-04, OD-05, OD-08, OD-16, OD-17, OD-18 ✅ approved
   2026-12-12.

@@ -1,6 +1,6 @@
 # AI Ustozjon mascot — technology evaluation (OD-09)
 
-Status: **recommendation for the owner; not a decision.** Phase 1 deliverable. Measured 2026-12-12.
+Status: **decided — owner approved the strategy on 2026-12-12 (OD-09, see §7).** Measured 2026-12-12.
 
 ## 1. What the mascot must do
 
@@ -67,3 +67,17 @@ mascot artwork is committed (the design-package mockups stay reference-only).
 
 - Mascot artwork provenance (AI-generated mockups are reference only) — a licence/provenance check is needed before any artwork is used.
 - An animated mascot can distract young learners; the head teacher should approve where it appears.
+
+## 7. Owner decision (2026-12-12)
+
+- **MVP:** original SVG mascot illustrations with lightweight CSS animations.
+- **Later:** lazy-loaded Lottie Light animations.
+- **Rive:** deferred until a justified requirement and explicit budget approval. **Three.js:** deferred to future
+  advanced 3D functionality.
+- Build a reusable, renderer-independent `UstozjonMascot` component **when an approved phase scope requires it**
+  (not in Phase 1). Semantic states: `idle`, `greeting`, `thinking`, `speaking`, `listening`, `teaching`,
+  `celebrating`, `encouraging`, `resting`.
+- Requirements: static fallback; `prefers-reduced-motion`; original artwork; consistent character identity;
+  documented asset provenance; no manipulative engagement mechanics; low-end Android compatibility; hooks for future
+  TTS and lip-sync (`speaking` state driven by an external audio/viseme source); no paid assets or services without
+  approval; preserve Ustozjon's original visual identity.

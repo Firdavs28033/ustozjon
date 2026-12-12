@@ -1,7 +1,7 @@
 # Phase 1 — status
 
 Started 2026-12-12 with the owner's approval. Local development environment only. Spending: 0.
-This file tracks acceptance criteria (ROADMAP §Phase 1) and is replaced by a Phase 1 report at the end of the phase.
+This file tracks acceptance criteria (ROADMAP §Phase 1). Final report: [`PHASE_1_REPORT.md`](PHASE_1_REPORT.md).
 
 ## Part 1 (PR #2, branch `claude/project-thread-ry2snp`)
 
@@ -58,7 +58,7 @@ PII scrubbing, IP hashing in audit/consent).
 - GitGuardian check stays red only because of the historical throwaway CI password in an old commit; the owner can
   mark incidents 43106447 (old CI password) and 43106696 (synthetic test password, literal since removed) as false positives in the GitGuardian dashboard (no history rewrite without approval).
 - Native-speaker review of uz/ru texts (R-22); SOATO verification of districts (R-25).
-- OD-09 mascot choice (owner); OD-29 object storage (Phase 2).
+- OD-09 mascot strategy approved 2026-12-12; OD-29 object storage (Phase 2).
 
 ## Known limitations
 - Consent documents are **drafts, not legal text** (`is_legal_draft`), shown as such in the UI.
