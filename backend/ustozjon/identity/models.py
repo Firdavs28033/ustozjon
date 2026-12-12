@@ -312,7 +312,11 @@ class StudentLoginHandoff(TimeStampedModel):
 
 
 class GuardianInvite(PublicIdModel):
-    """Primary parent invites a second guardian (FR-005). Token and phone are stored only as keyed hashes."""
+    """Primary parent invites a second guardian (FR-005). Token and recipient are stored only as keyed hashes.
+
+    The recipient is an e-mail address (default, ADR-0012) or, only while `auth_sms` is on, a phone number. The
+    invitee must hold a verified sign-in method for exactly that address to accept.
+    """
 
     class Status(models.TextChoices):
         PENDING = "PENDING"
@@ -320,9 +324,14 @@ class GuardianInvite(PublicIdModel):
         REVOKED = "REVOKED"
         EXPIRED = "EXPIRED"
 
+    class Channel(models.TextChoices):
+        EMAIL = "EMAIL"
+        PHONE = "PHONE"
+
     student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE, related_name="guardian_invites")
     invited_by = models.ForeignKey(ParentProfile, on_delete=models.CASCADE, related_name="sent_guardian_invites")
-    phone_hash = models.CharField(max_length=64)
+    channel = models.CharField(max_length=8, choices=Channel.choices, default=Channel.PHONE)
+    recipient_hash = models.CharField(max_length=64)
     token_hash = models.CharField(max_length=64, unique=True)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
     expires_at = models.DateTimeField()
@@ -392,6 +401,83 @@ class DataRequest(PublicIdModel):
     class Meta:
         db_table = "data_request"
         indexes = [models.Index(fields=["status", "scheduled_for"])]
+
+
+# ---------------------------------------------------------------- passwordless authentication (ADR-0012)
+
+
+class AuthProvider(models.TextChoices):
+    TELEGRAM = "TELEGRAM"
+    EMAIL = "EMAIL"
+    PHONE = "PHONE"  # verified by SMS OTP (adapter kept behind the disabled `auth_sms` flag)
+    GOOGLE = "GOOGLE"  # reserved; not implemented (flag `auth_google` off)
+
+
+class AuthIdentity(PublicIdModel):
+    """A verified login method of a parent account. Several per account, one per provider.
+
+    The subject is the provider's stable identifier: Telegram's numeric user id (never the username), a verified
+    e-mail address, or a verified phone. Lookups use a keyed hash; the value itself is encrypted because it is needed
+    to deliver codes and security notices.
+    """
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="auth_identities")
+    provider = models.CharField(max_length=16, choices=AuthProvider.choices)
+    subject_hash = models.CharField(max_length=64)
+    subject_encrypted = models.TextField()
+    verified_at = models.DateTimeField()
+    last_used_at = models.DateTimeField(null=True, blank=True)
+
+    pii_fields: ClassVar[frozenset[str]] = frozenset({"subject_encrypted"})
+
+    class Meta:
+        db_table = "auth_identity"
+        constraints = [
+            models.UniqueConstraint(fields=["provider", "subject_hash"], name="auth_identity_subject_unique"),
+            models.UniqueConstraint(fields=["user", "provider"], name="auth_identity_one_per_provider"),
+        ]
+
+
+class AuthChallenge(PublicIdModel):
+    """A short-lived, single-use login or link attempt, bound to the browser session that started it."""
+
+    class Kind(models.TextChoices):
+        TELEGRAM = "TELEGRAM"
+        EMAIL = "EMAIL"
+
+    class Purpose(models.TextChoices):
+        LOGIN = "LOGIN"  # sign in or sign up
+        LINK = "LINK"  # add this method to the signed-in parent account
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING"  # created; Telegram: link not opened yet / e-mail: code sent
+        CLAIMED = "CLAIMED"  # Telegram: bot opened by one Telegram user, waiting for confirmation or code
+        APPROVED = "APPROVED"  # Telegram: user pressed "confirm"; browser may now exchange it
+        CANCELLED = "CANCELLED"
+        CONSUMED = "CONSUMED"
+        EXPIRED = "EXPIRED"
+
+    kind = models.CharField(max_length=16, choices=Kind.choices)
+    purpose = models.CharField(max_length=8, choices=Purpose.choices, default=Purpose.LOGIN)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    token_hash = models.CharField(max_length=64, null=True, blank=True, unique=True)  # noqa: DJ001 Telegram deep-link nonce
+    binding_hash = models.CharField(max_length=64)  # keyed hash of a secret kept in the initiating browser session
+    subject_hash = models.CharField(max_length=64, blank=True, db_index=True)
+    subject_encrypted = models.TextField(blank=True)
+    code_hash = models.CharField(max_length=64, blank=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    code_sent_at = models.DateTimeField(null=True, blank=True)
+    expires_at = models.DateTimeField()
+    consumed_at = models.DateTimeField(null=True, blank=True)
+    initiated_by = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, related_name="+")
+    locale = models.CharField(max_length=5, default="uz")
+    device_label = models.CharField(max_length=100, blank=True)
+
+    pii_fields: ClassVar[frozenset[str]] = frozenset({"subject_encrypted"})
+
+    class Meta:
+        db_table = "auth_challenge"
+        indexes = [models.Index(fields=["kind", "subject_hash", "created_at"])]
 
 
 def pii_fields_of(model: Any) -> frozenset[str]:
