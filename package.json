@@ -16,6 +16,9 @@
       "esbuild",
       "@parcel/watcher",
       "vue-demi"
-    ]
+    ],
+    "overrides": {
+      "tar": ">=8.0.2"
+    }
   }
 }

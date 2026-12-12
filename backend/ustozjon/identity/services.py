@@ -426,4 +426,4 @@ def verify_totp(request: Any, user: User, code: str) -> None:
 
 
 def session_has_mfa(request: Any) -> bool:
-    return bool(request.session.get(SESSION_MFA_KEY))
+    return request.session.get(SESSION_MFA_KEY) is not None
