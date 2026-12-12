@@ -12,6 +12,7 @@ const docs = ref<ConsentDoc[]>([])
 const consents = ref<ConsentRecord[]>([])
 const children = ref<Child[]>([])
 const error = ref<string | null>(null)
+const unread = ref(0)
 
 const granted = computed(() => new Set(consents.value.filter((c) => !c.withdrawn_at).map((c) => `${c.code}:${c.version}`)))
 const allGranted = computed(() => docs.value.length > 0 && docs.value.every((d) => granted.value.has(`${d.code}:${d.version}`)))
@@ -21,6 +22,7 @@ async function load() {
     docs.value = (await api.get<{ results: ConsentDoc[] }>('/parent/consent-documents/')).results
     consents.value = (await api.get<{ results: ConsentRecord[] }>('/parent/consents/')).results
     children.value = (await api.get<{ results: Child[] }>('/parent/children/')).results
+    unread.value = (await api.get<{ unread: number }>('/me/notifications/')).unread
   } catch (e) {
     error.value = problemMessageKey(e)
   }
@@ -54,6 +56,12 @@ onMounted(load)
   <div class="flex flex-col gap-6">
     <h1 class="text-2xl font-bold">{{ t('parent.title') }}</h1>
     <ErrorAlert :message-key="error" />
+    <nav class="flex flex-wrap gap-4" :aria-label="t('parent.title')">
+      <NuxtLink :to="localePath('/parent/notifications')" class="font-bold text-brand underline" data-testid="nav-notifications">
+        {{ t('parent.notifications', { n: unread }) }}
+      </NuxtLink>
+      <NuxtLink :to="localePath('/parent/privacy')" class="font-bold text-brand underline">{{ t('parent.privacy') }}</NuxtLink>
+    </nav>
 
     <section class="flex flex-col gap-3 rounded-3xl bg-surface p-5">
       <h2 class="text-xl font-bold">{{ t('parent.consentTitle') }}</h2>
@@ -74,6 +82,9 @@ onMounted(load)
           <span class="font-bold">{{ child.display_name }}</span>
           <span class="text-base text-ink-muted">{{ child.username }}</span>
           <UiButton variant="secondary" @click="handoff(child)">{{ t('parent.handoff') }}</UiButton>
+          <NuxtLink :to="localePath(`/parent/children/${child.id}/guardians`)" class="font-bold text-brand underline">
+            {{ t('parent.guardians') }}
+          </NuxtLink>
         </li>
       </ul>
       <p v-if="!allGranted" class="text-ink-muted">{{ t('parent.consentFirst') }}</p>

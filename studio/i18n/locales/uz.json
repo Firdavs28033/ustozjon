@@ -2,7 +2,8 @@
   "common": {
     "appName": "Ustozjon Studio",
     "logout": "Chiqish",
-    "independent": "Faqat xodimlar uchun. Barcha harakatlar audit jurnaliga yoziladi."
+    "independent": "Faqat xodimlar uchun. Barcha harakatlar audit jurnaliga yoziladi.",
+    "back": "Orqaga"
   },
   "lang": {
     "label": "Til"
@@ -25,7 +26,8 @@
   "home": {
     "title": "Studio",
     "welcome": "Xush kelibsiz! Kontent boshqaruvi 2-bosqichda qo‘shiladi.",
-    "roles": "Rollar: {roles}"
+    "roles": "Rollar: {roles}",
+    "staffInvites": "Xodimlarni taklif qilish"
   },
   "errors": {
     "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
@@ -40,6 +42,55 @@
     "mfa_required": "Ikki bosqichli tasdiqlash talab qilinadi.",
     "permission_denied": "Ruxsat yo‘q.",
     "weak_pin": "PIN juda oddiy.",
-    "weak_password": "Parol juda oddiy."
+    "weak_password": "Parol juda oddiy.",
+    "invite_invalid": "Taklif yaroqsiz yoki muddati o‘tgan.",
+    "not_found": "Topilmadi.",
+    "not_authenticated": "Avval tizimga kiring.",
+    "error": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "account_suspended": "Akkaunt to‘xtatilgan.",
+    "guardian_limit_reached": "Vasiylar soni chegaraga yetgan.",
+    "idempotency_key_required": "So‘rov to‘liq emas.",
+    "idempotency_conflict": "So‘rov boshqa ma’lumot bilan takrorlangan.",
+    "method_not_allowed": "Bu amal qo‘llab-quvvatlanmaydi.",
+    "reauth_failed": "Parol noto‘g‘ri."
+  },
+  "roles": {
+    "SUPER_ADMIN": "Super administrator",
+    "HEAD_TEACHER": "Bosh o‘qituvchi",
+    "TEACHER": "O‘qituvchi",
+    "CONTENT_EDITOR": "Kontent muharriri",
+    "MODERATOR": "Moderator",
+    "SUPPORT": "Qo‘llab-quvvatlash"
+  },
+  "invites": {
+    "title": "Xodimlar takliflari",
+    "newTitle": "Yangi taklif",
+    "hint": "Taklif havolasi 72 soat amal qiladi va bir marta ishlatiladi. Super administrator rolini taklif orqali berib bo‘lmaydi.",
+    "email": "Elektron pochta",
+    "role": "Rol",
+    "send": "Taklif yuborish",
+    "sent": "Taklif yuborildi.",
+    "listTitle": "Takliflar",
+    "empty": "Hali taklif yo‘q.",
+    "statusLabel": "Holat",
+    "expires": "Amal qilish muddati",
+    "actions": "Amallar",
+    "revoke": "Bekor qilish",
+    "status": {
+      "PENDING": "Kutilmoqda",
+      "ACCEPTED": "Qabul qilingan",
+      "REVOKED": "Bekor qilingan",
+      "EXPIRED": "Muddati o‘tgan"
+    }
+  },
+  "acceptInvite": {
+    "title": "Studio taklifini qabul qilish",
+    "noToken": "Taklif havolasi topilmadi. Xatdagi havolani to‘liq oching.",
+    "hint": "Kamida 12 belgidan iborat kuchli parol o‘ylab toping. Birinchi kirishda ikki bosqichli tasdiqlash sozlanadi.",
+    "password": "Yangi parol",
+    "password2": "Parolni takrorlang",
+    "submit": "Parolni o‘rnatish",
+    "done": "Akkaunt yaratildi. Endi kirishingiz mumkin.",
+    "mismatch": "Parollar mos emas."
   }
 }

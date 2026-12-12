@@ -12,7 +12,9 @@ async function submit() {
   try {
     await api.post('/auth/login/', { identifier: phone.value, password: password.value })
     await refresh()
-    await navigateTo(localePath('/parent'))
+    // Resume a guardian invitation that was opened before logging in.
+    const pendingInvite = sessionStorage.getItem('uz_pending_guardian_invite')
+    await navigateTo(localePath(pendingInvite ? '/guardian-invite' : '/parent'))
   } catch (e) {
     error.value = problemMessageKey(e)
   }

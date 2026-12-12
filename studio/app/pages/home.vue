@@ -23,6 +23,9 @@ onMounted(async () => {
     <template v-if="me">
       <p>{{ t('home.welcome') }}</p>
       <p class="text-ink-muted">{{ t('home.roles', { roles: me.roles.join(', ') }) }}</p>
+      <NuxtLink v-if="me.roles.includes('SUPER_ADMIN')" :to="localePath('/staff-invites')" class="font-bold text-brand underline">
+        {{ t('home.staffInvites') }}
+      </NuxtLink>
     </template>
   </section>
 </template>

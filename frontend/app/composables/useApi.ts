@@ -25,7 +25,12 @@ export function useApi() {
   const { locale } = useNuxtApp().$i18n
   const headers = import.meta.server ? useRequestHeaders(['cookie']) : {}
 
-  async function request<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
+  async function request<T>(
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    path: string,
+    body?: unknown,
+    extraHeaders: Record<string, string> = {},
+  ): Promise<T> {
     if (method !== 'GET' && !csrfToken()) {
       await $fetch('/api/v1/auth/csrf/', { credentials: 'include' })
     }
@@ -34,7 +39,7 @@ export function useApi() {
         method,
         body: body as Record<string, unknown> | undefined,
         credentials: 'include',
-        headers: { ...headers, 'Accept-Language': locale.value, 'X-CSRFToken': csrfToken() },
+        headers: { ...headers, ...extraHeaders, 'Accept-Language': locale.value, 'X-CSRFToken': csrfToken() },
       })
     } catch (err: unknown) {
       const data = (err as { data?: Partial<Problem> }).data
@@ -45,9 +50,16 @@ export function useApi() {
 
   return {
     get: <T>(path: string) => request<T>('GET', path),
-    post: <T>(path: string, body?: unknown) => request<T>('POST', path, body),
+    post: <T>(path: string, body?: unknown, extraHeaders?: Record<string, string>) =>
+      request<T>('POST', path, body, extraHeaders),
+    del: <T>(path: string) => request<T>('DELETE', path),
     patch: <T>(path: string, body?: unknown) => request<T>('PATCH', path, body),
   }
+}
+
+/** A fresh key per user action; retries of the same action reuse it so the server can replay the result. */
+export function newIdempotencyKey(): string {
+  return crypto.randomUUID()
 }
 
 /** Maps a Problem to a localized message key. Unknown codes fall back to a generic message. */

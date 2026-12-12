@@ -52,7 +52,10 @@
     "noChildren": "Hali farzand profili qo‘shilmagan.",
     "addChild": "Farzand qo‘shish",
     "handoff": "Shu qurilmada farzandim kirsin",
-    "consentFirst": "Farzand qo‘shishdan oldin barcha roziliklarni bering."
+    "consentFirst": "Farzand qo‘shishdan oldin barcha roziliklarni bering.",
+    "notifications": "Bildirishnomalar ({n} ta yangi)",
+    "privacy": "Ma’lumotlar va maxfiylik",
+    "guardians": "Vasiylar"
   },
   "childForm": {
     "title": "Farzand profili",
@@ -81,6 +84,100 @@
     "username_or_display_name_taken": "Bu login yoki taxallus band.",
     "validation_error": "Ma’lumotlarni tekshiring.",
     "weak_pin": "PIN juda oddiy.",
-    "weak_password": "Parol juda oddiy."
+    "weak_password": "Parol juda oddiy.",
+    "account_suspended": "Bu akkaunt to‘xtatilgan. Ota-onangizga murojaat qiling.",
+    "invite_invalid": "Taklif yaroqsiz yoki muddati o‘tgan.",
+    "guardian_limit_reached": "Bu farzandga vasiylar soni chegaraga yetgan.",
+    "idempotency_key_required": "So‘rov to‘liq emas. Sahifani yangilab, qayta urinib ko‘ring.",
+    "idempotency_conflict": "Bu so‘rov allaqachon boshqa ma’lumot bilan yuborilgan.",
+    "not_found": "Topilmadi.",
+    "permission_denied": "Bu amal uchun ruxsat yo‘q.",
+    "not_authenticated": "Avval tizimga kiring.",
+    "mfa_required": "Ikki bosqichli tasdiqlash talab qilinadi.",
+    "method_not_allowed": "Bu amal qo‘llab-quvvatlanmaydi.",
+    "error": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "reauth_failed": "Parol noto‘g‘ri."
+  },
+  "notifications": {
+    "title": "Bildirishnomalar",
+    "unread": "O‘qilmagan: {n}",
+    "empty": "Hozircha bildirishnoma yo‘q.",
+    "markRead": "O‘qildi deb belgilash",
+    "markAll": "Hammasini o‘qildi deb belgilash",
+    "openPrivacy": "Ma’lumotlar bo‘limini ochish",
+    "openGuardians": "Vasiylarni ko‘rish",
+    "kinds": {
+      "CHILD_ACCOUNT_LOCKED": "{child_display_name} profiliga bir necha marta noto‘g‘ri PIN kiritildi. Kirish 15 daqiqaga to‘xtatildi.",
+      "GUARDIAN_INVITE_ACCEPTED": "Yangi vasiy {child_display_name} uchun taklifni qabul qildi. Uni tasdiqlang yoki rad eting.",
+      "GUARDIAN_LINK_APPROVED": "Siz {child_display_name} vasiysi sifatida tasdiqlandingiz.",
+      "DATA_EXPORT_READY": "Ma’lumotlaringiz nusxasi tayyor. Uni yuklab olishingiz mumkin.",
+      "DELETION_SCHEDULED": "O‘chirish rejalashtirildi: {scheduled_for}. Shu vaqtgacha bekor qilishingiz mumkin.",
+      "DELETION_CANCELLED": "O‘chirish bekor qilindi.",
+      "CHILDREN_SUSPENDED_CONSENT_WITHDRAWN": "Rozilik qaytarib olingani uchun {count} ta farzand profili to‘xtatildi.",
+      "UNKNOWN": "Yangi bildirishnoma."
+    }
+  },
+  "guardians": {
+    "title": "Vasiylar",
+    "primary": "Asosiy ota-ona",
+    "approve": "Tasdiqlash",
+    "revoke": "Bog‘lanishni bekor qilish",
+    "inviteTitle": "Ikkinchi ota-ona yoki vasiyni taklif qilish",
+    "inviteHint": "Taklif faqat shu telefon raqamli akkaunt uchun ishlaydi va 72 soatda eskiradi. Qabul qilingandan keyin siz tasdiqlaysiz.",
+    "phone": "Vasiyning telefon raqami",
+    "send": "Taklif yuborish",
+    "sent": "Taklif yuborildi.",
+    "status": {
+      "ACTIVE": "Faol vasiy",
+      "PENDING_INVITE": "Tasdiqlashingizni kutmoqda",
+      "REVOKED": "Bekor qilingan"
+    }
+  },
+  "guardianInvite": {
+    "title": "Vasiylik taklifi",
+    "noToken": "Taklif havolasi topilmadi yoki allaqachon ishlatilgan.",
+    "loginFirst": "Taklifni qabul qilish uchun taklif yuborilgan telefon raqami bilan kiring yoki ro‘yxatdan o‘ting.",
+    "explain": "Taklifni qabul qilsangiz, asosiy ota-ona tasdiqlagandan keyin farzand profilini ko‘ra olasiz.",
+    "accept": "Taklifni qabul qilish",
+    "done": "Taklif qabul qilindi. Asosiy ota-ona tasdiqlashini kuting.",
+    "toCabinet": "Kabinetga o‘tish",
+    "giveConsent": "Avval kabinetda roziliklarni bering"
+  },
+  "privacy": {
+    "title": "Ma’lumotlar va maxfiylik",
+    "exportTitle": "Ma’lumotlarni yuklab olish",
+    "exportHint": "Akkauntingiz va farzandlaringiz haqidagi ma’lumotlar nusxasi tayyorlanadi. Tayyor bo‘lganda bildirishnoma olasiz.",
+    "exportButton": "Nusxa tayyorlash",
+    "exportRequested": "So‘rov qabul qilindi. Nusxa tez orada tayyor bo‘ladi.",
+    "deleteTitle": "Ma’lumotlarni o‘chirish",
+    "deleteHint": "Profil darhol to‘xtatiladi va 14 kundan keyin butunlay o‘chiriladi. Shu muddat ichida bekor qilish mumkin.",
+    "deleteWhat": "Nimani o‘chirish kerak?",
+    "choose": "Tanlang",
+    "childProfile": "Farzand profili: {name}",
+    "wholeAccount": "Butun akkauntim",
+    "confirm": "Tushundim: muddat tugagach ma’lumotlarni tiklab bo‘lmaydi.",
+    "deleteButton": "O‘chirishni rejalashtirish",
+    "deletionScheduled": "O‘chirish rejalashtirildi.",
+    "historyTitle": "So‘rovlar tarixi",
+    "noRequests": "Hali so‘rov yo‘q.",
+    "scheduledFor": "O‘chirish sanasi: {date}",
+    "expiresAt": "Yuklab olish muddati: {date}",
+    "download": "Yuklab olish",
+    "cancel": "O‘chirishni bekor qilish",
+    "cancelled": "O‘chirish bekor qilindi.",
+    "kind": {
+      "EXPORT": "Nusxa",
+      "DELETE": "O‘chirish"
+    },
+    "status": {
+      "PENDING": "Tayyorlanmoqda",
+      "READY": "Tayyor",
+      "SCHEDULED": "Rejalashtirilgan",
+      "COMPLETED": "Bajarilgan",
+      "CANCELLED": "Bekor qilingan",
+      "EXPIRED": "Muddati o‘tgan"
+    },
+    "password": "Joriy parolingiz",
+    "passwordHint": "Xavfsizlik uchun nusxa va o‘chirish so‘rovlari parol bilan tasdiqlanadi."
   }
 }

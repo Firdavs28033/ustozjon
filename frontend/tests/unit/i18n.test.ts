@@ -34,11 +34,22 @@ describe('i18n catalogs (AC1-6)', () => {
     }
   })
 
-  it('every backend error code shown to users has a message in both locales', () => {
-    const codes = ['invalid_credentials', 'otp_invalid', 'account_locked', 'rate_limited', 'consent_required', 'account_exists', 'username_or_display_name_taken', 'validation_error', 'generic']
-    for (const code of codes) {
+  it('every backend error code has a message in both locales', () => {
+    // Source of truth: TITLES in backend/ustozjon/core/errors.py.
+    const errorsPy = readFileSync(new URL('../../../backend/ustozjon/core/errors.py', import.meta.url), 'utf8')
+    const block = errorsPy.slice(errorsPy.indexOf('TITLES'))
+    const codes = [...block.matchAll(/^\s+"(\w+)": _\(/gm)].map((m) => m[1]!)
+    expect(codes.length).toBeGreaterThan(15)
+    for (const code of [...codes, 'generic', 'weak_pin']) {
       expect((uz.errors as Tree)[code], `uz ${code}`).toBeTruthy()
       expect((ru.errors as Tree)[code], `ru ${code}`).toBeTruthy()
+    }
+  })
+
+  it('Uzbek text uses the canonical o‘ / g‘ apostrophe (U+2018)', () => {
+    for (const k of keys(uz)) {
+      const value = k.split('.').reduce<string | Tree>((n, p) => (n as Tree)[p]!, uz) as string
+      expect(value, k).not.toMatch(/[OoGg]['ʻ`’]/)
     }
   })
 })

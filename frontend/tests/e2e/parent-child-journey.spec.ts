@@ -73,3 +73,33 @@ for (const [code, msg] of [['uz', uz], ['ru', ru]] as const) {
     await expect(page.getByTestId('student-home')).toBeVisible()
   })
 }
+
+// Phase 1 privacy workflow: export is built by the Celery worker, the parent is notified and downloads it.
+test('parent requests a data export, gets notified and downloads it (uz)', async ({ page, request }) => {
+  const msg = uz
+  const phone = `+99891${String(Date.now()).slice(-7)}`
+  await page.goto('/register')
+  await page.getByLabel(msg.register.phone).fill(phone)
+  await page.getByRole('button', { name: msg.register.sendCode }).click()
+  await page.getByLabel(msg.register.code).fill(await latestOtp(request, phone))
+  await page.getByLabel(msg.register.fullName).fill('Test Parent Export')
+  await page.getByLabel(msg.register.password, { exact: true }).fill('Synthetic-Pass-2026')
+  await page.getByRole('button', { name: msg.register.submit }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(msg.parent.title)
+
+  await page.goto('/parent/privacy')
+  await page.getByLabel(msg.privacy.password).fill('Synthetic-Pass-2026')
+  await page.getByTestId('request-export').click()
+  await expect(page.getByRole('status')).toHaveText(msg.privacy.exportRequested)
+
+  // The worker processes the export asynchronously; poll the notification list.
+  await expect(async () => {
+    await page.goto('/parent/notifications')
+    await expect(page.getByTestId('notification').first()).toContainText(msg.notifications.kinds.DATA_EXPORT_READY)
+  }).toPass({ timeout: 30_000 })
+
+  await page.goto('/parent/privacy')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: msg.privacy.download }).click()
+  expect((await download).suggestedFilename()).toMatch(/^ustozjon-export-.+\.json$/)
+})

@@ -32,6 +32,8 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
+    // Pre-compress built assets (gzip + brotli) so the JS budget (NFR-04) holds without a proxy in front.
+    compressPublicAssets: true,
     routeRules: {
       '/**': {
         headers: {
