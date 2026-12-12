@@ -86,7 +86,7 @@ and to phases in [`ROADMAP.md`](ROADMAP.md). Priority scale:
 | **P3** | Future / exploratory; architecture must not block it. |
 
 ### 4.1 Identity, consent and geography
-- **FR-001 (P0)** A parent registers with a phone number (OTP) or e-mail + password. [PROPOSED: phone OTP as primary, see OD-04]
+- **FR-001 (P0)** A parent signs up and signs in without a password via Telegram (one-click confirm in the bot, or a 6-digit code from the bot) or an e-mail code; each method is behind its own flag. SMS sign-up (phone + OTP + password) is kept behind the disabled `auth_sms` flag; Google sign-in is reserved (`auth_google`, off). A parent can link several methods; accounts are never linked automatically. [APPROVED 2026-12-12, OD-04 revision, ADR-0012]
 - **FR-002 (P0)** A parent creates one or more child profiles. Children do not self-register. [PROPOSED]
 - **FR-003 (P0)** Child login uses a parent-issued method suitable for a 9–11 year old (username + PIN/picture password or parent-device handoff). [OPEN OD-05]
 - **FR-004 (P0)** Parental consent is captured before any child data processing, is versioned, and can be withdrawn. Withdrawal triggers the deletion workflow.

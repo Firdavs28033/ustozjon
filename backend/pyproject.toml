@@ -1,0 +1,120 @@
+[project]
+name = "ustozjon-backend"
+version = "0.1.0"
+description = "Ustozjon API (Django modular monolith)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=5.2.20,<5.3",
+    "djangorestframework>=3.18,<3.19",
+    "drf-spectacular>=0.30,<0.31",
+    "celery[redis]>=5.7,<5.8",
+    "psycopg[binary]>=3.3,<3.4",
+    "django-redis>=7.0,<8",
+    "argon2-cffi>=25.1",
+    "cryptography>=46",
+    "pyotp>=2.9",
+    "uuid6>=2025.0.1",
+    "gunicorn>=23",
+    "aiogram>=3.34,<3.35",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2,<10",
+    "pytest-django>=4.14,<5",
+    "pytest-cov>=7",
+    "factory-boy>=3.3",
+    "ruff>=0.17,<0.18",
+    "mypy>=1.18",
+    "django-stubs[compatible-mypy]>=5.2,<5.3",
+    "djangorestframework-stubs>=3.16",
+    "bandit>=1.9",
+    "pip-audit>=2.10",
+    "import-linter>=2.17",
+    "time-machine>=2.19",
+    "babel>=2.17",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+testpaths = ["ustozjon", "tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "BLE", "DJ", "PIE", "RET", "SIM", "PT"]
+ignore = ["S101", "DJ008"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S105", "S106"]
+"conftest.py" = ["S105", "S106"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+strict = false
+disallow_untyped_defs = true
+warn_unused_ignores = false
+ignore_missing_imports = true
+exclude = ["migrations/", "tests/", "conftest.py"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.coverage.run]
+omit = ["*/migrations/*", "*/tests/*"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+[tool.importlinter]
+root_packages = ["ustozjon"]
+
+[[tool.importlinter.contracts]]
+name = "core is the shared kernel and depends on no domain module"
+type = "forbidden"
+source_modules = ["ustozjon.core"]
+forbidden_modules = ["ustozjon.identity", "ustozjon.platform", "ustozjon.geo", "ustozjon.notifications"]
+
+[[tool.importlinter.contracts]]
+name = "identity uses other modules only through services/selectors"
+type = "forbidden"
+source_modules = ["ustozjon.identity"]
+forbidden_modules = ["ustozjon.geo.models", "ustozjon.platform.models"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "platform does not reach into other modules' internals"
+type = "forbidden"
+source_modules = ["ustozjon.platform"]
+forbidden_modules = ["ustozjon.identity.models", "ustozjon.geo.models"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "notifications uses identity only through its selectors"
+type = "forbidden"
+source_modules = ["ustozjon.notifications"]
+forbidden_modules = ["ustozjon.identity.models", "ustozjon.identity.services"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "identity does not depend on notifications (it publishes events instead)"
+type = "forbidden"
+source_modules = ["ustozjon.identity"]
+forbidden_modules = ["ustozjon.notifications"]
+# Integration tests assert the end-to-end effect (identity event -> notification); production code stays decoupled.
+ignore_imports = ["ustozjon.identity.tests.** -> ustozjon.notifications.**"]
+
+[[tool.importlinter.contracts]]
+name = "geo is reference data and depends on no other domain module"
+type = "forbidden"
+source_modules = ["ustozjon.geo"]
+forbidden_modules = ["ustozjon.identity", "ustozjon.platform"]

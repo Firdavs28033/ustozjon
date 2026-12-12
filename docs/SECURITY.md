@@ -24,7 +24,7 @@ payment provider → webhook endpoint (untrusted until verified).
 | # | Threat | Example | Controls | SAC (verified by) |
 |---|---|---|---|---|
 | T1 | **Broken access control / IDOR** | Parent changes `child_id` in URL to read another child | UUID public IDs; object policies on every view; default-deny; queryset scoping by actor | SAC-1: parametrized authz test matrix for every endpoint (TEST_STRATEGY §4) passes; no endpoint without explicit permission class (CI check) |
-| T2 | Authentication abuse | Credential stuffing, OTP brute force, SMS pumping | Throttles per IP/phone/account; OTP 6 digits, 5 attempts, 5-min TTL; generic responses; CAPTCHA-free challenge escalation [OPEN OD-17]; Argon2 password hashing; breached-password check offline list | SAC-2: rate-limit tests; enumeration tests |
+| T2 | Authentication abuse | Credential stuffing, OTP brute force, SMS pumping, e-mail bombing, Telegram challenge flooding | Throttles per IP/phone/account; OTP 6 digits, 5 attempts, 5-min TTL; generic responses; CAPTCHA-free challenge escalation [OPEN OD-17]; Argon2 password hashing; breached-password check offline list | SAC-2: rate-limit tests; enumeration tests |
 | T3 | Account takeover | Session theft, SIM swap, weak child PIN | HttpOnly/Secure cookies, session rotation on login, list/revoke sessions, staff MFA (TOTP) mandatory, re-auth for sensitive actions, child PIN lockout + parent notification | SAC-3: staff cannot reach Studio without MFA; session fixation test |
 | T4 | XSS | Malicious lesson content, nickname with script | Structured JSON content + whitelist renderer (ADR-0011); KaTeX `trust:false`; Vue auto-escaping, `v-html` banned by lint; strict CSP (no inline scripts, nonces); Trusted Types where supported | SAC-4: CSP header test; lint rule; XSS payload corpus test on renderers |
 | T5 | CSRF | Forged POST from another site | Django CSRF + SameSite=Lax; Studio separate origin and cookie | SAC-5: unsafe methods without token rejected |
@@ -50,6 +50,8 @@ payment provider → webhook endpoint (untrusted until verified).
 `ruff` + `bandit` (Python), `semgrep` (OWASP ruleset), `pip-audit`, `npm audit`/`osv-scanner`, `gitleaks`,
 `eslint-plugin-vue` (no `v-html`), OpenAPI diff, authz matrix tests, container image scan (Trivy) when images exist.
 DAST (OWASP ZAP baseline) against staging in Phase 9.
+
+Reviews: Phase 1 authentication/authorization review — [`security/AUTH_SECURITY_REVIEW_PHASE_1.md`](security/AUTH_SECURITY_REVIEW_PHASE_1.md).
 
 ## 5. Secure defaults (Django)
 `DEBUG=False` outside dev; `SECURE_*` headers, HSTS (after domain is stable), `X-Content-Type-Options`,
@@ -80,3 +82,22 @@ Studio replaces it.
 ## 7. Incident response (outline, finalized Phase 9)
 Severity levels; on-call owner; containment runbooks (key rotation, session revocation, flag kill-switches for AI,
 payments, uploads); notification duties per legal advice; post-incident review.
+
+## 8. Passwordless parent authentication (ADR-0012)
+
+| Threat | Mitigation | Test |
+|---|---|---|
+| Challenge theft / login CSRF / session swapping | Challenge bound to a secret in the initiating browser's server-side session; other browsers get `auth_invalid` | `test_challenge_is_bound_to_the_browser`, E2E |
+| Session fixation | Session key rotated at sign-in | `test_session_rotates_on_sign_in` |
+| Replay | Single use; status `CONSUMED`; atomic `SELECT … FOR UPDATE` | replay and concurrency tests |
+| Code brute force | 6 digits, hashed, 5 attempts, 5-minute expiry, per-IP verify throttle, resend cooldown | attempt-limit tests |
+| Opening the bot = sign-in | Never: explicit confirm button required; only the claiming Telegram account can approve | `test_opening_bot_alone_does_not_authenticate` |
+| Webhook spoofing | Secret header, constant-time compare, 404 if unconfigured | webhook tests |
+| Account takeover by linking | Linking needs a sign-in within 10 minutes and proof of the new method; identities unique per account | linking tests |
+| Enumeration | Same response for every e-mail address; generic errors | enumeration test |
+| Staff / child escalation | Passwordless methods sign in PARENT accounts only | staff/student tests |
+| Bot token leak | Token only in server env, never logged; gitleaks + GitGuardian in CI | CI |
+
+Telegram does not prove phone ownership, age or parental status. Account recovery in Phase 1 is support-assisted
+only (staff verify the parent through another linked method or the children's data they can describe; no
+self-service recovery yet, R-27). Parents are encouraged to link two methods.

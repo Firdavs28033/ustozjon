@@ -13,6 +13,10 @@ recorded in §2 before it is incurred.
 | Date | Item | Amount | Approval ref |
 |---|---|---|---|
 | — | — | **0** | — |
+**Phase 1 (2026-12-12, in progress): 0 (zero).** Only free resources: Docker images and open-source packages,
+GitHub Actions on a public repository (free). If the repository becomes private, GitHub's free monthly Actions minutes
+apply; the owner will be told before any paid minutes could be used. Real SMS delivery is not connected (mock sink).
+
 **Total actual: 0 (zero).** Phase 0 used only free resources: the owner's GitHub account (public repository created
 by the owner), public web research and local tooling.
 
@@ -73,7 +77,7 @@ Shares are planning assumptions, not forecasts.
 
 ## 11. Decisions requiring spending approval
 1. Any cloud/VM/staging environment (Phase 1 needs none; Phase 9 staging needs approval).
-2. SMS gateway for real OTP (Phase 1 uses a local sink).
+2. SMS gateway for real OTP (Phase 1 uses a local sink). Not needed for parent sign-in any more: Telegram and e-mail codes replace SMS (ADR-0012); `auth_sms` stays off.
 3. Domain name.
 4. LLM provider and monthly AI cap (Phase 6).
 5. TTS/STT provider (Phase 6/11).
@@ -83,3 +87,10 @@ Shares are planning assumptions, not forecasts.
 9. Legal review.
 10. External penetration test.
 11. Paid GitHub features if the repository becomes private and CI minutes exceed the free allowance.
+
+## Authentication revision (ADR-0012) — cost note
+
+- Telegram Bot API: free. Creating a bot with @BotFather: free. Spent: $0.
+- `aiogram` client: open source (MIT). Spent: $0.
+- E-mail codes: Mailpit locally ($0). Production needs an SMTP / transactional e-mail provider; none chosen or paid
+  for (decision open, must stay within approved budget).

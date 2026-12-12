@@ -7,8 +7,14 @@ to Presidential Schools in Uzbekistan.
 > not guarantee admission.
 
 ## Status
-**Phase 0 — Discovery, architecture and documentation: approved by the owner (2026-12-12).** Phase 1 has not started and needs separate approval. There is no application code yet. Nothing is deployed,
-and no money has been spent (see [BUDGET.md](BUDGET.md)).
+**Phase 0 approved and merged (2026-12-12). Phase 1 (foundation) in progress since 2026-12-12** with the owner's
+approval. Local development environment only; nothing is deployed and no money has been spent
+(see [BUDGET.md](BUDGET.md)). Getting started: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+```bash
+cp .env.example .env        # optional: override local-only defaults
+docker compose up --build   # API :8000, student/parent app :3000, Studio :3001, Mailpit :8025
+```
 
 ## Documentation
 | Area | Document |
@@ -33,11 +39,12 @@ and no money has been spent (see [BUDGET.md](BUDGET.md)).
 | Budget | [BUDGET.md](BUDGET.md) |
 | Governance (traceability, risks, open decisions, exam sources, cross-review) | [docs/governance/](docs/governance/) |
 | Phase 0 report | [docs/PHASE_0_REPORT.md](docs/PHASE_0_REPORT.md) |
+| Local development | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
 | Engineering rules for contributors and AI agents | [CLAUDE.md](CLAUDE.md) |
 
-## Planned stack
-Python · Django 5.2 LTS · Django REST Framework · PostgreSQL · Redis · Celery · Nuxt 4 · Vue 3 · TypeScript ·
-Tailwind CSS · Docker Compose · GitHub Actions. Final versions are pinned in Phase 1 (ADR-0009).
+## Stack (pinned in lock files, ADR-0009)
+Python 3.13 · Django 5.2 LTS · Django REST Framework 3.18 · PostgreSQL 17 · Redis 8 · Celery 5.7 · Nuxt 4.6 · Vue 3.5 ·
+TypeScript 5.9 · Tailwind CSS 4 · Docker Compose · GitHub Actions.
 
 ## Contributing
 Read [CLAUDE.md](CLAUDE.md) first. Work on phase branches; never commit secrets or real personal data.

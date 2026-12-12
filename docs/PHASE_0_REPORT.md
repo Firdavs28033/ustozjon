@@ -1,6 +1,6 @@
 # Phase 0 Report — Discovery, Architecture and Documentation
 
-Date: 2026-12-11 · Branch: `phase-0/discovery` · Status: **approved by the owner on 2026-12-12**. PR #1 remains open and unmerged. **Phase 1 is not authorized** and has not started.
+Date: 2026-12-11 · Branch: `phase-0/discovery` · Status: **approved by the owner on 2026-12-12**. PR #1 was merged on 2026-12-12 with the owner's approval, and Phase 1 started the same day with the owner's approval.
 (The owner-facing report is delivered in Uzbek in the project thread; this is the English record.)
 
 ## 1. Project understanding
@@ -48,7 +48,7 @@ structured JSON rich text (0011).
 | AC0-2 ADRs, RTM, inventory, risks, open decisions, phase AC, threat model, coverage plan | Met | docs/adr, docs/governance, ROADMAP, SECURITY §3, TEST_STRATEGY §6 |
 | AC0-3 Labels CONFIRMED/PROPOSED/OPEN/UNVERIFIED | Met | PRD header convention used across docs |
 | AC0-4 Zero approved/actual spend | Met | BUDGET.md |
-| AC0-5 Branch + PR, not merged | Met when PR is open | PR link in thread |
+| AC0-5 Branch + PR, not merged | Met (PR #1 later merged on 2026-12-12 with owner approval) | PR #1 |
 
 ## 7. Tests and checks
 No application code, therefore **no tests were run**. Checks run: link resolution script, ID consistency greps,

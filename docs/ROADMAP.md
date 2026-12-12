@@ -1,7 +1,9 @@
 # Ustozjon — Phased Implementation Roadmap and Acceptance Criteria
 
-Status: **Phase 0 approved by the owner on 2026-12-12. Phase 1 is NOT authorized to start** — it requires the owner's separate, explicit start approval. **Each phase starts only after explicit owner approval** [CONFIRMED]. Durations are not
-estimated here because team size and budget are not yet approved (OD-18); they will be added once known.
+Status: **Phase 0 approved and merged (PR #1) on 2026-12-12. Phase 1 started on 2026-12-12 with the owner's explicit approval.** **Each phase starts only after explicit owner approval** [CONFIRMED]. **Team and
+targets (OD-18, approved 2026-12-12):** Firdavs — founder, CTO and system architect; his sister — head teacher and
+content owner; Claude Code — primary implementation; ChatGPT — independent architecture/security review. Flexible
+planning targets, not strict deadlines: **closed beta March 2027**, **nationwide launch April–May 2027**.
 
 Every phase also inherits the **Definition of Done** (master prompt §14): agreed acceptance criteria met, relevant
 automated tests pass, security checks executed, docs updated, localization verified, limitations and mocks
@@ -11,7 +13,7 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
 
 ---
 
-## Phase 0 — Discovery, architecture and documentation — ✅ Approved by owner 2026-12-12 (PR #1 open, not merged)
+## Phase 0 — Discovery, architecture and documentation — ✅ Approved by owner 2026-12-12 (PR #1 merged 2026-12-12)
 - **Scope:** all documents listed in master prompt §11; research of official exam sources, regulation and package
   versions; no application code.
 - **Acceptance criteria:**
@@ -32,7 +34,7 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   design tokens; GitHub Actions CI (lint, types, tests, security scans); version spike (ADR-0009 finalization).
 - **Acceptance criteria:**
   - AC1-1 `docker compose up` brings up a working dev stack from a clean clone with documented commands; no paid services.
-  - AC1-2 Parent can register (mock OTP sink in dev, clearly labelled), accept consent, create child; child can log in; all in uz and ru.
+  - AC1-2 Parent can register with any enabled method (Telegram or e-mail code per ADR-0012; Telegram is a mock in dev, clearly labelled), accept consent, create child; child can log in; all in uz and ru.
   - AC1-3 Staff cannot access Studio API without TOTP MFA.
   - AC1-4 Authz matrix tests exist for every endpoint and pass.
   - AC1-5 Feature flag service enforced server-side with tests (disabled → 404).
@@ -42,9 +44,14 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC1-9 Mock providers refuse to load in production mode (test).
   - AC1-10 Design tokens implemented with verified contrast for all control states (DESIGN_PACKAGE_REVIEW §4.1);
     language selector uses text labels `O‘zbekcha` / `Русский`; no flags or state imagery.
-- **Status:** not started; not authorized.
-- **Start conditions:** (1) owner's separate, explicit Phase 1 start approval; (2) decisions on OD-04, OD-05, OD-08,
-  OD-16, OD-17, OD-18 (all open). Phase 0 approval ✅ and OD-21 palette ✅ are satisfied.
+- **Status:** in progress (started 2026-12-12), implementation complete on branch `claude/project-thread-ry2snp`
+  (PR #2, not merged): monorepo, Docker dev stack, core/platform/geo/identity/notifications, districts, guardian and
+  staff invitations, data export/deletion, parent notifications, Nuxt student app and Studio, CI, Lighthouse check,
+  mascot evaluation, auth security review. CI green on HEAD `3e85bd7` (run 48935701036). Final report:
+  [`PHASE_1_REPORT.md`](PHASE_1_REPORT.md). Awaiting the owner's explicit merge approval. Progress per AC is in
+  [`PHASE_1_STATUS.md`](PHASE_1_STATUS.md).
+- **Start conditions:** met — owner's start approval ✅ (2026-12-12); OD-04, OD-05, OD-08, OD-16, OD-17, OD-18 ✅ approved
+  2026-12-12.
 - **Environment:** local development environment only (Docker Compose on developer machines, GitHub Actions CI).
   No staging or production resources; OD-07 (production hosting) remains a later-phase decision.
 - **Implementation plan:** (1) repo skeleton + CI; (2) Docker dev stack; (3) core/platform; (4) identity + consent;

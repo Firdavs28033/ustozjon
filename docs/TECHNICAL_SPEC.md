@@ -84,6 +84,11 @@ Details: [API_SPEC.md](API_SPEC.md).
 - Students and parents: **session cookie** (HttpOnly, Secure, SameSite=Lax) issued by Django, CSRF token for
   unsafe methods. The Nuxt app is served from the same site via Nginx so cookies work without exposing tokens to JS.
 - Staff (Studio): separate session cookie name and path, mandatory TOTP MFA, shorter idle timeout (30 min).
+- Parents (ADR-0012): passwordless `AuthChallenge` flows (Telegram one-click, Telegram code, e-mail code): random
+  single-use challenge, 5-minute expiry, bound to the initiating browser session, atomic redemption, session key
+  rotation. Multiple `AuthIdentity` rows per account (numeric Telegram id, e-mail, phone). Re-authentication for
+  sensitive actions = password or a sign-in within the last 10 minutes. Telegram bot via `aiogram` (webhook with
+  secret header, or polling); `MockTelegramProvider` in development, refused in production.
 - Future Flutter app: short-lived access token + rotating refresh token (added in Phase 12).
 
 ### 4.3 Authorization

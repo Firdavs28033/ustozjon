@@ -58,8 +58,17 @@ Legend: R read, W write, A approve/publish, — none, (own) only own/linked obje
 ### 3.1 Auth & identity (`identity`)
 | Method | Path | Who | Notes |
 |---|---|---|---|
-| POST | `/auth/parent/register/` | anon | phone/email + password; OTP verification step |
-| POST | `/auth/otp/request/`, `/auth/otp/verify/` | anon | throttled; generic responses (no account enumeration) |
+| GET | `/auth/methods/` | anon | enabled sign-in methods (display only) |
+| POST | `/auth/telegram/start/` | anon | `{purpose: LOGIN\|LINK}` → `{challenge_id, expires_at, deep_link}`; flag `auth_telegram` or `auth_telegram_otp` |
+| POST | `/auth/email/start/` | anon | `{email, purpose}`; same answer for every address; per-IP + per-address throttles; flag `auth_email_otp` |
+| GET | `/auth/challenges/{id}/` | anon (initiating browser only) | `{status}` for polling |
+| POST | `/auth/challenges/{id}/complete/` | anon (initiating browser only) | `{code?}` → `{result: signed_in\|registration_required\|linked}`; generic `auth_invalid` on any failure |
+| POST | `/auth/challenges/{id}/cancel/` | anon (initiating browser only) | 204 |
+| POST | `/auth/parent/register/passwordless/` | anon with a verified pending registration | `{full_name, preferred_locale}`; flag `parent_registration` |
+| POST | `/auth/telegram/webhook/` | Telegram | `X-Telegram-Bot-Api-Secret-Token` required; 404 when no secret configured; not in OpenAPI |
+| GET | `/me/login-methods/`, DELETE `/me/login-methods/{id}/` | parent | masked list; removal needs a recent sign-in; last method cannot be removed (409) |
+| POST | `/auth/parent/register/` | anon | phone + OTP + password; only when `auth_sms` is on (404 otherwise) |
+| POST | `/auth/otp/request/`, `/auth/otp/verify/` | anon | SMS OTP; only when `auth_sms` is on; generic responses |
 | POST | `/auth/login/`, `/auth/logout/` | anon/any | — |
 | POST | `/auth/student/login/` | anon | username + PIN/picture password (OD-05); lockout + parent notification |
 | GET | `/auth/csrf/` | any | sets CSRF cookie |
@@ -69,9 +78,18 @@ Legend: R read, W write, A approve/publish, — none, (own) only own/linked obje
 | POST | `/staff/mfa/totp/setup/`, `/staff/mfa/totp/verify/` | staff | required before Studio access |
 | GET/POST | `/parent/children/` | parent | create child profile (after consent) |
 | GET/PATCH | `/parent/children/{id}/` | parent (linked) | — |
-| POST | `/parent/children/{id}/guardian-invites/` | parent (primary) | invite second guardian |
+| POST | `/parent/children/{id}/guardian-invites/` | parent (primary) | `{email}` (default) or `{phone}` (only with `auth_sms`); per-parent throttle |
+| GET | `/parent/children/{id}/guardians/` | parent (linked) | guardians and their link status |
+| POST | `/parent/children/{id}/guardians/{link_id}/approve/` | parent (primary) | approve a `PENDING_INVITE` link |
+| DELETE | `/parent/children/{id}/guardians/{link_id}/` | parent (primary) | revoke a non-primary guardian |
+| POST | `/parent/guardian-invites/accept/` | parent | `{token}`; the invitee needs a verified sign-in method for the invited address; consent required |
+| GET | `/me/notifications/`; POST `/me/notifications/read-all/`, `/me/notifications/{id}/read/` | auth (own only) | parent notifications from domain events |
 | GET/POST | `/parent/consents/`, POST `/parent/consents/{id}/withdraw/` | parent | versioned consent |
-| POST | `/parent/data-requests/` | parent | `EXPORT` / `DELETE`; Idempotency-Key |
+| GET/POST | `/parent/data-requests/` | parent | `EXPORT` / `DELETE` of `ACCOUNT` or `CHILD`; Idempotency-Key + re-auth: current `password`, or a sign-in within the last 10 minutes |
+| GET | `/parent/data-requests/{id}/download/` | parent (requester) | ready export as JSON attachment; audited; expires after 7 days |
+| POST | `/parent/data-requests/{id}/cancel/` | parent (requester) | cancel a scheduled deletion within the 14-day grace period |
+| GET/POST | `/studio/staff-invites/`, POST `/studio/staff-invites/{id}/revoke/` | SUPER_ADMIN + MFA | e-mail invitation, 72 h, single use; `SUPER_ADMIN` not invitable |
+| POST | `/auth/staff/accept-invite/` | anon | `{token, password}`; creates the staff account; TOTP set up at first sign-in |
 | GET | `/geo/regions/`, `/geo/regions/{id}/districts/` | any | cached |
 
 ### 3.2 Student learning (`learning`, `cms` read side)
@@ -127,6 +145,8 @@ moderation queue; feature flags and settings (SUPER_ADMIN); audit log (SUPER_ADM
 `not_authenticated`, `permission_denied`, `not_found`, `validation_error`, `idempotency_conflict`,
 `deadline_passed`, `quota_exceeded`, `feature_disabled` (internal only; public returns `not_found`),
 `cycle_detected`, `translation_outdated`, `self_review_forbidden`, `consent_required`, `rate_limited`.
+Phase 1 additions (authoritative list: `backend/ustozjon/core/errors.py`): `account_suspended`, `invite_invalid`,
+`guardian_limit_reached`, `idempotency_key_required`, `weak_password`, `reauth_failed`.
 
 ## 5. Contract testing
 - OpenAPI schema is committed and diffed in CI; breaking changes fail CI unless the version is bumped.

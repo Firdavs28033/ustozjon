@@ -45,9 +45,12 @@ erDiagram
 | `parent_child_link` | parent_id, student_id, relation, status (`ACTIVE`,`PENDING_INVITE`,`REVOKED`), created_via (`CREATED_CHILD`,`GUARDIAN_INVITE`) | unique(parent_id, student_id); invite requires token + primary parent approval |
 | `consent_document` | code, version, locale, body_md, effective_at | immutable |
 | `consent_record` | parent_id, student_id, document_id, granted_at, withdrawn_at, ip_hash, user_agent_hash | append-only |
-| `region`, `district` | code, name_uz, name_ru, sort | seeded from official list; data, not code |
+| `region`, `district` | code, name_uz, name_ru, sort | data, not code: 14 regions + 209 districts loaded by `load_districts` from `geo/data/districts.json` (**UNVERIFIED** against SOATO, R-25) |
 | `user_session` | session_key_hash, user_id, device_label, created_at, last_seen_at, revoked_at | — |
 | `mfa_device` | user_id, type (`TOTP`), secret_encrypted, confirmed_at | secret encrypted at rest (app-level key) |
+| `auth_identity` | public_id, user_id, provider (`TELEGRAM`/`EMAIL`/`PHONE`/`GOOGLE`), subject_hash, subject_encrypted, verified_at, last_used_at | unique (provider, subject_hash) and (user, provider); subject = numeric Telegram id / e-mail / phone (ADR-0012) |
+| `auth_challenge` | public_id, kind, purpose (`LOGIN`/`LINK`), status, token_hash, binding_hash, subject_hash, subject_encrypted, code_hash, attempts, code_sent_at, expires_at, consumed_at, initiated_by_id, locale, device_label | single use, 5-minute expiry, bound to the browser session |
+| `guardian_invite` (change) | channel (`EMAIL`/`PHONE`), recipient_hash (was phone_hash) | e-mail by default (ADR-0012) |
 
 ## 3. Platform
 | Table | Key columns |
@@ -173,8 +176,10 @@ erDiagram
 | `subscription` | parent_id, plan_id, status, current_period_start/end, provider, provider_ref |
 | `payment_event` | provider, provider_event_id, type, amount, currency, raw_payload_redacted, signature_valid, received_at — **unique(provider, provider_event_id)**, append-only |
 | `moderation_item` | kind (`NICKNAME`,`AVATAR`,`AI_FLAG`,`REPORT`), object_ref, status, decided_by, reason |
-| `notification` | user_id, kind, payload_json, read_at |
-| `data_request` | parent_id, student_id, kind (`EXPORT`,`DELETE`), status, completed_at |
+| `notification` | public_id, recipient_id, kind, params (JSON, no PII beyond the child's pseudonym), dedupe_key, read_at — **unique(recipient, kind, dedupe_key)** (idempotent event consumers) |
+| `data_request` | public_id, requested_by (parent), kind (`EXPORT`,`DELETE`), subject (`ACCOUNT`,`CHILD`), student_id, status (`PENDING`,`READY`,`SCHEDULED`,`COMPLETED`,`CANCELLED`,`EXPIRED`), scheduled_for, expires_at, export_json (cleared on expiry) |
+| `guardian_invite` | student_id, invited_by, phone_hash, token_hash (keyed), status, expires_at, accepted_by — implemented in Phase 1 |
+| `staff_invite` | email (pii), role, token_hash (keyed), status, expires_at, invited_by, accepted_user — implemented in Phase 1 |
 
 ## 11. Indexing and performance notes
 - Composite indexes on (`student_id`, `created_at`) for ledgers/events; partial indexes for `status = 'PUBLISHED'`.

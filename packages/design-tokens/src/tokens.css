@@ -1,0 +1,29 @@
+/* Generated mirror of tokens.ts (checked by tokens.test.ts). Approved palette OD-21. */
+:root {
+  --uz-color-brand: #5B36C9;
+  --uz-color-brand-hover: #4B29B0;
+  --uz-color-ink: #211B3D;
+  --uz-color-ink-muted: #514B68;
+  --uz-color-canvas: #F7F5FF;
+  --uz-color-surface: #FFFFFF;
+  --uz-color-border: #DAD4EC;
+  --uz-color-border-control: #857DA0;
+  --uz-color-border-control-hover: #6E6790;
+  --uz-color-text-placeholder: #514B68;
+  --uz-color-focus-ring: #5B36C9;
+  --uz-color-surface-violet: #EDE6FF;
+  --uz-color-surface-sky: #E6F4FF;
+  --uz-color-success: #146443;
+  --uz-color-warning: #805200;
+  --uz-color-danger: #A42536;
+  --uz-color-accent-gold: #FFCA53;
+  --uz-color-accent-sky: #8CCEFF;
+  --uz-color-accent-lilac: #BB9CFF;
+  --uz-color-on-brand: #FFFFFF;
+  --uz-radius-input: 12px;
+  --uz-radius-card: 18px;
+  --uz-radius-pill: 999px;
+  --uz-touch-child: 48px;
+  --uz-touch-adult: 44px;
+  --uz-font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

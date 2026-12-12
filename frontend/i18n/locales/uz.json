@@ -1,0 +1,271 @@
+{
+  "common": {
+    "appName": "Ustozjon",
+    "loading": "Yuklanmoqda…",
+    "back": "Orqaga",
+    "logout": "Chiqish",
+    "required": "Majburiy maydon",
+    "independent": "Ustozjon — mustaqil ta’lim platformasi. Davlat tashkiloti emas va qabulni kafolatlamaydi."
+  },
+  "lang": {
+    "label": "Til"
+  },
+  "home": {
+    "title": "Ustozjon bilan bilim sarguzashti!",
+    "subtitle": "Prezident maktablariga tayyorgarlik uchun o‘yin tarzidagi darslar.",
+    "parentStart": "Ota-ona sifatida boshlash",
+    "parentLogin": "Ota-ona kirishi",
+    "childLogin": "Men o‘quvchiman"
+  },
+  "register": {
+    "title": "Ota-ona ro‘yxatdan o‘tishi",
+    "phone": "Telefon raqami",
+    "phoneHint": "Masalan: +998901234567",
+    "sendCode": "Kod yuborish",
+    "codeSent": "Kod yuborildi. SMSdagi 6 xonali kodni kiriting.",
+    "mockNotice": "Sinov rejimi: SMS yuborilmaydi, kod mahalliy pochta qutisiga (Mailpit) tushadi.",
+    "code": "SMS kodi",
+    "fullName": "Ism va familiya",
+    "password": "Parol",
+    "passwordHint": "Kamida 10 ta belgi",
+    "submit": "Ro‘yxatdan o‘tish"
+  },
+  "login": {
+    "title": "Ota-ona kirishi",
+    "phone": "Telefon raqami",
+    "password": "Parol",
+    "submit": "Kirish"
+  },
+  "childLogin": {
+    "title": "O‘quvchi kirishi",
+    "username": "Login",
+    "pin": "PIN-kod (6 raqam)",
+    "submit": "Kirish"
+  },
+  "parent": {
+    "title": "Ota-ona kabineti",
+    "consentTitle": "Roziliklar",
+    "consentDraft": "Qoralama matn — huquqshunos ko‘rib chiqqandan keyin almashtiriladi.",
+    "accept": "Roziman",
+    "accepted": "Rozilik berilgan",
+    "childrenTitle": "Farzandlarim",
+    "noChildren": "Hali farzand profili qo‘shilmagan.",
+    "addChild": "Farzand qo‘shish",
+    "handoff": "Shu qurilmada farzandim kirsin",
+    "consentFirst": "Farzand qo‘shishdan oldin barcha roziliklarni bering.",
+    "notifications": "Bildirishnomalar ({n} ta yangi)",
+    "privacy": "Ma’lumotlar va maxfiylik",
+    "guardians": "Vasiylar",
+    "loginMethods": "Kirish usullari"
+  },
+  "childForm": {
+    "title": "Farzand profili",
+    "displayName": "Taxallus",
+    "displayNameHint": "Haqiqiy ism emas, o‘yindagi taxallus",
+    "username": "Login",
+    "usernameHint": "Lotin harflari, raqamlar, 4–30 belgi",
+    "pin": "PIN-kod",
+    "pinHint": "6 ta raqam, oddiy emas (123456 emas)",
+    "birthYear": "Tug‘ilgan yili",
+    "grade": "Sinf",
+    "submit": "Saqlash"
+  },
+  "student": {
+    "welcome": "Salom, {name}!",
+    "comingSoon": "Sarguzasht xaritasi tez orada shu yerda paydo bo‘ladi."
+  },
+  "errors": {
+    "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "invalid_credentials": "Login yoki parol noto‘g‘ri.",
+    "otp_invalid": "Kod noto‘g‘ri yoki muddati o‘tgan.",
+    "account_locked": "Urinishlar ko‘p. 15 daqiqadan keyin qayta urinib ko‘ring.",
+    "rate_limited": "So‘rovlar juda ko‘p. Birozdan keyin urinib ko‘ring.",
+    "consent_required": "Avval rozilik bering.",
+    "account_exists": "Bu raqam bilan akkaunt bor. Kirish sahifasidan foydalaning.",
+    "username_or_display_name_taken": "Bu login yoki taxallus band.",
+    "validation_error": "Ma’lumotlarni tekshiring.",
+    "weak_pin": "PIN juda oddiy.",
+    "weak_password": "Parol juda oddiy.",
+    "account_suspended": "Bu akkaunt to‘xtatilgan. Ota-onangizga murojaat qiling.",
+    "invite_invalid": "Taklif yaroqsiz yoki muddati o‘tgan.",
+    "guardian_limit_reached": "Bu farzandga vasiylar soni chegaraga yetgan.",
+    "idempotency_key_required": "So‘rov to‘liq emas. Sahifani yangilab, qayta urinib ko‘ring.",
+    "idempotency_conflict": "Bu so‘rov allaqachon boshqa ma’lumot bilan yuborilgan.",
+    "not_found": "Topilmadi.",
+    "permission_denied": "Bu amal uchun ruxsat yo‘q.",
+    "not_authenticated": "Avval tizimga kiring.",
+    "mfa_required": "Ikki bosqichli tasdiqlash talab qilinadi.",
+    "method_not_allowed": "Bu amal qo‘llab-quvvatlanmaydi.",
+    "error": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "reauth_failed": "Parol noto‘g‘ri.",
+    "reauth_required": "Xavfsizlik uchun qaytadan kiring (so‘nggi 10 daqiqa ichida).",
+    "auth_invalid": "Kod noto‘g‘ri, muddati o‘tgan yoki bu so‘rov boshqa qurilmada boshlangan. Qaytadan urinib ko‘ring.",
+    "link_failed": "Bu kirish usulini qo‘shib bo‘lmadi. U boshqa akkauntga bog‘langan bo‘lishi mumkin.",
+    "last_login_method": "Oxirgi kirish usulini o‘chirib bo‘lmaydi. Avval boshqa usul qo‘shing."
+  },
+  "notifications": {
+    "title": "Bildirishnomalar",
+    "unread": "O‘qilmagan: {n}",
+    "empty": "Hozircha bildirishnoma yo‘q.",
+    "markRead": "O‘qildi deb belgilash",
+    "markAll": "Hammasini o‘qildi deb belgilash",
+    "openPrivacy": "Ma’lumotlar bo‘limini ochish",
+    "openGuardians": "Vasiylarni ko‘rish",
+    "kinds": {
+      "CHILD_ACCOUNT_LOCKED": "{child_display_name} profiliga bir necha marta noto‘g‘ri PIN kiritildi. Kirish 15 daqiqaga to‘xtatildi.",
+      "GUARDIAN_INVITE_ACCEPTED": "Yangi vasiy {child_display_name} uchun taklifni qabul qildi. Uni tasdiqlang yoki rad eting.",
+      "GUARDIAN_LINK_APPROVED": "Siz {child_display_name} vasiysi sifatida tasdiqlandingiz.",
+      "DATA_EXPORT_READY": "Ma’lumotlaringiz nusxasi tayyor. Uni yuklab olishingiz mumkin.",
+      "DELETION_SCHEDULED": "O‘chirish rejalashtirildi: {scheduled_for}. Shu vaqtgacha bekor qilishingiz mumkin.",
+      "DELETION_CANCELLED": "O‘chirish bekor qilindi.",
+      "CHILDREN_SUSPENDED_CONSENT_WITHDRAWN": "Rozilik qaytarib olingani uchun {count} ta farzand profili to‘xtatildi.",
+      "UNKNOWN": "Yangi bildirishnoma."
+    }
+  },
+  "guardians": {
+    "title": "Vasiylar",
+    "primary": "Asosiy ota-ona",
+    "approve": "Tasdiqlash",
+    "revoke": "Bog‘lanishni bekor qilish",
+    "inviteTitle": "Ikkinchi ota-ona yoki vasiyni taklif qilish",
+    "inviteHint": "Taklif faqat shu email manzil bilan tasdiqlangan akkaunt uchun ishlaydi va 72 soatda eskiradi. Qabul qilingandan keyin siz tasdiqlaysiz.",
+    "send": "Taklif yuborish",
+    "sent": "Taklif yuborildi.",
+    "status": {
+      "ACTIVE": "Faol vasiy",
+      "PENDING_INVITE": "Tasdiqlashingizni kutmoqda",
+      "REVOKED": "Bekor qilingan"
+    },
+    "email": "Vasiyning email manzili"
+  },
+  "guardianInvite": {
+    "title": "Vasiylik taklifi",
+    "noToken": "Taklif havolasi topilmadi yoki allaqachon ishlatilgan.",
+    "loginFirst": "Taklifni qabul qilish uchun taklif yuborilgan email manzil bilan kiring yoki ro‘yxatdan o‘ting.",
+    "explain": "Taklifni qabul qilsangiz, asosiy ota-ona tasdiqlagandan keyin farzand profilini ko‘ra olasiz.",
+    "accept": "Taklifni qabul qilish",
+    "done": "Taklif qabul qilindi. Asosiy ota-ona tasdiqlashini kuting.",
+    "toCabinet": "Kabinetga o‘tish",
+    "giveConsent": "Avval kabinetda roziliklarni bering"
+  },
+  "privacy": {
+    "title": "Ma’lumotlar va maxfiylik",
+    "exportTitle": "Ma’lumotlarni yuklab olish",
+    "exportHint": "Akkauntingiz va farzandlaringiz haqidagi ma’lumotlar nusxasi tayyorlanadi. Tayyor bo‘lganda bildirishnoma olasiz.",
+    "exportButton": "Nusxa tayyorlash",
+    "exportRequested": "So‘rov qabul qilindi. Nusxa tez orada tayyor bo‘ladi.",
+    "deleteTitle": "Ma’lumotlarni o‘chirish",
+    "deleteHint": "Profil darhol to‘xtatiladi va 14 kundan keyin butunlay o‘chiriladi. Shu muddat ichida bekor qilish mumkin.",
+    "deleteWhat": "Nimani o‘chirish kerak?",
+    "choose": "Tanlang",
+    "childProfile": "Farzand profili: {name}",
+    "wholeAccount": "Butun akkauntim",
+    "confirm": "Tushundim: muddat tugagach ma’lumotlarni tiklab bo‘lmaydi.",
+    "deleteButton": "O‘chirishni rejalashtirish",
+    "deletionScheduled": "O‘chirish rejalashtirildi.",
+    "historyTitle": "So‘rovlar tarixi",
+    "noRequests": "Hali so‘rov yo‘q.",
+    "scheduledFor": "O‘chirish sanasi: {date}",
+    "expiresAt": "Yuklab olish muddati: {date}",
+    "download": "Yuklab olish",
+    "cancel": "O‘chirishni bekor qilish",
+    "cancelled": "O‘chirish bekor qilindi.",
+    "kind": {
+      "EXPORT": "Nusxa",
+      "DELETE": "O‘chirish"
+    },
+    "status": {
+      "PENDING": "Tayyorlanmoqda",
+      "READY": "Tayyor",
+      "SCHEDULED": "Rejalashtirilgan",
+      "COMPLETED": "Bajarilgan",
+      "CANCELLED": "Bekor qilingan",
+      "EXPIRED": "Muddati o‘tgan"
+    },
+    "password": "Parol (agar bo‘lsa)",
+    "passwordHint": "Xavfsizlik uchun: oxirgi 10 daqiqada kirgan bo‘lsangiz parol shart emas. Aks holda parolni kiriting yoki qaytadan kiring."
+  },
+  "auth": {
+    "title": "Ustozjon’ga xush kelibsiz",
+    "subtitle": "Ota-onalar uchun kirish va ro‘yxatdan o‘tish. Parol shart emas.",
+    "withTelegram": "Telegram orqali kirish",
+    "withEmail": "Email orqali kirish",
+    "withPassword": "Telefon va parol bilan kirish",
+    "withPhone": "Telefon raqami bilan ro‘yxatdan o‘tish",
+    "noMethods": "Hozircha kirish usullari o‘chirilgan. Keyinroq urinib ko‘ring.",
+    "telegramSteps": "Telegram’da Ustozjon botini oching va «Ha, kirish» tugmasini bosing. Bu sahifa o‘zi davom etadi.",
+    "openTelegram": "Telegram’ni ochish",
+    "waitingTelegram": "Telegram’da tasdiqlashingizni kutyapmiz…",
+    "orWithCode": "yoki kod bilan",
+    "telegramCodeSteps": "Botni oching va «Kod bilan kirish» tugmasini bosing. Bot yuborgan 6 xonali kodni shu yerga kiriting.",
+    "code": "6 xonali kod",
+    "continue": "Davom etish",
+    "cancel": "Bekor qilish",
+    "email": "Email manzil",
+    "sendCode": "Kod yuborish",
+    "emailSent": "Agar manzil to‘g‘ri bo‘lsa, unga 6 xonali kod yuborildi. Kod 5 daqiqa amal qiladi.",
+    "checkInbox": "Xatni topa olmasangiz, «Spam» papkasini ham tekshiring.",
+    "registerIntro": "Bu yangi akkaunt. Ismingizni kiriting — keyin farzandingiz profilini qo‘shasiz.",
+    "fullName": "Ism va familiya",
+    "createAccount": "Akkaunt yaratish",
+    "cancelled": "Kirish bekor qilindi.",
+    "expired": "So‘rov muddati tugadi. Qaytadan boshlang.",
+    "childLink": "Farzandim uchun kirish (login va PIN)",
+    "agree": "Davom etib, siz maxfiylik siyosati bilan tanishganingizni tasdiqlaysiz.",
+    "footerNav": "Qo‘shimcha havolalar",
+    "privacy": "Maxfiylik siyosati",
+    "help": "Yordam"
+  },
+  "privacyPolicy": {
+    "title": "Maxfiylik siyosati",
+    "draft": "Qoralama: huquqshunos ko‘rib chiqqan to‘liq matn ishga tushirishdan oldin joylanadi.",
+    "items": [
+      "Bolalar haqida faqat taxallus, login, tug‘ilgan yil va sinf saqlanadi. Haqiqiy ism talab qilinmaydi.",
+      "Farzand profili faqat ota-ona roziligi bilan yaratiladi; rozilikni istalgan vaqtda qaytarib olish mumkin.",
+      "Telegram orqali kirishda faqat Telegram foydalanuvchi raqami saqlanadi; telefon raqamingiz olinmaydi.",
+      "Email va Telegram ma’lumotlari shifrlangan holda saqlanadi.",
+      "Ma’lumotlaringiz nusxasini yuklab olish yoki o‘chirishni kabinetdagi «Ma’lumotlar va maxfiylik» bo‘limidan so‘rashingiz mumkin.",
+      "Reklama yoki ma’lumot sotish yo‘q."
+    ]
+  },
+  "help": {
+    "title": "Yordam",
+    "faq": [
+      {
+        "q": "Telegram orqali qanday kiraman?",
+        "a": "«Telegram orqali kirish» tugmasini bosing, ochilgan botda «Ha, kirish» ni tanlang. Sahifa o‘zi kabinetingizni ochadi."
+      },
+      {
+        "q": "Telegram ochilmasa-chi?",
+        "a": "«yoki kod bilan» ni tanlang yoki email orqali kiring."
+      },
+      {
+        "q": "Farzandim qanday kiradi?",
+        "a": "Farzandingiz o‘z logini va 6 xonali PIN-kodi bilan «Farzandim uchun kirish» sahifasidan kiradi. Login va PIN-ni siz kabinetda yaratasiz."
+      },
+      {
+        "q": "Kirish usulini qanday qo‘shaman yoki o‘chiraman?",
+        "a": "Kabinetdagi «Kirish usullari» bo‘limida. Xavfsizlik uchun bu amal so‘nggi 10 daqiqada kirgan bo‘lishni talab qiladi."
+      }
+    ],
+    "contact": "Savollar bo‘yicha qo‘llab-quvvatlash manzili ishga tushirishdan oldin e’lon qilinadi.",
+    "backToLogin": "Kirish sahifasiga qaytish"
+  },
+  "loginMethods": {
+    "title": "Kirish usullari",
+    "intro": "Akkauntingizga Telegram va email orqali kirishingiz mumkin. Kamida bitta usul qolishi kerak.",
+    "add": "Kirish usulini qo‘shish",
+    "remove": "O‘chirish",
+    "added": "Kirish usuli qo‘shildi.",
+    "removed": "Kirish usuli o‘chirildi.",
+    "lastUsed": "Oxirgi marta",
+    "reauth": "Xavfsizlik uchun avval qaytadan kiring, keyin shu amalni takrorlang.",
+    "signInAgain": "Qaytadan kirish",
+    "provider": {
+      "TELEGRAM": "Telegram",
+      "EMAIL": "Email",
+      "PHONE": "Telefon",
+      "GOOGLE": "Google"
+    }
+  }
+}
