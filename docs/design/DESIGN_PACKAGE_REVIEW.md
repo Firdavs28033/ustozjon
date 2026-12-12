@@ -14,7 +14,7 @@ non-negotiables (master prompt) still take precedence where they conflict.
 | `mockups/01…06-*.png` | 1672×941 desktop mockups: student home, AI tutor, fractions lesson, rankings/competitions/games, Studio, parent dashboard |
 
 ## 2. What was adopted into Phase 0 docs
-- Package color tokens become the **current palette proposal** (all text pairs measured ≥ 4.5:1; see DESIGN_SYSTEM §2).
+- Package color tokens are the **approved UI palette** (OD-21) (all text pairs measured ≥ 4.5:1; see DESIGN_SYSTEM §2).
 - Type scale, spacing, radii, breakpoints (768 / 1200), app-shell layout, motion durations, component list.
 - Screen-level behaviour and acceptance criteria → [`UI_SCREENS.md`](UI_SCREENS.md), mapped to features, phases and flags.
 - Missing-translation behaviour: show the available language with a label and offer an explicit choice
@@ -40,7 +40,7 @@ non-negotiables (master prompt) still take precedence where they conflict.
 Other observations from mockups: small 11–12 px secondary labels (e.g. mission and stat captions) are below the
 package's own 14 px helper size — implement at ≥ 14 px; dense dashboards need the stacked mobile layout the spec describes (mockups are desktop only).
 
-## 4. Conflicts with Phase 0 requirements — resolution status (updated 2026-12-12)
+## 4. Conflicts with Phase 0 requirements — resolution status (final, 2026-12-12)
 Owner decisions of 2026-12-12 are marked **Resolved (owner)**.
 
 | # | Mockup element | Conflict | Resolution | Status |
@@ -52,15 +52,15 @@ Owner decisions of 2026-12-12 are marked **Resolved (owner)**.
 | C5 | "12 / 7 kunlik seriya" streaks (01, 06) | Punitive/manipulative engagement | Streak mechanics removed; neutral "days learned this week" statistic may be shown without rewards or loss messages | **Resolved (owner)** — OD-22 |
 | C6 | LIVE participant counter, "starts in 02:36", tournament countdowns (04) | Artificial urgency, FOMO | No promotional countdowns or urgency counters; timers only where objectively required (exam attempts, active competitive rounds, and the start of an event the learner has joined) | **Resolved (owner)** |
 | C7 | Parent control "Muloqot va jamoa" (06) | No messaging/community for children | Control removed from MVP | **Resolved (owner — accepted correction)** |
-| C8 | Hierarchy course → subject (spec 05) | Phase 0 uses Subject → Course | Keep Phase 0 order until decided | **Open** — OD-24 |
-| C9 | Extra subjects "O‘qish va tahlil", "Ona tili" | Not in official exam spec subjects | Subjects as data; not labelled exam subjects unless spec includes them | **Open** — OD-25 |
+| C8 | Hierarchy course → subject (spec 05) | Phase 0 uses Subject → Course | Subject → Course → Module → Topic → Lesson confirmed | **Resolved (owner)** — OD-24 |
+| C9 | Extra subjects "O‘qish va tahlil", "Ona tili" | Not in official exam spec subjects | MVP limited to subjects verified in the official spec via OD-01; others later as general content data | **Resolved (owner)** — OD-25 |
 | C10 | Mockup 03 shows both languages at once | Single active UI language rule | One UI language at a time | **Resolved (owner — accepted correction)** |
 | C11 | "AI bilan ishlash" in Studio (05) | AI authoring is P2 | Shown only when `ai_authoring` flag is on | **Resolved (accepted correction)** |
 | C12 | AI tutor as video call with "Onlayn" + hang-up (02) | AI must clearly identify as AI | Visible "AI" badge; "AI yordamchi" status; mic only when STT enabled | **Resolved (accepted correction)** |
-| C13 | "Kutubxona" (Library) nav item | Not in feature inventory | Not in MVP until scoped | **Open** — OD-28 |
+| C13 | "Kutubxona" (Library) nav item | Not in feature inventory | Removed from MVP navigation; lessons open via roadmap; revisit at P2 | **Resolved (owner)** — OD-28 |
 | C14 | Arena win → +300 XP mission (04) | XP rewards learning; rating from competition | Missions do not reward wins with XP; reward values are configuration | **Resolved (accepted correction)** |
 
-Summary: **11 resolved, 3 open (C8, C9, C13)**.
+Summary: **14 resolved, 0 open** (final, 2026-12-12).
 
 ### 4.1 Input border correction — component state verification
 Measured against all four surfaces (`#FFFFFF`, `#F7F5FF`, `#EDE6FF`, `#E6F4FF`); requirement ≥ 3:1 for control

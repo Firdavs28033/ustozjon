@@ -71,6 +71,7 @@ Parent Portal. Details: [design/DESIGN_PACKAGE_REVIEW.md](design/DESIGN_PACKAGE_
 - Native mobile apps (Phase 12; responsive web/PWA first).
 - Live classes (architecture only; disabled by flag).
 - Biometric anti-cheat, webcam proctoring.
+- A separate "Kutubxona" (Library) section; published lessons open through the learning roadmap. Scope revisited at P2. [CONFIRMED, OD-28]
 
 ## 4. Functional requirements
 
@@ -97,13 +98,16 @@ and to phases in [`ROADMAP.md`](ROADMAP.md). Priority scale:
 - **FR-010 (P0)** Account recovery for parents via verified channel; children recover only through the parent.
 
 ### 4.2 Course CMS and Ustozjon Studio (teacher dashboard)
-- **FR-020 (P0)** Hierarchy: Subject → Course → Module → Topic → Lesson. All configurable via Studio.
+- **FR-020 (P0)** Hierarchy: Subject → Course → Module → Topic → Lesson (uz: Fan → Kurs → Modul → Mavzu → Dars). All configurable via Studio. [CONFIRMED, OD-24]
 - **FR-021 (P0)** Lesson types: `TEXT`, `QUIZ`, `INTERACTIVE` available at MVP. `VIDEO`, `AI_SESSION` (P1), `AUDIO`, `DOCUMENT` (P2), `LIVE` (P3, disabled). The type list is an extensible registry, not an enum hardcoded in the frontend.
 - **FR-022 (P0)** Publication workflow: `DRAFT → IN_REVIEW → APPROVED → PUBLISHED → ARCHIVED`, with "changes requested" back to `DRAFT`. Published content is immutable; edits create a new version.
 - **FR-023 (P0)** Every content item has independent `uz` and `ru` translations, each with its own approval state. A locale version is visible to students only when that translation is `PUBLISHED`.
 - **FR-024 (P0)** Version history with diff view and restore-as-new-draft.
 - **FR-025 (P0)** Math rendering with KaTeX in lessons, questions and explanations.
 - **FR-026 (P0)** Studio is a separate, professional UI with role-based navigation.
+- **FR-028 (P0)** Subjects are configurable data. The MVP includes only the subjects listed in the official exam
+  specification of the relevant academic year, verified through OD-01; additional subjects may be added later as
+  general educational content and are never labelled as exam subjects unless the specification includes them. [CONFIRMED, OD-25]
 - **FR-027 (P1)** Media library (images, later audio/video) with authenticated upload and malware/type checks.
 
 ### 4.3 Roadmap engine and learning

@@ -12,7 +12,7 @@ that is blocked without a decision.
 | OD-04 | Parent primary sign-up method | Phone + OTP (mock sink in dev), e-mail optional | Phones are ubiquitous in Uzbekistan; SMS cost needs approval | Phase 1 | Yes |
 | OD-05 | Child login method | Parent-created username + 6-digit PIN, plus "log in from parent's device" handoff | Children have no phone/e-mail; usable by 9-year-olds | Phase 1 | Yes |
 | OD-06 | AI monthly budget and per-child quotas | AI disabled until budget set; default quota proposal 30 msgs/day | Cost control | Phase 6 | Yes (spending) |
-| OD-07 | Production hosting location/provider | Decide after legal review; dev is local only | Personal data localization rules (SECURITY §6) | Phase 9 (staging) | Yes (spending + legal) |
+| OD-07 | Production hosting location/provider | Decide after legal review. **Phase 1 uses a local development environment only** (Docker Compose on developer machines, no cloud resources) | Personal data localization rules (SECURITY §6) | Later phase (staging Phase 9, production Phase 10) | Yes (spending + legal) |
 | OD-08 | Font family | Self-hosted OFL font verified for U+02BB and Cyrillic (Nunito/Inter candidates) | Uzbek glyph support, privacy | Phase 1 | Light |
 | OD-09 | Mascot animation technology (Rive vs Lottie) and mascot design | Phase 1 spike; static SVG fallback | Performance on low-end Android | Phase 1–3 | Yes (design cost) |
 | OD-10 | Pricing, free tier and plans | Not defined; billing built as configuration with no prices | Do not invent pricing | Phase 8 | Yes |
@@ -26,23 +26,29 @@ that is blocked without a decision.
 | OD-18 | Team size, timeline and phase durations | Owner to provide | Needed to estimate schedule | Phase 1 planning | Yes |
 | OD-19 | Repository visibility (currently public by owner's choice) | Keep secrets out; owner plans to make it private later | Public repo exposes docs and future code | Any time | Owner |
 | OD-20 | Geographic scope (Uzbekistan only?) | Uzbekistan only at launch | Avoid foreign child-privacy regimes initially | Phase 9 | Yes |
-| OD-21 | Final palette: design package v1 (`#5B36C9` brand) vs master-prompt palette (`#6366F1`) | Package v1 as main UI palette; earlier colors as accents | Package is newer owner input and passes AA | Phase 1 | **Open** (input border correction already approved 2026-12-12) |
+| OD-21 | Final UI palette | **Approved by owner 2026-12-12:** Design Package v1 is the main palette; `#5B36C9` primary action, `#857DA0` input/control border, `#514B68` placeholder text; earlier palette colors only as contrast-checked accents | DESIGN_SYSTEM §2 | — | **Approved** |
 | OD-22 | Day streaks shown in mockups | **Resolved 2026-12-12:** no streak mechanics; optional neutral "days learned this week" | Owner decision | — | Done |
 | OD-23 | "Premium" upsell in child screens | **Resolved 2026-12-12:** subscription offers and payment controls only in parent portal | Owner decision | — | Done |
-| OD-24 | Content hierarchy order (package: course → subject; Phase 0: subject → course) | Keep Subject → Course → Module → Topic → Lesson | Subjects span courses; reversible until Phase 2 | Phase 2 | **Open** |
-| OD-25 | Extra subjects in mockups ("O‘qish va tahlil", "Ona tili") beyond official spec subjects | MVP: only subjects in the verified official spec (OD-01); others later as content data, never labelled exam subjects | Content scope, R-07 | Phase 2 | **Open** |
+| OD-24 | Content hierarchy order | **Approved by owner 2026-12-12:** Subject → Course → Module → Topic → Lesson (uz: Fan → Kurs → Modul → Mavzu → Dars) | PRD FR-020, DATABASE §4, UI_SCREENS 05 | — | **Approved** (closes C8) |
+| OD-25 | MVP subjects | **Approved by owner 2026-12-12:** MVP includes only subjects in the official exam specification of the relevant academic year, verified through OD-01; subjects are configurable data; additional subjects may be added later as general educational content | PRD FR-028; OD-01 verification status unchanged | — | **Approved** (closes C9) |
 | OD-26 | Mascot and illustration provenance/licence (mockup art) | **Resolved 2026-12-12:** OpenAI ChatGPT-generated references, recorded in `design/ASSET_PROVENANCE.md`; reference only; PNGs outside public repo | Owner statement | — | Done (residual risk R-21) |
 | OD-27 | Flags, state symbols, "Prezident maktabi" building imagery | **Resolved 2026-12-12:** removed; text selectors `O‘zbekcha` / `Русский` | Owner decision | — | Done |
-| OD-28 | "Kutubxona" (Library) section seen in mockups | Not in MVP; define scope if wanted | Scope control | Phase 2+ | **Open** |
+| OD-28 | "Kutubxona" (Library) | **Approved by owner 2026-12-12:** removed from MVP navigation; published lessons open through the learning roadmap; Library scope revisited at P2 | PRD §3.2, UI_SCREENS | P2 review | **Approved** (closes C13) |
 
-## Analysis of OD-21 … OD-28 (excluding OD-26)
+## Status summary (2026-12-12)
+- **Approved / resolved:** OD-03b, OD-21, OD-22, OD-23, OD-24, OD-25, OD-26, OD-27, OD-28.
+- **Open and blocking Phase 1:** OD-04, OD-05, OD-08, OD-16, OD-17, OD-18. Phase 1 additionally requires the owner's
+  separate, explicit start approval.
+- **Open, later phases:** OD-01, OD-02, OD-03, OD-06, OD-07, OD-09–OD-15, OD-19, OD-20.
+
+## Analysis of OD-21 … OD-28 (excluding OD-26) — historical, decisions above are final
 
 | ID | Problem | Options | Recommendation | Technical justification | Security / child-safety implications | Estimated cost | MVP impact | Reversible? |
 |---|---|---|---|---|---|---|---|---|
-| OD-21 | Two palettes exist (master prompt vs package v1) | A: package v1 as main + earlier as accents; B: master-prompt palette with darker text shades; C: new palette | **A** | All package text pairs measured ≥ 4.5:1; earlier `#6366F1` fails 4.5:1 for body text; tokens make later change cheap | Better legibility for children; no safety effect | No external cost; design time only | None (token values only) | Yes — tokens |
+| OD-21 | Final UI palette | **Approved by owner 2026-12-12:** Design Package v1 is the main palette; `#5B36C9` primary action, `#857DA0` input/control border, `#514B68` placeholder text; earlier palette colors only as contrast-checked accents | DESIGN_SYSTEM §2 | — | **Approved** |
 | OD-22 | Streak counters can pressure children | A: none; B: weekly days-learned stat; C: classic streaks | **A + optional neutral B stat** (owner decided) | Stat derived from learning events; no reward rules needed | Removes compulsive-use pressure | None | Slightly less engagement hooks | Yes |
 | OD-23 | Upsell shown to children | A: parent portal only; B: child app with parent gate | **A** (owner decided) | Billing UI lives in `parents`/`billing` modules only | Avoids manipulative monetization to minors | None | None | Yes |
-| OD-24 | Package says course → subject; Phase 0 says subject → course | A: Subject → Course → Module → Topic → Lesson; B: Course → Subject → …; C: configurable tree | **A** | A subject (e.g. Mathematics) spans several courses and competencies; mastery and ranking are per subject, so subject as the root keeps reporting simple. C adds complexity without need | None | None | Defines Phase 2 schema | Yes until Phase 2 data exists; costly afterwards |
-| OD-25 | Mockups include subjects not in the official Presidential School spec | A: allow as general content, not labelled as exam subjects; B: only exam-spec subjects at MVP; C: add as full exam subjects | **B for MVP, A later** | Fewer subjects = less bilingual content to author and review (R-07); subjects are data so adding later needs no code | Prevents misleading "exam subject" claims | None for code; content production cost per subject (unknown) | Narrower MVP content scope | Yes |
+| OD-24 | Content hierarchy order | **Approved by owner 2026-12-12:** Subject → Course → Module → Topic → Lesson (uz: Fan → Kurs → Modul → Mavzu → Dars) | PRD FR-020, DATABASE §4, UI_SCREENS 05 | — | **Approved** (closes C8) |
+| OD-25 | MVP subjects | **Approved by owner 2026-12-12:** MVP includes only subjects in the official exam specification of the relevant academic year, verified through OD-01; subjects are configurable data; additional subjects may be added later as general educational content | PRD FR-028; OD-01 verification status unchanged | — | **Approved** (closes C9) |
 | OD-27 | State symbols and flags in mockups | A: remove; B: keep | **A** (owner decided) | Illustration and i18n component change only | Avoids implying official affiliation | None | None | Yes |
-| OD-28 | "Kutubxona" (Library) nav item not in inventory | A: not in MVP; B: MVP library of published lessons/glossary; C: downloadable materials (PDF) | **A**, revisit as P2 | Published lessons are already browsable through roadmap; downloads add copyright and storage work | Downloadable files raise copyright and file-safety questions | None now; storage cost if C | Keeps MVP scope | Yes |
+| OD-28 | "Kutubxona" (Library) | **Approved by owner 2026-12-12:** removed from MVP navigation; published lessons open through the learning roadmap; Library scope revisited at P2 | PRD §3.2, UI_SCREENS | P2 review | **Approved** (closes C13) |

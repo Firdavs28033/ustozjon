@@ -19,7 +19,7 @@ Priority scale (same as PRD §4): **P0** MVP closed beta · **P1** public launch
 | F-09 | Region/district configuration | P0 | 1 | — | FR-007 |
 | F-10 | Session management, token rotation | P0 | 1 | — | FR-008 |
 | F-11 | Account export and deletion workflow | P0 | 1 (base), 8 (UI) | — | FR-009, FR-222 |
-| F-12 | Course hierarchy CMS (Ustozjon Studio) | P0 | 2 | `studio` | FR-020, FR-026 |
+| F-12 | Course hierarchy CMS (Ustozjon Studio) | P0 | 2 | `studio` | FR-020, FR-026, FR-028 |
 | F-13 | Lesson types TEXT, QUIZ, INTERACTIVE | P0 | 2 | — | FR-021, FR-201 |
 | F-14 | Content translation with per-locale approval | P0 | 2 | — | FR-023 |
 | F-15 | Publication workflow + version history | P0 | 2 | — | FR-022, FR-024 |

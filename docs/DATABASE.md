@@ -75,7 +75,7 @@ erDiagram
 
 | Table | Key columns | Notes |
 |---|---|---|
-| `subject` | code, sort | translations in `subject_translation` |
+| `subject` | code, sort, is_exam_subject, exam_spec_ref, enabled | translations in `subject_translation`; root of the confirmed hierarchy Subject → Course → Module → Topic → Lesson (OD-24); MVP enables only subjects verified in the official spec via OD-01 (OD-25) |
 | `course` | subject_id, code, status, target_grade | `course_translation(locale, title, description, status)` |
 | `module` / `topic` | parent_id, sort, code | translations per locale |
 | `competency` | code, subject_id, parent_id | skill taxonomy used by mastery and questions |

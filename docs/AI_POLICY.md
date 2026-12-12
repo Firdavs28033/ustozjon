@@ -6,8 +6,8 @@ called before the owner approves a provider and a budget** (BUDGET.md). Until th
 ## 1. Principles [CONFIRMED]
 1. Ustozjon AI **always identifies itself as an AI** (badge, first-message disclosure, voice intro). It never claims
    to be a human or a real teacher.
-2. It is an **educational tutor only**: Presidential-School-preparation subjects (mathematics, English, thinking
-   skills) and study skills. Off-topic requests get a friendly redirect.
+2. It is an **educational tutor only**: the subjects enabled for the MVP (those verified in the official exam
+   specification via OD-01, per OD-25) and study skills. Off-topic requests get a friendly redirect.
 3. It explains using **approved, published content** (RAG). AI-generated content never becomes canonical without
    teacher review (status `DRAFT` until approved in Studio).
 4. **Math correctness is verified deterministically** (SymPy / numeric checker); the LLM never decides whether a

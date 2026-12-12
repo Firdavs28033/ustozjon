@@ -4,6 +4,8 @@ Source: owner's design package (2026-12-11), adapted to Phase 0 requirements. Ro
 refer to [`../governance/FEATURE_INVENTORY.md`](../governance/FEATURE_INVENTORY.md). Mockup files (not in git):
 `01-student-dashboard.png` … `06-parent-dashboard.png`. Conflicts and their resolution: [`DESIGN_PACKAGE_REVIEW.md`](DESIGN_PACKAGE_REVIEW.md).
 
+Navigation: no "Kutubxona" (Library) item in the MVP; published lessons open through the learning roadmap (OD-28).
+
 Shared rules for every screen: loading, empty, error, forbidden and feature-unavailable states; no sample names,
 scores, events or countdowns in production defaults; role and ownership checks at the API; no personal details on
 public boards; deterministic, labelled fixtures for visual review; XP, U-Coin, U-Rating and grades never derived from
@@ -14,7 +16,7 @@ browser state; single active UI language; widths 360 / 768 / 1440 px verified in
 |---|---|---|---|
 | Greeting, resume action, quick links (lesson, quick test) | F-21, F-23 | 3 | — |
 | Learning map with completed/current/available/locked nodes + ordered-list alternative | F-18, F-23 | 3 | — |
-| Subject progress | F-22, F-33 | 3 | — |
+| Subject progress (only subjects enabled for the MVP per OD-25) | F-22, F-33 | 3 | — |
 | AI Ustozjon greeting bubble | F-44 | 6 | `ai_tutor` (static mascot greeting without AI before Phase 6) |
 | XP level, U-Coin, U-Rating cards | F-34, F-35, F-38 | 5 | `ucoin`, `rating` |
 | Daily missions, recent achievements | F-36 | 5 | `missions` |
@@ -66,7 +68,7 @@ countdowns; timers only for active rounds and joined events (C6); no Premium car
 | Element | Feature | Phase | Flag |
 |---|---|---|---|
 | Role-aware stats, quick actions, tasks | F-12 | 2 | `studio` |
-| Content tree with ordering, prerequisites, versions, uz/ru editing and preview | F-12, F-14, F-15, F-18 | 2–3 | — |
+| Content tree Subject → Course → Module → Topic → Lesson (OD-24) with ordering, prerequisites, versions, uz/ru editing and preview | F-12, F-14, F-15, F-18 | 2–3 | — |
 | Workflow Draft → In Review → Approved → Published → Archived with capability checks | F-15 | 2 | — |
 | Question bank, tests, exam templates | F-25, F-28, F-29 | 4 | `bulk_import` |
 | Translation management | F-14 | 2 | — |

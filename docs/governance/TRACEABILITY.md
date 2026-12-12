@@ -71,3 +71,7 @@ Functional requirements (FR-xxx) are traced to features in [FEATURE_INVENTORY.md
 | Input border correction with verified states | DESIGN_PACKAGE_REVIEW §4.1 | 1 | AC1-10 |
 | Adventure-game student identity; professional Studio/Parent | DESIGN_SYSTEM §0 | 1–5 | Design review at each phase |
 | Asset provenance recorded; references not production assets | design/ASSET_PROVENANCE.md | 3+ | AC3-6 |
+| Palette approved (OD-21) | DESIGN_SYSTEM §2 | 1 | AC1-10 |
+| Hierarchy Subject → Course → Module → Topic → Lesson (OD-24) | PRD FR-020, DATABASE §4, UI_SCREENS 05 | 2 | AC2-1 |
+| MVP subjects verified via OD-01 only (OD-25) | PRD FR-028, DATABASE §4 | 2, 4 | AC2-1, AC4-2 |
+| No Library in MVP navigation (OD-28) | PRD §3.2, UI_SCREENS | 1–3 | Navigation review |

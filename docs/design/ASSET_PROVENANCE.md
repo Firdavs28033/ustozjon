@@ -32,7 +32,7 @@ are created separately (see §3).
 | `02-ai-tutor.png` | `706e99d9a1c0e7d3` | Same | Reference for AI tutor screen | Same | Mascot/character similarity unverified; Premium upsell removed (C3) | Reference only | Reviewed; C3, C12 resolved |
 | `03-fractions-lesson.png` | `f5b42d7c36bc6034` | Same | Reference for lesson/practice screen | Same | Mascot similarity unverified; mixed-language UI not followed (C10) | Reference only | Reviewed; C10 resolved |
 | `04-gamified-learning.png` | `51504403ec36e89d` | Same | Reference for rankings/competitions/games | Same | Child avatars and characters similarity unverified; sample names are fictional placeholders and must not be reused | Reference only | Reviewed; C3, C4, C6, C14 resolved |
-| `05-teacher-studio.png` | `23edee4ede79ec07` | Same | Reference for Studio dashboard | Same | Low (mostly UI); sample teacher name is a placeholder | Reference only | Reviewed; C8, C9, C11 open/partly open (OD-24, OD-25) |
+| `05-teacher-studio.png` | `23edee4ede79ec07` | Same | Reference for Studio dashboard | Same | Low (mostly UI); sample teacher name is a placeholder | Reference only | Reviewed; C8, C9, C11 resolved (OD-24, OD-25) |
 | `06-parent-dashboard.png` | `9e9aa2fde39b814a` | Same | Reference for parent portal | Same | National flag and government-style building (removed); sample names placeholders | Reference only | Reviewed; C1, C7 resolved |
 | Design package text files (`README.md`, `DESIGN_SYSTEM.md`, `PAGE_SPECIFICATIONS.md`, `CLAUDE_PROMPT.md`) | — | Prepared for the owner (generation tool not stated) | Requirements input, adapted into `docs/` | Owner-provided project documents | None identified | Adopted into docs where consistent | Reviewed |
 
