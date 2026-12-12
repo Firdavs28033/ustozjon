@@ -1,7 +1,7 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
@@ -10,12 +10,13 @@ msgstr ""
 "POT-Creation-Date: 2026-12-12 03:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: uz\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Language-Team: uz <LL@li.org>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ustozjon/core/errors.py:15
 msgid "Authentication required"
@@ -100,3 +101,117 @@ msgstr "Parol juda zaif"
 #: ustozjon/core/errors.py
 msgid "The password is incorrect"
 msgstr "Parol noto‘g‘ri"
+
+msgid "Please sign in again to confirm this action"
+msgstr "Bu amalni tasdiqlash uchun qaytadan kiring"
+
+msgid "This sign-in request is invalid or has expired. Please start again"
+msgstr "Kirish so‘rovi yaroqsiz yoki muddati o‘tgan. Qaytadan boshlang"
+
+msgid "This sign-in method cannot be added to your account"
+msgstr "Bu kirish usulini akkauntingizga qo‘shib bo‘lmaydi"
+
+msgid "You cannot remove your only sign-in method"
+msgstr "Yagona kirish usulingizni o‘chirib bo‘lmaydi"
+
+msgid "Your Ustozjon sign-in code"
+msgstr "Ustozjon’ga kirish kodi"
+
+#, python-format
+msgid ""
+"Your sign-in code: %(code)s\n"
+"\n"
+"It is valid for 5 minutes. If you did not try to sign in to Ustozjon, ignore this message. Never share this code with anyone."
+msgstr ""
+"Kirish kodingiz: %(code)s\n"
+"\n"
+"Kod 5 daqiqa amal qiladi. Agar Ustozjon’ga kirmoqchi bo‘lmagan bo‘lsangiz, bu xabarga e’tibor bermang. Kodni hech kimga bermang."
+
+msgid "Invitation to Ustozjon"
+msgstr "Ustozjon’ga taklif"
+
+#, python-format
+msgid ""
+"You have been invited to become a guardian of a child on Ustozjon.\n"
+"Open this link within 72 hours and sign in with this e-mail address:\n"
+"%(link)s\n"
+msgstr ""
+"Sizni Ustozjon’da farzandning vasiysi bo‘lishga taklif qilishdi.\n"
+"Havolani 72 soat ichida oching va shu email manzil bilan kiring:\n"
+"%(link)s\n"
+
+msgid "This is the Ustozjon sign-in bot. Open it from the Ustozjon website with the “Sign in with Telegram” button."
+msgstr "Bu Ustozjon’ga kirish boti. Uni Ustozjon saytidagi “Telegram orqali kirish” tugmasi orqali oching."
+
+msgid "This sign-in link is invalid or has expired. Start again on the Ustozjon website."
+msgstr "Bu kirish havolasi yaroqsiz yoki muddati o‘tgan. Ustozjon saytida qaytadan boshlang."
+
+#, python-format
+msgid ""
+"Sign in to Ustozjon?\n"
+"\n"
+"Requested from: %(device)s\n"
+"Time: %(time)s UTC\n"
+"\n"
+"If you did not just try to sign in on the Ustozjon website, press “Cancel”. Never confirm a request someone else asked you to confirm."
+msgstr ""
+"Ustozjon’ga kirasizmi?\n"
+"\n"
+"So‘rov manbasi: %(device)s\n"
+"Vaqt: %(time)s UTC\n"
+"\n"
+"Agar hozir Ustozjon saytida kirishga urinmagan bo‘lsangiz, “Bekor qilish”ni bosing. Boshqa birov so‘ragan so‘rovni hech qachon tasdiqlamang."
+
+#, python-format
+msgid ""
+"Add this Telegram account as a sign-in method for your Ustozjon account?\n"
+"\n"
+"Requested from: %(device)s\n"
+"Time: %(time)s UTC"
+msgstr ""
+"Bu Telegram akkauntini Ustozjon akkauntingizga kirish usuli sifatida qo‘shasizmi?\n"
+"\n"
+"So‘rov manbasi: %(device)s\n"
+"Vaqt: %(time)s UTC"
+
+msgid "Yes, sign in"
+msgstr "Ha, kirish"
+
+msgid "Sign in with a code"
+msgstr "Kod bilan kirish"
+
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+msgid "Confirmed. Return to the browser where you started."
+msgstr "Tasdiqlandi. Boshlagan brauzeringizga qayting."
+
+msgid "Cancelled. Nobody was signed in."
+msgstr "Bekor qilindi. Hech kim kirmadi."
+
+#, python-format
+msgid ""
+"Your Ustozjon sign-in code: %(code)s\n"
+"It is valid for 5 minutes. Never share it with anyone."
+msgstr ""
+"Ustozjon’ga kirish kodingiz: %(code)s\n"
+"Kod 5 daqiqa amal qiladi. Uni hech kimga bermang."
+
+msgid "A code was sent a moment ago. Please wait a minute before asking again."
+msgstr "Kod hozirgina yuborildi. Qayta so‘rashdan oldin bir daqiqa kuting."
+
+msgid "This request is no longer valid."
+msgstr "Bu so‘rov endi yaroqsiz."
+
+#, python-format
+msgid "New sign-in to your Ustozjon account (%(method)s) from %(device)s. If this was not you, sign out all sessions in the parent cabinet."
+msgstr "Ustozjon akkauntingizga yangi kirish (%(method)s): %(device)s. Agar bu siz bo‘lmasangiz, ota-ona kabinetida barcha seanslardan chiqing."
+
+#, python-format
+msgid "A sign-in method (%(method)s) was added to your Ustozjon account. If this was not you, contact support."
+msgstr "Ustozjon akkauntingizga kirish usuli (%(method)s) qo‘shildi. Agar bu siz bo‘lmasangiz, yordam xizmatiga murojaat qiling."
+
+#, python-format
+msgid "A sign-in method (%(method)s) was removed from your Ustozjon account. If this was not you, contact support."
+msgstr "Ustozjon akkauntingizdan kirish usuli (%(method)s) olib tashlandi. Agar bu siz bo‘lmasangiz, yordam xizmatiga murojaat qiling."
+

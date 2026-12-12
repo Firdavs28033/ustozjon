@@ -115,6 +115,7 @@ class OtpRequestView(APIView):
 
     @extend_schema(request=s.OtpRequestSerializer, responses={202: OK})
     @require_flag("parent_registration")
+    @require_flag("auth_sms")
     def post(self, request: Request) -> Response:
         ser = s.OtpRequestSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -128,6 +129,7 @@ class ParentRegisterView(APIView):
 
     @extend_schema(request=s.ParentRegisterSerializer, responses={201: s.MeSerializer})
     @require_flag("parent_registration")
+    @require_flag("auth_sms")
     def post(self, request: Request) -> Response:
         ser = s.ParentRegisterSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -379,7 +381,13 @@ class GuardianInviteCreateView(APIView):
             raise Http404
         ser = s.GuardianInviteCreateSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
-        invitations.create_guardian_invite(request, _parent(request), child, ser.validated_data["phone"])
+        invitations.create_guardian_invite(
+            request,
+            _parent(request),
+            child,
+            email=ser.validated_data.get("email"),
+            phone=ser.validated_data.get("phone"),
+        )
         return Response({"ok": True}, status=status.HTTP_201_CREATED)
 
 
@@ -505,9 +513,14 @@ class DataRequestListView(APIView):
         ser = s.DataRequestCreateSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         d = dict(ser.validated_data)
-        # Never let the password reach the idempotency fingerprint or any stored record.
-        if not request.user.check_password(d.pop("password")):
-            raise ProblemError("reauth_failed", status_code=403)
+        # Re-authentication (F-02): the current password, or a sign-in within AUTH_RECENT_SECONDS for passwordless
+        # accounts. The password never reaches the idempotency fingerprint or any stored record.
+        password = d.pop("password", "")
+        if password:
+            if not request.user.check_password(password):
+                raise ProblemError("reauth_failed", status_code=403)
+        elif not services.has_recent_authentication(request):
+            raise ProblemError("reauth_required", status_code=403)
         parent = _parent(request)
         child = None
         if d.get("child_id"):

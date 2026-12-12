@@ -70,7 +70,15 @@ def test_system_check_fails_with_mock_provider_in_production() -> None:
 
     with override_settings(ENVIRONMENT="production"):
         errors = mock_providers_refused_in_production(None)
-    assert [e.id for e in errors] == ["ustozjon.E001"]
+    # Defaults: mock SMS and mock Telegram are refused; the Django e-mail adapter is not a mock.
+    assert sorted(e.msg.split()[0] for e in errors) == ["SMS_PROVIDER", "TELEGRAM_PROVIDER"]
+    assert {e.id for e in errors} == {"ustozjon.E001"}
+    with override_settings(
+        ENVIRONMENT="production",
+        SMS_PROVIDER="ustozjon.identity.providers.DisabledSmsProvider",
+        TELEGRAM_PROVIDER="ustozjon.identity.telegram.providers.AiogramTelegramProvider",
+    ):
+        assert mock_providers_refused_in_production(None) == []
 
 
 @pytest.mark.parametrize(

@@ -6,7 +6,7 @@ from django.utils.module_loading import import_string
 
 from .providers import is_mock
 
-PROVIDER_SETTINGS = ["SMS_PROVIDER"]
+PROVIDER_SETTINGS = ["SMS_PROVIDER", "EMAIL_OTP_PROVIDER", "TELEGRAM_PROVIDER"]
 
 
 @register(deploy=False)

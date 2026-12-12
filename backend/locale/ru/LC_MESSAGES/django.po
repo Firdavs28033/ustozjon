@@ -1,7 +1,7 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
@@ -10,14 +10,13 @@ msgstr ""
 "POT-Creation-Date: 2026-12-12 03:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
+"Language-Team: ru <LL@li.org>\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
-"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ustozjon/core/errors.py:15
 msgid "Authentication required"
@@ -102,3 +101,117 @@ msgstr "Пароль слишком слабый"
 #: ustozjon/core/errors.py
 msgid "The password is incorrect"
 msgstr "Неверный пароль"
+
+msgid "Please sign in again to confirm this action"
+msgstr "Чтобы подтвердить действие, войдите ещё раз"
+
+msgid "This sign-in request is invalid or has expired. Please start again"
+msgstr "Запрос на вход недействителен или истёк. Начните заново"
+
+msgid "This sign-in method cannot be added to your account"
+msgstr "Этот способ входа нельзя добавить к вашему аккаунту"
+
+msgid "You cannot remove your only sign-in method"
+msgstr "Нельзя удалить единственный способ входа"
+
+msgid "Your Ustozjon sign-in code"
+msgstr "Код входа в Ustozjon"
+
+#, python-format
+msgid ""
+"Your sign-in code: %(code)s\n"
+"\n"
+"It is valid for 5 minutes. If you did not try to sign in to Ustozjon, ignore this message. Never share this code with anyone."
+msgstr ""
+"Ваш код входа: %(code)s\n"
+"\n"
+"Код действует 5 минут. Если вы не пытались войти в Ustozjon, проигнорируйте это письмо. Никому не сообщайте код."
+
+msgid "Invitation to Ustozjon"
+msgstr "Приглашение в Ustozjon"
+
+#, python-format
+msgid ""
+"You have been invited to become a guardian of a child on Ustozjon.\n"
+"Open this link within 72 hours and sign in with this e-mail address:\n"
+"%(link)s\n"
+msgstr ""
+"Вас пригласили стать опекуном ребёнка в Ustozjon.\n"
+"Откройте ссылку в течение 72 часов и войдите с этим адресом электронной почты:\n"
+"%(link)s\n"
+
+msgid "This is the Ustozjon sign-in bot. Open it from the Ustozjon website with the “Sign in with Telegram” button."
+msgstr "Это бот входа в Ustozjon. Открывайте его кнопкой «Войти через Telegram» на сайте Ustozjon."
+
+msgid "This sign-in link is invalid or has expired. Start again on the Ustozjon website."
+msgstr "Ссылка для входа недействительна или истекла. Начните заново на сайте Ustozjon."
+
+#, python-format
+msgid ""
+"Sign in to Ustozjon?\n"
+"\n"
+"Requested from: %(device)s\n"
+"Time: %(time)s UTC\n"
+"\n"
+"If you did not just try to sign in on the Ustozjon website, press “Cancel”. Never confirm a request someone else asked you to confirm."
+msgstr ""
+"Войти в Ustozjon?\n"
+"\n"
+"Запрос с: %(device)s\n"
+"Время: %(time)s UTC\n"
+"\n"
+"Если вы только что не пытались войти на сайте Ustozjon, нажмите «Отмена». Никогда не подтверждайте запрос по чужой просьбе."
+
+#, python-format
+msgid ""
+"Add this Telegram account as a sign-in method for your Ustozjon account?\n"
+"\n"
+"Requested from: %(device)s\n"
+"Time: %(time)s UTC"
+msgstr ""
+"Добавить этот аккаунт Telegram как способ входа в ваш аккаунт Ustozjon?\n"
+"\n"
+"Запрос с: %(device)s\n"
+"Время: %(time)s UTC"
+
+msgid "Yes, sign in"
+msgstr "Да, войти"
+
+msgid "Sign in with a code"
+msgstr "Войти по коду"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Confirmed. Return to the browser where you started."
+msgstr "Подтверждено. Вернитесь в браузер, где начали вход."
+
+msgid "Cancelled. Nobody was signed in."
+msgstr "Отменено. Вход не выполнен."
+
+#, python-format
+msgid ""
+"Your Ustozjon sign-in code: %(code)s\n"
+"It is valid for 5 minutes. Never share it with anyone."
+msgstr ""
+"Ваш код входа в Ustozjon: %(code)s\n"
+"Код действует 5 минут. Никому его не сообщайте."
+
+msgid "A code was sent a moment ago. Please wait a minute before asking again."
+msgstr "Код только что отправлен. Подождите минуту, прежде чем запросить снова."
+
+msgid "This request is no longer valid."
+msgstr "Этот запрос больше недействителен."
+
+#, python-format
+msgid "New sign-in to your Ustozjon account (%(method)s) from %(device)s. If this was not you, sign out all sessions in the parent cabinet."
+msgstr "Новый вход в ваш аккаунт Ustozjon (%(method)s): %(device)s. Если это были не вы, завершите все сеансы в кабинете родителя."
+
+#, python-format
+msgid "A sign-in method (%(method)s) was added to your Ustozjon account. If this was not you, contact support."
+msgstr "К вашему аккаунту Ustozjon добавлен способ входа (%(method)s). Если это были не вы, обратитесь в поддержку."
+
+#, python-format
+msgid "A sign-in method (%(method)s) was removed from your Ustozjon account. If this was not you, contact support."
+msgstr "Из вашего аккаунта Ustozjon удалён способ входа (%(method)s). Если это были не вы, обратитесь в поддержку."
+

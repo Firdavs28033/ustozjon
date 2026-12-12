@@ -225,7 +225,15 @@ class ChildUpdateSerializer(serializers.Serializer):  # type: ignore[type-arg]
 
 
 class GuardianInviteCreateSerializer(serializers.Serializer):  # type: ignore[type-arg]
-    phone = serializers.CharField(validators=[phone_validator])
+    """Exactly one of `email` (default) or `phone` (only while the `auth_sms` flag is on)."""
+
+    email = serializers.EmailField(required=False, max_length=254)
+    phone = serializers.CharField(required=False, validators=[phone_validator])
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        if bool(attrs.get("email")) == bool(attrs.get("phone")):
+            raise serializers.ValidationError("exactly_one_recipient")
+        return attrs
 
 
 class TokenSerializer(serializers.Serializer):  # type: ignore[type-arg]
@@ -264,7 +272,7 @@ class DataRequestCreateSerializer(serializers.Serializer):  # type: ignore[type-
     subject = serializers.ChoiceField(choices=DataRequest.Subject.choices)
     child_id = serializers.UUIDField(required=False, allow_null=True)
     # Re-authentication for sensitive actions (SECURITY T3): exports contain child data, deletion is irreversible.
-    password = serializers.CharField(write_only=True, max_length=128, trim_whitespace=False)
+    password = serializers.CharField(write_only=True, max_length=128, trim_whitespace=False, required=False)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         if (attrs["subject"] == DataRequest.Subject.CHILD) != bool(attrs.get("child_id")):

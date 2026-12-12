@@ -153,6 +153,10 @@ REST_FRAMEWORK = {
         "otp_verify": "30/hour",
         "student_login_ip": "30/min",
         "guardian_invite_user": "10/day",
+        "auth_start_ip": env("THROTTLE_AUTH_START_IP", "20/hour"),
+        "auth_email_subject": "5/hour",
+        "auth_verify_ip": "60/hour",
+        "telegram_webhook": "600/min",
         "data_request_user": "10/hour",
     },
 }
@@ -184,6 +188,12 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "no-reply@ustozjon.local")
 
 # Provider adapters (ADR-0007). Mock providers are refused when ENVIRONMENT=production.
 SMS_PROVIDER = env("SMS_PROVIDER", "ustozjon.identity.providers.MockSmsProvider")
+EMAIL_OTP_PROVIDER = env("EMAIL_OTP_PROVIDER", "ustozjon.identity.providers.DjangoEmailProvider")
+TELEGRAM_PROVIDER = env("TELEGRAM_PROVIDER", "ustozjon.identity.telegram.providers.MockTelegramProvider")
+# Telegram bot (ADR-0012). The token and webhook secret live only in server-side environment variables.
+TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_BOT_USERNAME = env("TELEGRAM_BOT_USERNAME", "UstozjonDevBot")
+TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET", "")  # empty: webhook endpoint disabled (404)
 
 # Application-level encryption key for secrets at rest (TOTP secrets). Fernet key, base64.
 FIELD_ENCRYPTION_KEY = env("FIELD_ENCRYPTION_KEY", required=True)
@@ -193,6 +203,9 @@ AUDIT_HASH_SALT = env("AUDIT_HASH_SALT", required=True)
 # Auth policy (SECURITY T2/T3)
 OTP_TTL_SECONDS = 300
 OTP_MAX_ATTEMPTS = 5
+AUTH_CHALLENGE_TTL_SECONDS = 300  # passwordless challenges: at most five minutes
+AUTH_CODE_RESEND_SECONDS = 60
+AUTH_RECENT_SECONDS = 10 * 60  # "recent sign-in" window for adding/removing login methods and data requests
 STUDENT_PIN_MAX_FAILURES = 5
 STUDENT_PIN_LOCKOUT_SECONDS = 15 * 60
 STAFF_SESSION_IDLE_SECONDS = 30 * 60

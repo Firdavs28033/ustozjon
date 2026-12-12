@@ -32,6 +32,10 @@ TITLES: dict[str, Any] = {
     "idempotency_key_required": _("An Idempotency-Key header is required"),
     "weak_password": _("The password is too weak"),
     "reauth_failed": _("The password is incorrect"),
+    "reauth_required": _("Please sign in again to confirm this action"),
+    "auth_invalid": _("This sign-in request is invalid or has expired. Please start again"),
+    "link_failed": _("This sign-in method cannot be added to your account"),
+    "last_login_method": _("You cannot remove your only sign-in method"),
     "error": _("Something went wrong"),
 }
 

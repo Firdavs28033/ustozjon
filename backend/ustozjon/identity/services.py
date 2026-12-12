@@ -21,6 +21,8 @@ from ustozjon.geo import selectors as geo_selectors
 
 from . import crypto
 from .models import (
+    AuthIdentity,
+    AuthProvider,
     ConsentDocument,
     ConsentRecord,
     MfaDevice,
@@ -40,6 +42,7 @@ from .models import (
 logger = logging.getLogger(__name__)
 
 SESSION_MFA_KEY = "uz_mfa_verified_at"
+SESSION_AUTH_AT_KEY = "uz_authenticated_at"  # when this session last proved a login method (recent-auth checks)
 SESSION_LAST_ACTIVITY_KEY = "uz_last_activity"
 HANDOFF_TTL = timedelta(minutes=2)
 MIN_CHILD_AGE, MAX_CHILD_AGE = 6, 18
@@ -58,6 +61,7 @@ def _start_session(request: Any, user: User) -> None:
     django_login(request, user, backend="ustozjon.identity.backends.UstozjonBackend")
     request.session.pop(SESSION_MFA_KEY, None)
     request.session[SESSION_LAST_ACTIVITY_KEY] = timezone.now().timestamp()
+    request.session[SESSION_AUTH_AT_KEY] = timezone.now().timestamp()
     request.session.save()
     UserSession.objects.create(
         user=user,
@@ -134,6 +138,14 @@ def register_parent(
             user.set_password(password)
             user.save()
             ParentProfile.objects.create(user=user, full_name=full_name, verified_phone_at=timezone.now())
+            # The phone was just proven by OTP: record it as a sign-in method (ADR-0012 identity model).
+            AuthIdentity.objects.create(
+                user=user,
+                provider=AuthProvider.PHONE,
+                subject_hash=crypto.keyed_hash(phone, "auth:PHONE"),
+                subject_encrypted=crypto.encrypt(phone),
+                verified_at=timezone.now(),
+            )
             _assign_role(user, RoleCode.PARENT)
             core.audit("identity.parent.registered", actor=user, obj=user, request=request)
             core.publish("user.registered", {"user_id": user.pk, "kind": user.kind})
@@ -445,6 +457,11 @@ def verify_totp(request: Any, user: User, code: str) -> None:
         session_key_hash=crypto.keyed_hash(request.session.session_key, "session"), last_seen_at=now
     )
     core.audit("identity.mfa.verified", actor=user, obj=user, request=request)
+
+
+def has_recent_authentication(request: Any) -> bool:
+    at = request.session.get(SESSION_AUTH_AT_KEY)
+    return at is not None and timezone.now().timestamp() - float(at) <= settings.AUTH_RECENT_SECONDS
 
 
 def session_has_mfa(request: Any) -> bool:

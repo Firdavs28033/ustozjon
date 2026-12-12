@@ -1,5 +1,6 @@
 from django.urls import path
 
+from . import passwordless_views as pv
 from . import views as v
 
 urlpatterns = [
@@ -58,5 +59,23 @@ urlpatterns = [
         v.StaffInviteRevokeView.as_view(),
         name="studio-staff-invite-revoke",
     ),
+    path("auth/methods/", pv.AuthMethodsView.as_view(), name="auth-methods"),
+    path("auth/telegram/start/", pv.TelegramStartView.as_view(), name="auth-telegram-start"),
+    path("auth/telegram/webhook/", pv.TelegramWebhookView.as_view(), name="auth-telegram-webhook"),
+    path("auth/email/start/", pv.EmailStartView.as_view(), name="auth-email-start"),
+    path("auth/challenges/<uuid:challenge_id>/", pv.ChallengeStatusView.as_view(), name="auth-challenge-status"),
+    path(
+        "auth/challenges/<uuid:challenge_id>/complete/",
+        pv.ChallengeCompleteView.as_view(),
+        name="auth-challenge-complete",
+    ),
+    path("auth/challenges/<uuid:challenge_id>/cancel/", pv.ChallengeCancelView.as_view(), name="auth-challenge-cancel"),
+    path(
+        "auth/parent/register/passwordless/",
+        pv.PasswordlessRegisterView.as_view(),
+        name="auth-parent-register-passwordless",
+    ),
+    path("me/login-methods/", pv.LoginMethodListView.as_view(), name="me-login-methods"),
+    path("me/login-methods/<uuid:method_id>/", pv.LoginMethodDetailView.as_view(), name="me-login-method-detail"),
     path("auth/staff/accept-invite/", v.StaffAcceptInviteView.as_view(), name="auth-staff-accept-invite"),
 ]
