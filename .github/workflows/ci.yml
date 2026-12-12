@@ -89,8 +89,15 @@ jobs:
     needs: [backend, web]
     env:
       THROTTLE_OTP_REQUEST_IP: 1000/hour
+      THROTTLE_AUTH_START_IP: 1000/hour
     steps:
       - uses: actions/checkout@v5
+      - name: Generate a per-run Telegram webhook secret (mock provider; never a real bot token)
+        run: |
+          secret=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
+          echo "::add-mask::$secret"
+          echo "TELEGRAM_WEBHOOK_SECRET=$secret" >> "$GITHUB_ENV"
+          echo "E2E_TELEGRAM_WEBHOOK_SECRET=$secret" >> "$GITHUB_ENV"
       - name: Start the dev stack
         run: docker compose up -d --build --wait
       - uses: pnpm/action-setup@v4
