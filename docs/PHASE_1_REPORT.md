@@ -66,7 +66,8 @@ production environment exists. History not rewritten. Owner action: mark both as
 
 OD-04, OD-05, OD-08, OD-16, OD-17 (2026-12-12), OD-18 team roles and flexible targets (closed beta March 2027,
 launch April–May 2027), **OD-09 mascot strategy** (SVG + CSS for MVP, Lottie Light later, Rive and Three.js
-deferred). New: OD-29 object storage (Phase 2).
+deferred). New: OD-29 object storage (Phase 2). **OD-04 revision requested** (Telegram bot + e-mail code login,
+ADR-0012 Proposed) — not part of Phase 1 code; timing to be confirmed by the owner.
 
 ## 7. Production blockers (not Phase 1 scope)
 

@@ -15,3 +15,4 @@ Format: context, decision, alternatives, consequences. Status is `Proposed` unti
 | [ADR-0009](0009-dependency-version-selection-policy.md) | Dependency version selection policy | Proposed |
 | [ADR-0010](0010-elo-style-models-for-mastery-and-u-rating.md) | Elo-style models for mastery and U-Rating | Proposed |
 | [ADR-0011](0011-structured-json-rich-text-instead-of-stored-html.md) | Structured JSON rich text instead of stored HTML | Proposed |
+| [ADR-0012](0012-passwordless-parent-login-via-telegram-bot-and-email-code.md) | Passwordless parent login via Telegram bot and e-mail code | Proposed |
