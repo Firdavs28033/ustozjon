@@ -41,7 +41,7 @@ async function create(body: { kind: string; subject: string; child_id?: string }
   error.value = null
   info.value = null
   try {
-    await api.post('/parent/data-requests/', { ...body, password: password.value }, { 'Idempotency-Key': newIdempotencyKey() })
+    await api.post('/parent/data-requests/', password.value ? { ...body, password: password.value } : body, { 'Idempotency-Key': newIdempotencyKey() })
     password.value = ''
     confirmed.value = false
     deleteTarget.value = ''
@@ -57,7 +57,7 @@ function requestExport() {
 }
 
 function requestDeletion() {
-  if (!confirmed.value || !deleteTarget.value || !password.value) return
+  if (!confirmed.value || !deleteTarget.value) return
   const body =
     deleteTarget.value === 'ACCOUNT'
       ? { kind: 'DELETE', subject: 'ACCOUNT' }
@@ -113,7 +113,7 @@ onMounted(load)
     <section class="flex flex-col gap-3 rounded-3xl bg-surface p-5">
       <h2 class="text-xl font-bold">{{ t('privacy.exportTitle') }}</h2>
       <p class="text-base text-ink-muted">{{ t('privacy.exportHint') }}</p>
-      <UiButton data-testid="request-export" :disabled="!password" @click="requestExport">{{ t('privacy.exportButton') }}</UiButton>
+      <UiButton data-testid="request-export" @click="requestExport">{{ t('privacy.exportButton') }}</UiButton>
     </section>
 
     <section class="flex flex-col gap-3 rounded-3xl bg-surface p-5">
@@ -133,7 +133,7 @@ onMounted(load)
         <input v-model="confirmed" type="checkbox" class="mt-1 size-6" data-testid="confirm-delete">
         <span>{{ t('privacy.confirm') }}</span>
       </label>
-      <UiButton variant="secondary" :disabled="!confirmed || !deleteTarget || !password" data-testid="request-delete" @click="requestDeletion">
+      <UiButton variant="secondary" :disabled="!confirmed || !deleteTarget" data-testid="request-delete" @click="requestDeletion">
         {{ t('privacy.deleteButton') }}
       </UiButton>
     </section>

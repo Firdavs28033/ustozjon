@@ -52,7 +52,11 @@
     "idempotency_key_required": "So‘rov to‘liq emas.",
     "idempotency_conflict": "So‘rov boshqa ma’lumot bilan takrorlangan.",
     "method_not_allowed": "Bu amal qo‘llab-quvvatlanmaydi.",
-    "reauth_failed": "Parol noto‘g‘ri."
+    "reauth_failed": "Parol noto‘g‘ri.",
+    "reauth_required": "Xavfsizlik uchun qaytadan kiring (so‘nggi 10 daqiqa ichida).",
+    "auth_invalid": "Kod noto‘g‘ri, muddati o‘tgan yoki bu so‘rov boshqa qurilmada boshlangan. Qaytadan urinib ko‘ring.",
+    "link_failed": "Bu kirish usulini qo‘shib bo‘lmadi. U boshqa akkauntga bog‘langan bo‘lishi mumkin.",
+    "last_login_method": "Oxirgi kirish usulini o‘chirib bo‘lmaydi. Avval boshqa usul qo‘shing."
   },
   "roles": {
     "SUPER_ADMIN": "Super administrator",

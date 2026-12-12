@@ -46,7 +46,6 @@ async function accept() {
     <template v-else-if="!me || me.kind !== 'PARENT'">
       <p>{{ t('guardianInvite.loginFirst') }}</p>
       <NuxtLink :to="localePath('/login')"><UiButton>{{ t('login.submit') }}</UiButton></NuxtLink>
-      <NuxtLink :to="localePath('/register')" class="font-bold text-brand underline">{{ t('home.parentStart') }}</NuxtLink>
     </template>
     <template v-else>
       <p>{{ t('guardianInvite.explain') }}</p>

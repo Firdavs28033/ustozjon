@@ -61,6 +61,7 @@ onMounted(load)
         {{ t('parent.notifications', { n: unread }) }}
       </NuxtLink>
       <NuxtLink :to="localePath('/parent/privacy')" class="font-bold text-brand underline">{{ t('parent.privacy') }}</NuxtLink>
+      <NuxtLink :to="localePath('/parent/login-methods')" class="font-bold text-brand underline" data-testid="nav-login-methods">{{ t('parent.loginMethods') }}</NuxtLink>
     </nav>
 
     <section class="flex flex-col gap-3 rounded-3xl bg-surface p-5">

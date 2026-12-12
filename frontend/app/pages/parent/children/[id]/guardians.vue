@@ -15,7 +15,7 @@ const route = useRoute()
 const localePath = useLocalePath()
 const childId = computed(() => String(route.params.id))
 const guardians = ref<Guardian[]>([])
-const phone = ref('+998')
+const email = ref('')
 const sent = ref(false)
 const error = ref<string | null>(null)
 
@@ -31,9 +31,9 @@ async function invite() {
   error.value = null
   sent.value = false
   try {
-    await api.post(`/parent/children/${childId.value}/guardian-invites/`, { phone: phone.value })
+    await api.post(`/parent/children/${childId.value}/guardian-invites/`, { email: email.value })
     sent.value = true
-    phone.value = '+998'
+    email.value = ''
   } catch (e) {
     error.value = problemMessageKey(e)
   }
@@ -85,7 +85,7 @@ onMounted(load)
       <h2 class="text-xl font-bold">{{ t('guardians.inviteTitle') }}</h2>
       <p class="text-base text-ink-muted">{{ t('guardians.inviteHint') }}</p>
       <form class="flex flex-col gap-4" @submit.prevent="invite">
-        <UiField id="guardian-phone" v-model="phone" :label="t('guardians.phone')" type="tel" inputmode="tel" autocomplete="off" required />
+        <UiField id="guardian-email" v-model="email" :label="t('guardians.email')" type="email" inputmode="email" autocomplete="off" required />
         <UiButton type="submit">{{ t('guardians.send') }}</UiButton>
       </form>
       <p v-if="sent" role="status" class="font-bold text-success">{{ t('guardians.sent') }}</p>
