@@ -22,61 +22,46 @@ dashboard.** Ustozjon Studio and the Parent Portal stay professional and easy to
 
 ## 2. Color
 
-### 2.0 Current palette — Design Package v1 (owner, 2026-12-11) [PROPOSED, OD-21]
-The owner's design package supersedes the earlier palette as the main proposal. Contrast measured with the WCAG
-relative-luminance formula; details in [`design/DESIGN_PACKAGE_REVIEW.md`](design/DESIGN_PACKAGE_REVIEW.md) §3.
+### 2.0 Approved palette — Design Package v1 [CONFIRMED, OD-21 approved by owner 2026-12-12]
+Design Package v1 is **the** UI palette. `#5B36C9` is the primary action color, `#857DA0` the input/control border and
+`#514B68` the placeholder text color. Contrast measured with the WCAG relative-luminance formula; details and
+component-state verification in [`design/DESIGN_PACKAGE_REVIEW.md`](design/DESIGN_PACKAGE_REVIEW.md) §3 and §4.1.
 
 | Role | Token | Hex | Measured |
 |---|---|---|---|
-| Brand / primary action (white text) | `brand` | `#5B36C9` | white on it 7.46 ✔ |
-| Brand hover | `brand-hover` | `#4B29B0` | 9.36 ✔ |
+| Primary action (white text) | `brand` | `#5B36C9` | white on it 7.46 ✔ |
+| Primary action hover | `brand-hover` | `#4B29B0` | 9.36 ✔ |
 | Ink / muted ink | `ink`, `ink-muted` | `#211B3D` / `#514B68` | 15.10 / 7.61 on canvas ✔ |
 | Canvas / surface | `canvas`, `surface` | `#F7F5FF` / `#FFFFFF` | — |
-| Border (decorative) | `border` | `#DAD4EC` | 1.44 — decorative only |
-| Control border (inputs, checkboxes) | `border-control` | `#857DA0` | 3.86 ✔ (≥ 3:1 non-text) — adopted by owner 2026-12-12 after state verification |
-| Control border hover | `border-control-hover` | `#6E6790` | 5.24 ✔ |
-| Placeholder text | `ink-muted` | `#514B68` | ≥ 6.79 on all surfaces ✔ |
+| Border (decorative cards/dividers only) | `border` | `#DAD4EC` | 1.44 — never for control boundaries |
+| Input/control border | `border-control` | `#857DA0` | 3.19–3.86 on all surfaces ✔ (≥ 3:1 non-text) |
+| Input/control border hover | `border-control-hover` | `#6E6790` | 4.33–5.24 ✔ |
+| Placeholder text | `text-placeholder` (= `ink-muted`) | `#514B68` | ≥ 6.79 on all surfaces ✔ |
+| Focus ring (2 px + 2 px surface offset) | `focus-ring` | `#5B36C9` | 6.17–7.46 ✔ |
 | Pale violet / sky surface | `surface-violet`, `surface-sky` | `#EDE6FF` / `#E6F4FF` | muted ink on them ≥ 6.79 ✔ |
 | Success / warning / danger ink | `success`, `warning`, `danger` | `#146443` / `#805200` / `#A42536` | 7.16 / 6.72 / 7.25 on white ✔ |
-| Celebration accents (fills, dark text only) | `accent-gold`, `accent-sky`, `accent-lilac` | `#FFCA53`, `#8CCEFF`, `#BB9CFF` | ink on them ≥ 7.23 ✔; white on gold 1.52 ✘ |
+| Celebration accents (fills with dark text only) | `accent-gold`, `accent-sky`, `accent-lilac` | `#FFCA53`, `#8CCEFF`, `#BB9CFF` | ink on them ≥ 7.23 ✔; white on gold 1.52 ✘ |
 
-The palette below (§2.1–2.2) remains available as an **illustration/accent set** for worlds, subjects and charts.
+### 2.1 Accent set from the earlier proposal (illustrations, subjects, charts only)
+The master-prompt colors are **not** UI action or text colors. They may be used as accents (world illustrations,
+subject color coding, chart series, decorative fills) only in contrast-checked combinations:
 
-### 2.1 Earlier proposed palette (master prompt) and measured contrast
-Contrast ratios computed with the WCAG 2.x relative-luminance formula (script run 2026-12-11).
+| Accent | Hex | Allowed use (measured) |
+|---|---|---|
+| Indigo | `#6366F1` | Shapes/large display text only (4.47 on white — fails 4.5:1 for body text) |
+| Green | `#22C55E` | Fills with dark ink text (ink on it ≥ 6.4) |
+| Amber | `#FBBF24` | Fills with dark ink text (≥ 8.7) |
+| Sky | `#38BDF8` | Fills with dark ink text (≥ 6.8) |
+| Purple | `#A855F7` | Shapes/large display text only (3.96 on white) |
+| Orange | `#FB923C` | Fills with dark ink text (≥ 6.4) |
+Any other combination must be measured (≥ 4.5:1 text, ≥ 3:1 non-text) before use. Color is never the only signal
+(icons + text for correct/incorrect).
 
-| Token | Hex | On white | White text on it | Dark text (#1E293B) on it | Verdict |
-|---|---|---|---|---|---|
-| Primary | `#6366F1` | 4.47 | 4.47 | 3.27 | **Fails 4.5:1 for normal text** by a small margin. OK for large text (≥ 24 px / 18.66 px bold) and UI shapes (≥ 3:1). |
-| Success | `#22C55E` | 2.28 | 2.28 | 6.42 | Not for text on white; use dark text on it. |
-| Reward | `#FBBF24` | 1.67 | 1.67 | 8.76 | Fill only, with dark text. |
-| Learning | `#38BDF8` | 2.14 | 2.14 | 6.83 | Fill only, with dark text. |
-| AI | `#A855F7` | 3.96 | 3.96 | 3.70 | Large text/shapes only. |
-| Adventure | `#FB923C` | 2.26 | 2.26 | 6.46 | Fill only, with dark text. |
-| Background | `#F8FAFC` | — | — | — | — |
-| Text | `#1E293B` | 14.63 | — | — | Excellent. |
-
-### 2.2 Accessible derived shades [PROPOSED]
-For text, links, and buttons with white labels, use the darker shade of each hue:
-
-| Token | Hex | On white | White text on it |
-|---|---|---|---|
-| `primary-600` | `#4F46E5` | 6.29 | 6.29 ✔ |
-| `primary-700` | `#4338CA` | 7.90 | 7.90 ✔ |
-| `success-700` | `#15803D` | 5.02 | 5.02 ✔ |
-| `learning-700` | `#0369A1` | 5.93 | 5.93 ✔ |
-| `ai-600` | `#9333EA` | 5.38 | 5.38 ✔ |
-| `adventure-700` | `#C2410C` | 5.18 | 5.18 ✔ |
-| `reward-800` | `#92400E` | 7.09 | 7.09 ✔ |
-
-**Rule:** the owner's 500-level colors are kept as the brand colors for illustrations, fills, progress bars and
-large headings; text and primary buttons use the 600/700 shades. Color is never the only signal (icons + text for
-correct/incorrect).
-
-### 2.3 Semantic tokens
-`color.bg.app`, `color.bg.card`, `color.text.default`, `color.text.muted`, `color.action.primary`,
-`color.feedback.correct`, `color.feedback.incorrect` (use a warm, non-alarming red-orange with icon — `#B91C1C`
-for text, `#FEE2E2` fill), `color.reward`, `color.ai`, `color.focus.ring` (`#4F46E5`, 3 px).
+### 2.2 Semantic tokens
+`color.bg.app` = canvas, `color.bg.card` = surface, `color.text.default` = ink, `color.text.muted` = ink-muted,
+`color.text.placeholder` = `#514B68`, `color.action.primary` = brand, `color.border.control` = `#857DA0`,
+`color.feedback.correct` = success (+ icon + text), `color.feedback.incorrect` = danger (+ icon + text, calm wording),
+`color.reward` = accent-gold (dark text), `color.focus.ring` = brand.
 Tokens live in `packages/design-tokens` (JSON → Tailwind theme + CSS variables) so Studio and Flutter can share them.
 
 ## 3. Typography [PROPOSED]
