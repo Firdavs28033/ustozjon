@@ -1,5 +1,6 @@
 """Data export, deletion and consent-withdrawal workflows (FR-009, FR-222, CHILD_SAFETY §3, §6)."""
 
+import secrets
 from datetime import timedelta
 
 import pytest
@@ -171,7 +172,7 @@ def test_data_requests_require_the_current_password(api, make_parent, consent_do
     parent = make_parent()
     login_parent(api, parent)
     _consent(api, consent_docs)
-    r = _post(api, {"kind": "DELETE", "subject": "ACCOUNT", "password": "wrong-password-1"})
+    r = _post(api, {"kind": "DELETE", "subject": "ACCOUNT", "password": secrets.token_urlsafe(12)})
     assert r.status_code == 403
     assert r.json()["code"] == "reauth_failed"
     assert not DataRequest.objects.exists()

@@ -1,6 +1,7 @@
 """Guardian and staff invitation workflows (FR-005, F-06)."""
 
 import re
+import secrets
 from datetime import timedelta
 
 import pytest
@@ -15,6 +16,9 @@ from ustozjon.identity.models import GuardianInvite, ParentChildLink, RoleCode, 
 from ustozjon.notifications.models import Notification
 
 pytestmark = pytest.mark.django_db
+
+# Generated per run so no credential-looking literal lives in the repository (secret scanners flag those).
+NEW_STAFF_PASSWORD = secrets.token_urlsafe(18)
 
 
 def _token_from_mail() -> str:
@@ -126,19 +130,15 @@ def test_staff_invite_flow(api, make_staff) -> None:  # type: ignore[no-untyped-
     anon = APIClient()
     r = anon.post("/api/v1/auth/staff/accept-invite/", {"token": token, "password": "short-1"}, format="json")
     assert r.status_code == 400  # too short (min 12)
-    r = anon.post(
-        "/api/v1/auth/staff/accept-invite/", {"token": token, "password": "Brand-New-Staff-2026"}, format="json"
-    )
+    r = anon.post("/api/v1/auth/staff/accept-invite/", {"token": token, "password": NEW_STAFF_PASSWORD}, format="json")
     assert r.status_code == 201
     user = User.objects.get(email="new.teacher@example.test")
     assert user.role_codes() == {"TEACHER"}
     # Single use.
-    r = anon.post(
-        "/api/v1/auth/staff/accept-invite/", {"token": token, "password": "Brand-New-Staff-2026"}, format="json"
-    )
+    r = anon.post("/api/v1/auth/staff/accept-invite/", {"token": token, "password": NEW_STAFF_PASSWORD}, format="json")
     assert r.json()["code"] == "invite_invalid"
     # The new account still needs TOTP before Studio.
-    r = anon.post("/api/v1/auth/login/", {"identifier": user.email, "password": "Brand-New-Staff-2026"}, format="json")
+    r = anon.post("/api/v1/auth/login/", {"identifier": user.email, "password": NEW_STAFF_PASSWORD}, format="json")
     assert r.status_code == 200
     assert anon.get("/api/v1/studio/whoami/").json()["code"] == "mfa_required"
     anon.post("/api/v1/staff/mfa/totp/setup/")
