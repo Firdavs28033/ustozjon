@@ -19,6 +19,8 @@ from ustozjon.core.providers import load_provider
 
 from . import crypto
 from .models import (
+    AuthIdentity,
+    AuthProvider,
     GuardianInvite,
     ParentChildLink,
     ParentProfile,
@@ -56,11 +58,32 @@ def is_primary_parent(parent: ParentProfile, student: StudentProfile) -> bool:
     ).exists()
 
 
-def create_guardian_invite(request: Any, parent: ParentProfile, student: StudentProfile, phone: str) -> GuardianInvite:
+def create_guardian_invite(
+    request: Any, parent: ParentProfile, student: StudentProfile, *, email: str | None = None, phone: str | None = None
+) -> GuardianInvite:
+    """Invite a second guardian by e-mail (default) or by phone (only while the `auth_sms` flag is on)."""
+    from ustozjon.platform.services import is_enabled
+
+    from .passwordless import normalize_email, subject_hash
+
     if not is_primary_parent(parent, student):
         raise ProblemError("permission_denied", status_code=403)
-    if parent.user.phone_e164 == phone:
+    if bool(email) == bool(phone):
         raise ProblemError("validation_error")
+    if phone and not is_enabled("auth_sms"):
+        raise ProblemError("validation_error")  # SMS delivery is disabled; invite by e-mail instead
+    if email:
+        email = normalize_email(email)
+        channel = GuardianInvite.Channel.EMAIL
+        recipient_hash = subject_hash(AuthProvider.EMAIL, email)
+        own = AuthIdentity.objects.filter(user=parent.user, provider=AuthProvider.EMAIL, subject_hash=recipient_hash)
+        if own.exists() or (parent.user.email or "").lower() == email:
+            raise ProblemError("validation_error")
+    else:
+        channel = GuardianInvite.Channel.PHONE
+        recipient_hash = crypto.keyed_hash(str(phone), "phone")
+        if parent.user.phone_e164 == phone:
+            raise ProblemError("validation_error")
     active = ParentChildLink.objects.filter(student=student).exclude(status=ParentChildLink.Status.REVOKED).count()
     if active >= settings.MAX_GUARDIANS_PER_CHILD:
         raise ProblemError("guardian_limit_reached", status_code=409)
@@ -73,18 +96,38 @@ def create_guardian_invite(request: Any, parent: ParentProfile, student: Student
         invite = GuardianInvite.objects.create(
             student=student,
             invited_by=parent,
-            phone_hash=crypto.keyed_hash(phone, "phone"),
+            channel=channel,
+            recipient_hash=recipient_hash,
             token_hash=crypto.keyed_hash(token, "guardian_invite"),
             expires_at=_expires(),
         )
-        core.audit("identity.guardian_invite.created", actor=parent.user, obj=invite, request=request)
+        core.audit(
+            "identity.guardian_invite.created",
+            actor=parent.user,
+            obj=invite,
+            request=request,
+            diff={"channel": channel},
+        )
     link = f"{settings.FRONTEND_ORIGIN}/guardian-invite#token={token}"
-    load_provider(settings.SMS_PROVIDER).send_guardian_invite(phone, link, parent.user.preferred_locale)
+    locale = parent.user.preferred_locale
+    if email:
+        load_provider(settings.EMAIL_OTP_PROVIDER).send_guardian_invite(email, link, locale)
+    else:
+        load_provider(settings.SMS_PROVIDER).send_guardian_invite(str(phone), link, locale)
     return invite
 
 
+def _matches_invite(user: User, invite: GuardianInvite) -> bool:
+    """The invitee must hold a *verified* sign-in method for the invited address (never an unverified field)."""
+    if invite.channel == GuardianInvite.Channel.EMAIL:
+        return AuthIdentity.objects.filter(
+            user=user, provider=AuthProvider.EMAIL, subject_hash=invite.recipient_hash, verified_at__isnull=False
+        ).exists()
+    return user.phone_e164 is not None and crypto.keyed_hash(user.phone_e164, "phone") == invite.recipient_hash
+
+
 def accept_guardian_invite(request: Any, parent: ParentProfile, token: str) -> ParentChildLink:
-    """The invitee must be a parent whose verified phone matches the invited number and who has given consent.
+    """The invitee must be a parent with a verified method for the invited address and who has given consent.
 
     The resulting link stays PENDING_INVITE until the primary parent approves it.
     """
@@ -97,8 +140,8 @@ def accept_guardian_invite(request: Any, parent: ParentProfile, token: str) -> P
         )
         if invite is None or invite.expires_at < timezone.now():
             raise ProblemError("invite_invalid")
-        if parent.user.phone_e164 is None or crypto.keyed_hash(parent.user.phone_e164, "phone") != invite.phone_hash:
-            raise ProblemError("invite_invalid")  # same error: do not confirm which number was invited
+        if not _matches_invite(parent.user, invite):
+            raise ProblemError("invite_invalid")  # same error: do not confirm which address was invited
         if not has_required_child_consent(parent):
             raise ProblemError("consent_required", status_code=403)
         try:

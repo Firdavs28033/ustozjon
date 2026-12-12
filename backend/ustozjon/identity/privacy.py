@@ -19,6 +19,8 @@ from ustozjon.core import services as core
 from ustozjon.core.errors import ProblemError
 
 from .models import (
+    AuthChallenge,
+    AuthIdentity,
     ConsentRecord,
     DataRequest,
     GuardianInvite,
@@ -30,6 +32,7 @@ from .models import (
     User,
     UserSession,
 )
+from .passwordless import login_methods
 from .services import revoke_all_sessions
 
 OPEN_STATUSES = (DataRequest.Status.PENDING, DataRequest.Status.SCHEDULED)
@@ -136,6 +139,17 @@ def build_export_payload(data_request: DataRequest) -> dict[str, Any]:
         "preferred_locale": user.preferred_locale,
         "created_at": user.created_at.isoformat(),
         "sessions": _sessions(user),
+        # Masked like in the cabinet: the export is not yet encrypted at rest (F-05), so it carries no full
+        # e-mail address or Telegram id beyond what the profile itself already holds.
+        "login_methods": [
+            {
+                "provider": m["provider"],
+                "label": m["label"],
+                "verified_at": m["verified_at"] and m["verified_at"].isoformat(),
+                "last_used_at": m["last_used_at"] and m["last_used_at"].isoformat(),
+            }
+            for m in login_methods(user)
+        ],
         "consents": [
             {
                 "code": c.document.code,
@@ -252,6 +266,8 @@ def _erase_user(user: User) -> None:
     user.save()
     UserSession.objects.filter(user=user).delete()
     MfaDevice.objects.filter(user=user).delete()
+    AuthIdentity.objects.filter(user=user).delete()  # frees the e-mail / Telegram account for a fresh sign-up
+    AuthChallenge.objects.filter(initiated_by=user).delete()
     if hasattr(user, "student_profile"):
         profile = user.student_profile
         for field in StudentProfile.pii_fields:
