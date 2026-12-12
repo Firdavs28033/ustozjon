@@ -1,0 +1,81 @@
+# Ustozjon local development stack (Phase 1). Free, local-only services; no cloud resources (OD-07).
+# Object storage for media is added in Phase 2 (OD-29: MinIO community images were retired upstream).
+# Usage: docker compose up --build   (see docs/DEVELOPMENT.md)
+# Default credentials below are LOCAL DEVELOPMENT ONLY placeholders; override them in .env.
+
+x-backend-env: &backend-env
+  ENVIRONMENT: development
+  DJANGO_SETTINGS_MODULE: config.settings.dev
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-dev-only-insecure-secret}
+  FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:-3q0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+  AUDIT_HASH_SALT: ${AUDIT_HASH_SALT:-local-dev-only-salt}
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+  DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:3000,http://localhost:3001
+  POSTGRES_HOST: postgres
+  POSTGRES_DB: ustozjon
+  POSTGRES_USER: ustozjon
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+  REDIS_URL: redis://redis:6379/0
+  EMAIL_HOST: mailpit
+  EMAIL_PORT: "1025"
+  SMS_PROVIDER: ustozjon.identity.providers.MockSmsProvider
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ustozjon
+      POSTGRES_USER: ustozjon
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ustozjon -d ustozjon"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    # Local mail sink. The MOCK SMS provider delivers OTP codes here in development.
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+
+  backend:
+    build: ./backend
+    environment: *backend-env
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      mailpit: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  worker:
+    build: ./backend
+    command: celery -A config worker --loglevel=INFO
+    environment: *backend-env
+    depends_on:
+      backend: {condition: service_healthy}
+
+  beat:
+    build: ./backend
+    command: celery -A config beat --loglevel=INFO --schedule /tmp/celerybeat-schedule
+    environment: *backend-env
+    depends_on:
+      backend: {condition: service_healthy}
+
+volumes:
+  pgdata:
