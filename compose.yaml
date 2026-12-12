@@ -19,6 +19,7 @@ x-backend-env: &backend-env
   EMAIL_HOST: mailpit
   EMAIL_PORT: "1025"
   SMS_PROVIDER: ustozjon.identity.providers.MockSmsProvider
+  THROTTLE_OTP_REQUEST_IP: ${THROTTLE_OTP_REQUEST_IP:-10/hour}
 
 services:
   postgres:
@@ -74,6 +75,22 @@ services:
     build: ./backend
     command: celery -A config beat --loglevel=INFO --schedule /tmp/celerybeat-schedule
     environment: *backend-env
+    depends_on:
+      backend: {condition: service_healthy}
+
+  frontend:
+    # Student + parent app (http://localhost:3000). Proxies /api to the backend.
+    build: {context: ., dockerfile: infra/web.Dockerfile, args: {APP: frontend}}
+    environment: {PORT: "3000"}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      backend: {condition: service_healthy}
+
+  studio:
+    # Ustozjon Studio for staff (http://localhost:3001). MFA is required by the API.
+    build: {context: ., dockerfile: infra/web.Dockerfile, args: {APP: studio}}
+    environment: {PORT: "3001"}
+    ports: ["127.0.0.1:3001:3001"]
     depends_on:
       backend: {condition: service_healthy}
 

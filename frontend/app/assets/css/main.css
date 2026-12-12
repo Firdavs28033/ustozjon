@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@ustozjon/design-tokens/tokens.css';
+/* Self-hosted Nunito, OFL-1.1 (OD-08). Subsets load on demand via unicode-range; the latin subset contains
+   U+02BB (ʻ) and U+2018/U+2019 used in Uzbek Latin, and the cyrillic subset covers Russian (verified with fontTools). */
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/700.css';
+
+@theme {
+  --color-brand: var(--uz-color-brand);
+  --color-brand-hover: var(--uz-color-brand-hover);
+  --color-ink: var(--uz-color-ink);
+  --color-ink-muted: var(--uz-color-ink-muted);
+  --color-canvas: var(--uz-color-canvas);
+  --color-surface: var(--uz-color-surface);
+  --color-border: var(--uz-color-border);
+  --color-border-control: var(--uz-color-border-control);
+  --color-border-control-hover: var(--uz-color-border-control-hover);
+  --color-surface-violet: var(--uz-color-surface-violet);
+  --color-surface-sky: var(--uz-color-surface-sky);
+  --color-success: var(--uz-color-success);
+  --color-danger: var(--uz-color-danger);
+  --color-accent-gold: var(--uz-color-accent-gold);
+  --font-sans: var(--uz-font-family);
+}
+
+html { background: var(--uz-color-canvas); color: var(--uz-color-ink); font-family: var(--uz-font-family); }
+body { font-size: 18px; line-height: 1.5; }
+
+:focus-visible {
+  outline: 2px solid var(--uz-color-focus-ring);
+  outline-offset: 2px;
+}
+
+::placeholder { color: var(--uz-color-text-placeholder); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

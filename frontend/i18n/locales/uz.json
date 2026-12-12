@@ -1,0 +1,86 @@
+{
+  "common": {
+    "appName": "Ustozjon",
+    "loading": "Yuklanmoqda…",
+    "back": "Orqaga",
+    "logout": "Chiqish",
+    "required": "Majburiy maydon",
+    "independent": "Ustozjon — mustaqil ta’lim platformasi. Davlat tashkiloti emas va qabulni kafolatlamaydi."
+  },
+  "lang": {
+    "label": "Til"
+  },
+  "home": {
+    "title": "Ustozjon bilan bilim sarguzashti!",
+    "subtitle": "Prezident maktablariga tayyorgarlik uchun o‘yin tarzidagi darslar.",
+    "parentStart": "Ota-ona sifatida ro‘yxatdan o‘tish",
+    "parentLogin": "Ota-ona kirishi",
+    "childLogin": "Men o‘quvchiman"
+  },
+  "register": {
+    "title": "Ota-ona ro‘yxatdan o‘tishi",
+    "phone": "Telefon raqami",
+    "phoneHint": "Masalan: +998901234567",
+    "sendCode": "Kod yuborish",
+    "codeSent": "Kod yuborildi. SMSdagi 6 xonali kodni kiriting.",
+    "mockNotice": "Sinov rejimi: SMS yuborilmaydi, kod mahalliy pochta qutisiga (Mailpit) tushadi.",
+    "code": "SMS kodi",
+    "fullName": "Ism va familiya",
+    "password": "Parol",
+    "passwordHint": "Kamida 10 ta belgi",
+    "submit": "Ro‘yxatdan o‘tish"
+  },
+  "login": {
+    "title": "Ota-ona kirishi",
+    "phone": "Telefon raqami",
+    "password": "Parol",
+    "submit": "Kirish"
+  },
+  "childLogin": {
+    "title": "O‘quvchi kirishi",
+    "username": "Login",
+    "pin": "PIN-kod (6 raqam)",
+    "submit": "Kirish"
+  },
+  "parent": {
+    "title": "Ota-ona kabineti",
+    "consentTitle": "Roziliklar",
+    "consentDraft": "Qoralama matn — huquqshunos ko‘rib chiqqandan keyin almashtiriladi.",
+    "accept": "Roziman",
+    "accepted": "Rozilik berilgan",
+    "childrenTitle": "Farzandlarim",
+    "noChildren": "Hali farzand profili qo‘shilmagan.",
+    "addChild": "Farzand qo‘shish",
+    "handoff": "Shu qurilmada farzandim kirsin",
+    "consentFirst": "Farzand qo‘shishdan oldin barcha roziliklarni bering."
+  },
+  "childForm": {
+    "title": "Farzand profili",
+    "displayName": "Taxallus",
+    "displayNameHint": "Haqiqiy ism emas, o‘yindagi taxallus",
+    "username": "Login",
+    "usernameHint": "Lotin harflari, raqamlar, 4–30 belgi",
+    "pin": "PIN-kod",
+    "pinHint": "6 ta raqam, oddiy emas (123456 emas)",
+    "birthYear": "Tug‘ilgan yili",
+    "grade": "Sinf",
+    "submit": "Saqlash"
+  },
+  "student": {
+    "welcome": "Salom, {name}!",
+    "comingSoon": "Sarguzasht xaritasi tez orada shu yerda paydo bo‘ladi."
+  },
+  "errors": {
+    "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "invalid_credentials": "Login yoki parol noto‘g‘ri.",
+    "otp_invalid": "Kod noto‘g‘ri yoki muddati o‘tgan.",
+    "account_locked": "Urinishlar ko‘p. 15 daqiqadan keyin qayta urinib ko‘ring.",
+    "rate_limited": "So‘rovlar juda ko‘p. Birozdan keyin urinib ko‘ring.",
+    "consent_required": "Avval rozilik bering.",
+    "account_exists": "Bu raqam bilan akkaunt bor. Kirish sahifasidan foydalaning.",
+    "username_or_display_name_taken": "Bu login yoki taxallus band.",
+    "validation_error": "Ma’lumotlarni tekshiring.",
+    "weak_pin": "PIN juda oddiy.",
+    "weak_password": "Parol juda oddiy."
+  }
+}

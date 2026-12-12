@@ -1,0 +1,45 @@
+{
+  "common": {
+    "appName": "Ustozjon Studio",
+    "logout": "Chiqish",
+    "independent": "Faqat xodimlar uchun. Barcha harakatlar audit jurnaliga yoziladi."
+  },
+  "lang": {
+    "label": "Til"
+  },
+  "login": {
+    "title": "Xodimlar kirishi",
+    "email": "Elektron pochta",
+    "password": "Parol",
+    "submit": "Kirish"
+  },
+  "mfa": {
+    "title": "Ikki bosqichli tasdiqlash",
+    "setupIntro": "Autentifikator ilovasiga (masalan, Google Authenticator yoki Aegis) quyidagi kalitni qo‘shing.",
+    "setupKey": "Sozlash havolasi",
+    "start": "Sozlashni boshlash",
+    "code": "6 xonali kod",
+    "verify": "Tasdiqlash",
+    "haveDevice": "Autentifikator allaqachon sozlangan bo‘lsa, kodni kiriting."
+  },
+  "home": {
+    "title": "Studio",
+    "welcome": "Xush kelibsiz! Kontent boshqaruvi 2-bosqichda qo‘shiladi.",
+    "roles": "Rollar: {roles}"
+  },
+  "errors": {
+    "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+    "invalid_credentials": "Login yoki parol noto‘g‘ri.",
+    "otp_invalid": "Kod noto‘g‘ri yoki muddati o‘tgan.",
+    "account_locked": "Urinishlar ko‘p. Keyinroq urinib ko‘ring.",
+    "rate_limited": "So‘rovlar juda ko‘p. Birozdan keyin urinib ko‘ring.",
+    "consent_required": "Rozilik talab qilinadi.",
+    "account_exists": "Akkaunt allaqachon mavjud.",
+    "username_or_display_name_taken": "Login band.",
+    "validation_error": "Ma’lumotlarni tekshiring.",
+    "mfa_required": "Ikki bosqichli tasdiqlash talab qilinadi.",
+    "permission_denied": "Ruxsat yo‘q.",
+    "weak_pin": "PIN juda oddiy.",
+    "weak_password": "Parol juda oddiy."
+  }
+}
