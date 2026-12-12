@@ -18,6 +18,7 @@
     "@nuxtjs/i18n": "^10.8.0",
     "@pinia/nuxt": "^1.0.3",
     "@ustozjon/design-tokens": "workspace:*",
+    "@ustozjon/web-security": "workspace:*",
     "nuxt": "~4.6.4",
     "pinia": "^4.1.0",
     "vue": "^3.5.47",
