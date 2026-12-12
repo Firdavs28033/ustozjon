@@ -332,7 +332,7 @@ def _login_or_register(request: Any, challenge: AuthChallenge, provider: str) ->
             "subject_hash": challenge.subject_hash,
             "subject_encrypted": challenge.subject_encrypted,
             "locale": challenge.locale,
-            "expires": (timezone.now() + timedelta(seconds=PENDING_REGISTRATION_SECONDS)).timestamp(),
+            "expires": int((timezone.now() + timedelta(seconds=PENDING_REGISTRATION_SECONDS)).timestamp()),
         }
         request.session.save()
         return {"result": "registration_required"}
@@ -366,7 +366,7 @@ def _link(request: Any, challenge: AuthChallenge, provider: str) -> dict[str, An
     except IntegrityError:
         # Already linked to this or another account: one generic answer, no detail about the other account.
         raise ProblemError("link_failed", status_code=409) from None
-    request.session[SESSION_AUTH_AT_KEY] = timezone.now().timestamp()
+    request.session[SESSION_AUTH_AT_KEY] = int(timezone.now().timestamp())
     core.audit("identity.auth.method_added", actor=user, obj=user, request=request, diff={"method": provider})
     _notify(user, "method_added", provider=provider)
     return {"result": "linked"}
@@ -374,7 +374,7 @@ def _link(request: Any, challenge: AuthChallenge, provider: str) -> dict[str, An
 
 def register_passwordless(request: Any, *, full_name: str, locale: str) -> User:
     pending = request.session.get(SESSION_PENDING_REGISTRATION_KEY)
-    if not pending or float(pending["expires"]) < timezone.now().timestamp():
+    if not pending or not isinstance(pending.get("expires"), int) or pending["expires"] < timezone.now().timestamp():
         request.session.pop(SESSION_PENDING_REGISTRATION_KEY, None)
         raise _invalid()
     try:

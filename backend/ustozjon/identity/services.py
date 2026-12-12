@@ -61,7 +61,7 @@ def _start_session(request: Any, user: User) -> None:
     django_login(request, user, backend="ustozjon.identity.backends.UstozjonBackend")
     request.session.pop(SESSION_MFA_KEY, None)
     request.session[SESSION_LAST_ACTIVITY_KEY] = timezone.now().timestamp()
-    request.session[SESSION_AUTH_AT_KEY] = timezone.now().timestamp()
+    request.session[SESSION_AUTH_AT_KEY] = int(timezone.now().timestamp())
     request.session.save()
     UserSession.objects.create(
         user=user,
@@ -460,8 +460,8 @@ def verify_totp(request: Any, user: User, code: str) -> None:
 
 
 def has_recent_authentication(request: Any) -> bool:
-    at = request.session.get(SESSION_AUTH_AT_KEY)
-    return at is not None and timezone.now().timestamp() - float(at) <= settings.AUTH_RECENT_SECONDS
+    at = request.session.get(SESSION_AUTH_AT_KEY)  # server-side session value, stored as int seconds
+    return isinstance(at, int) and timezone.now().timestamp() - at <= settings.AUTH_RECENT_SECONDS
 
 
 def session_has_mfa(request: Any) -> bool:
