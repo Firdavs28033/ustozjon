@@ -13,6 +13,10 @@ recorded in §2 before it is incurred.
 | Date | Item | Amount | Approval ref |
 |---|---|---|---|
 | — | — | **0** | — |
+**Phase 1 (2026-12-12, in progress): 0 (zero).** Only free resources: Docker images and open-source packages,
+GitHub Actions on a public repository (free). If the repository becomes private, GitHub's free monthly Actions minutes
+apply; the owner will be told before any paid minutes could be used. Real SMS delivery is not connected (mock sink).
+
 **Total actual: 0 (zero).** Phase 0 used only free resources: the owner's GitHub account (public repository created
 by the owner), public web research and local tooling.
 

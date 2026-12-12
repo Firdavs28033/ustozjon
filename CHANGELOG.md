@@ -2,8 +2,26 @@
 
 All notable changes to this project are documented here. Format based on Keep a Changelog.
 
-## [Unreleased] — Phase 0 (branch `phase-0/discovery`)
-**Status (2026-12-12): Phase 0 approved by the owner. PR #1 open, not merged. Phase 1 not authorized.**
+## [Unreleased] — Phase 1, part 1 (branch `claude/project-thread-ry2snp`, PR #2)
+**Status (2026-12-12): Phase 1 started with the owner's approval. Local development only; no spending.**
+### Decided
+- OD-04 parent phone + OTP (mock SMS sink in dev), OD-05 child username + 6-digit PIN with parent-device handoff,
+  OD-08 self-hosted Nunito (OFL), OD-16 free/self-hosted error tracking only, OD-17 throttles without third-party
+  CAPTCHA — all approved by the owner on 2026-12-12.
+### Added
+- Monorepo: `backend/` (Django 5.2 LTS), `frontend/` (student + parent, Nuxt 4.6), `studio/` (Nuxt 4.6),
+  `packages/design-tokens`, `compose.yaml`, GitHub Actions CI.
+- Backend modules `core` (Problem Details, audit log, outbox, idempotency, request IDs, security headers, PII log
+  scrubbing, mock-provider guard), `platform` (feature flags, 404 when disabled), `geo` (regions), `identity`
+  (parent OTP registration, versioned consent, child profiles, PIN login with lockout, handoff login, sessions,
+  staff TOTP MFA, RBAC).
+- Authorization matrix test over every endpoint and method; Playwright journey (uz and ru).
+- `docs/DEVELOPMENT.md`, `docs/PHASE_1_STATUS.md`; ADR-0009 updated with tested versions.
+### Changed
+- MinIO removed from the Phase 1 stack (community images retired upstream); object storage decided in Phase 2 (OD-29).
+
+## Phase 0 (branch `phase-0/discovery`) — merged 2026-12-12 (PR #1)
+**Status (2026-12-12): Phase 0 approved by the owner and merged.**
 ### Decided
 - OD-21 palette (Design Package v1), OD-24 hierarchy (Subject → Course → Module → Topic → Lesson), OD-25 MVP subjects
   (verified official spec subjects only), OD-28 no Library in MVP. Design conflicts: 14 resolved, 0 open.
@@ -26,4 +44,4 @@ All notable changes to this project are documented here. Format based on Keep a 
 ### Changed
 - FR-243 (pricing) priority P0 → P1; F-61 phase set to 12; placeholder text color `#514B68`.
 ### Notes
-- No application code; no tests run; nothing deployed; no spending.
+- No application code in Phase 0; nothing deployed; no spending.

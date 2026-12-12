@@ -9,11 +9,11 @@ that is blocked without a decision.
 | OD-02 | Which academic year(s) to support first (2026/2027 spec published; 2027/2028 unknown) | Build template per year; start with latest official | Rules change yearly | Phase 4 | Yes |
 | OD-03 | Add Uzbek Cyrillic locale? | Not at launch; architecture supports it | Scope control | Phase 10 | Yes |
 | OD-03b | Content fallback when a lesson lacks the child's locale | **Resolved by design package v1:** label available language + explicit choice; never silent | Owner input | Phase 2 | Done (confirm in review) |
-| OD-04 | Parent primary sign-up method | Phone + OTP (mock sink in dev), e-mail optional | Phones are ubiquitous in Uzbekistan; SMS cost needs approval | Phase 1 | Yes |
-| OD-05 | Child login method | Parent-created username + 6-digit PIN, plus "log in from parent's device" handoff | Children have no phone/e-mail; usable by 9-year-olds | Phase 1 | Yes |
+| OD-04 | Parent primary sign-up method | **Approved by owner 2026-12-12:** phone + OTP (mock SMS sink in dev, real SMS provider needs budget approval), e-mail optional | Implemented in Phase 1 (`identity`) | Phase 1 | **Approved** |
+| OD-05 | Child login method | **Approved by owner 2026-12-12:** parent-created username + 6-digit PIN, plus "log in from parent's device" handoff | Implemented in Phase 1 (`identity`) | Phase 1 | **Approved** |
 | OD-06 | AI monthly budget and per-child quotas | AI disabled until budget set; default quota proposal 30 msgs/day | Cost control | Phase 6 | Yes (spending) |
 | OD-07 | Production hosting location/provider | Decide after legal review. **Phase 1 uses a local development environment only** (Docker Compose on developer machines, no cloud resources) | Personal data localization rules (SECURITY §6) | Later phase (staging Phase 9, production Phase 10) | Yes (spending + legal) |
-| OD-08 | Font family | Self-hosted OFL font verified for U+02BB and Cyrillic (Nunito/Inter candidates) | Uzbek glyph support, privacy | Phase 1 | Light |
+| OD-08 | Font family | **Approved by owner 2026-12-12:** self-hosted Nunito (SIL OFL 1.1, `@fontsource/nunito`); U+02BB, U+2018/U+2019 and Cyrillic coverage verified with fontTools on 2026-12-12 | Uzbek glyph support, privacy | Phase 1 | **Approved** |
 | OD-09 | Mascot animation technology (Rive vs Lottie) and mascot design | Phase 1 spike; static SVG fallback | Performance on low-end Android | Phase 1–3 | Yes (design cost) |
 | OD-10 | Pricing, free tier and plans | Not defined; billing built as configuration with no prices | Do not invent pricing | Phase 8 | Yes |
 | OD-11 | League thresholds | Percentile bands recomputed nightly | Robust as population grows | Phase 5 | Yes |
@@ -21,8 +21,8 @@ that is blocked without a decision.
 | OD-13 | What parents see of AI conversations | Summaries + flagged items, not full transcripts by default | Balance child trust and parent oversight | Phase 6 | Yes |
 | OD-14 | Safeguarding escalation protocol (disclosure of harm) | Supportive response + moderator flag; no automatic external reporting until legal/child-protection advice | Legal and ethical complexity | Phase 6 | Yes + legal |
 | OD-15 | Redis vs Valkey for production | Valkey or Redis per licence review; dev uses either | Licence terms differ | Phase 10 | Light |
-| OD-16 | Error tracking/monitoring tooling | Self-hosted or free tier, no spend | Budget | Phase 1 | Light |
-| OD-17 | Bot protection for auth/OTP | Throttles + progressive challenges; avoid third-party CAPTCHA that tracks children | Privacy | Phase 1 | Light |
+| OD-16 | Error tracking/monitoring tooling | **Approved by owner 2026-12-12:** self-hosted or free tier only, no spend. Phase 1 ships structured JSON logs with request IDs and PII scrubbing; the concrete tool (e.g. self-hosted GlitchTip/Sentry) is chosen when a staging environment exists | Budget | Phase 1 (principle), Phase 9 (tool) | **Approved** |
+| OD-17 | Bot protection for auth/OTP | **Approved by owner 2026-12-12:** per-IP/per-phone/per-account throttles, OTP attempt limits, PIN lockout; no third-party CAPTCHA that tracks children. Progressive challenges added if abuse is observed | Privacy | Phase 1 | **Approved** |
 | OD-18 | Team size, timeline and phase durations | Owner to provide | Needed to estimate schedule | Phase 1 planning | Yes |
 | OD-19 | Repository visibility (currently public by owner's choice) | Keep secrets out; owner plans to make it private later | Public repo exposes docs and future code | Any time | Owner |
 | OD-20 | Geographic scope (Uzbekistan only?) | Uzbekistan only at launch | Avoid foreign child-privacy regimes initially | Phase 9 | Yes |
@@ -34,12 +34,13 @@ that is blocked without a decision.
 | OD-26 | Mascot and illustration provenance/licence (mockup art) | **Resolved 2026-12-12:** OpenAI ChatGPT-generated references, recorded in `design/ASSET_PROVENANCE.md`; reference only; PNGs outside public repo | Owner statement | — | Done (residual risk R-21) |
 | OD-27 | Flags, state symbols, "Prezident maktabi" building imagery | **Resolved 2026-12-12:** removed; text selectors `O‘zbekcha` / `Русский` | Owner decision | — | Done |
 | OD-28 | "Kutubxona" (Library) | **Approved by owner 2026-12-12:** removed from MVP navigation; published lessons open through the learning roadmap; Library scope revisited at P2 | PRD §3.2, UI_SCREENS | P2 review | **Approved** (closes C13) |
+| OD-29 | Object storage for media (S3-compatible) | MinIO community images were retired upstream in 2025–2026. Candidates: SeaweedFS or Garage locally; managed S3-compatible storage per OD-07 later | Phase 1 stack has no object storage (nothing stores files yet) | Phase 2 | Light |
 
 ## Status summary (2026-12-12)
-- **Approved / resolved:** OD-03b, OD-21, OD-22, OD-23, OD-24, OD-25, OD-26, OD-27, OD-28.
-- **Open and blocking Phase 1:** OD-04, OD-05, OD-08, OD-16, OD-17, OD-18. Phase 1 additionally requires the owner's
-  separate, explicit start approval.
-- **Open, later phases:** OD-01, OD-02, OD-03, OD-06, OD-07, OD-09–OD-15, OD-19, OD-20.
+- **Approved / resolved:** OD-03b, OD-04, OD-05, OD-08, OD-16, OD-17, OD-21, OD-22, OD-23, OD-24, OD-25, OD-26, OD-27, OD-28.
+- **Phase 1:** started 2026-12-12 with the owner's approval. OD-04, OD-05, OD-08, OD-16, OD-17 approved 2026-12-12.
+  OD-18 (team size, timeline) is still open; it affects scheduling only.
+- **Open, later phases:** OD-29 (Phase 2), OD-01, OD-02, OD-03, OD-06, OD-07, OD-09–OD-15, OD-19, OD-20.
 
 ## Analysis of OD-21 … OD-28 (excluding OD-26) — historical, decisions above are final
 

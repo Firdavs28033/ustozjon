@@ -1,6 +1,6 @@
 # Ustozjon — Phased Implementation Roadmap and Acceptance Criteria
 
-Status: **Phase 0 approved by the owner on 2026-12-12. Phase 1 is NOT authorized to start** — it requires the owner's separate, explicit start approval. **Each phase starts only after explicit owner approval** [CONFIRMED]. Durations are not
+Status: **Phase 0 approved and merged (PR #1) on 2026-12-12. Phase 1 started on 2026-12-12 with the owner's explicit approval.** **Each phase starts only after explicit owner approval** [CONFIRMED]. Durations are not
 estimated here because team size and budget are not yet approved (OD-18); they will be added once known.
 
 Every phase also inherits the **Definition of Done** (master prompt §14): agreed acceptance criteria met, relevant
@@ -11,7 +11,7 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
 
 ---
 
-## Phase 0 — Discovery, architecture and documentation — ✅ Approved by owner 2026-12-12 (PR #1 open, not merged)
+## Phase 0 — Discovery, architecture and documentation — ✅ Approved by owner 2026-12-12 (PR #1 merged 2026-12-12)
 - **Scope:** all documents listed in master prompt §11; research of official exam sources, regulation and package
   versions; no application code.
 - **Acceptance criteria:**
@@ -42,9 +42,11 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   - AC1-9 Mock providers refuse to load in production mode (test).
   - AC1-10 Design tokens implemented with verified contrast for all control states (DESIGN_PACKAGE_REVIEW §4.1);
     language selector uses text labels `O‘zbekcha` / `Русский`; no flags or state imagery.
-- **Status:** not started; not authorized.
-- **Start conditions:** (1) owner's separate, explicit Phase 1 start approval; (2) decisions on OD-04, OD-05, OD-08,
-  OD-16, OD-17, OD-18 (all open). Phase 0 approval ✅ and OD-21 palette ✅ are satisfied.
+- **Status:** in progress (started 2026-12-12). Part 1 delivered on branch `claude/project-thread-ry2snp` (PR #2):
+  monorepo, Docker dev stack, core/platform/geo/identity, Nuxt student app and Studio shells, CI. Progress per AC is in
+  [`PHASE_1_STATUS.md`](PHASE_1_STATUS.md).
+- **Start conditions:** met — owner's start approval ✅ (2026-12-12); OD-04, OD-05, OD-08, OD-16, OD-17 ✅ approved
+  2026-12-12; OD-18 (team size/timeline) still open — it affects scheduling only, not the work itself.
 - **Environment:** local development environment only (Docker Compose on developer machines, GitHub Actions CI).
   No staging or production resources; OD-07 (production hosting) remains a later-phase decision.
 - **Implementation plan:** (1) repo skeleton + CI; (2) Docker dev stack; (3) core/platform; (4) identity + consent;
