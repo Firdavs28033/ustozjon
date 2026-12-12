@@ -35,7 +35,7 @@ flowchart LR
 | Module | Responsibility | Owns (main tables) | Publishes events | Extraction candidate |
 |---|---|---|---|---|
 | `core` | Shared kernel: base models, Problem Details errors, idempotency, pagination, audit helper | `idempotency_key`, `audit_event` | — | no |
-| `identity` | Users, roles, permissions, sessions, MFA, parent-child links, consent | `user`, `role`, `parent_child_link`, `consent_record`, `student_profile` | `user.registered`, `consent.withdrawn` | no |
+| `identity` | Users, roles, permissions, sessions, MFA, parent-child links, consent; passwordless parent sign-in and the Telegram bot (`identity.telegram`, ADR-0012) | `user`, `role`, `parent_child_link`, `consent_record`, `student_profile`, `auth_identity`, `auth_challenge` | `user.registered`, `consent.withdrawn` | no |
 | `geo` | Regions, districts | `region`, `district` | — | no |
 | `platform` | Feature flags, settings, admin config | `feature_flag`, `app_setting` | `flag.changed` | no |
 | `cms` | Subjects→courses→modules→topics→lessons, translations, workflow, versions, media references | `course…lesson_translation` | `content.published` | no |
