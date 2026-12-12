@@ -1,0 +1,78 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 03:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ustozjon/core/errors.py:15
+msgid "Authentication required"
+msgstr "Tizimga kirish talab qilinadi"
+
+#: ustozjon/core/errors.py:16
+msgid "You do not have permission to perform this action"
+msgstr "Bu amalni bajarishga ruxsatingiz yo‘q"
+
+#: ustozjon/core/errors.py:17
+msgid "Not found"
+msgstr "Topilmadi"
+
+#: ustozjon/core/errors.py:18
+msgid "Invalid input"
+msgstr "Kiritilgan ma’lumot noto‘g‘ri"
+
+#: ustozjon/core/errors.py:19
+msgid "This request key was already used with different data"
+msgstr "Bu so‘rov kaliti boshqa ma’lumot bilan ishlatilgan"
+
+#: ustozjon/core/errors.py:20
+msgid "Parental consent is required"
+msgstr "Ota-onaning roziligi talab qilinadi"
+
+#: ustozjon/core/errors.py:21
+msgid "Too many requests. Please try again later"
+msgstr "So‘rovlar juda ko‘p. Birozdan keyin qayta urinib ko‘ring"
+
+#: ustozjon/core/errors.py:22
+msgid "Two-factor authentication is required"
+msgstr "Ikki bosqichli tasdiqlash talab qilinadi"
+
+#: ustozjon/core/errors.py:23
+msgid "Invalid login details"
+msgstr "Kirish ma’lumotlari noto‘g‘ri"
+
+#: ustozjon/core/errors.py:24
+msgid "Too many attempts. Please try again later"
+msgstr "Urinishlar juda ko‘p. Birozdan keyin qayta urinib ko‘ring"
+
+#: ustozjon/core/errors.py:25
+msgid "The code is invalid or has expired"
+msgstr "Kod noto‘g‘ri yoki muddati o‘tgan"
+
+#: ustozjon/core/errors.py:26
+msgid "Method not allowed"
+msgstr "Bu usulga ruxsat berilmagan"
+
+#: ustozjon/core/errors.py:27
+msgid "An account with this phone number already exists"
+msgstr "Bu telefon raqami bilan akkaunt allaqachon mavjud"
+
+#: ustozjon/core/errors.py:28
+msgid "This username or nickname is already taken"
+msgstr "Bu login yoki taxallus band"
+
+#: ustozjon/core/errors.py:29
+msgid "Something went wrong"
+msgstr "Nimadir xato ketdi"

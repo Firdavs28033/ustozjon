@@ -37,3 +37,7 @@ Thumbs.db
 *.dump
 media/
 uploads/
+
+# Compiled translations are built in CI/Docker
+*.mo
+staticfiles/

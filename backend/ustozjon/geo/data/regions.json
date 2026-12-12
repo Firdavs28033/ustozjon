@@ -1,0 +1,19 @@
+{
+  "_source": "Top-level administrative divisions of Uzbekistan (14). Districts are loaded from a reviewed data file in a later task; see docs/governance/OPEN_DECISIONS.md.",
+  "regions": [
+    {"code": "QR", "name_uz": "Qoraqalpog‘iston Respublikasi", "name_ru": "Республика Каракалпакстан", "sort": 1},
+    {"code": "AN", "name_uz": "Andijon viloyati", "name_ru": "Андижанская область", "sort": 2},
+    {"code": "BU", "name_uz": "Buxoro viloyati", "name_ru": "Бухарская область", "sort": 3},
+    {"code": "FA", "name_uz": "Farg‘ona viloyati", "name_ru": "Ферганская область", "sort": 4},
+    {"code": "JI", "name_uz": "Jizzax viloyati", "name_ru": "Джизакская область", "sort": 5},
+    {"code": "XO", "name_uz": "Xorazm viloyati", "name_ru": "Хорезмская область", "sort": 6},
+    {"code": "NG", "name_uz": "Namangan viloyati", "name_ru": "Наманганская область", "sort": 7},
+    {"code": "NW", "name_uz": "Navoiy viloyati", "name_ru": "Навоийская область", "sort": 8},
+    {"code": "QA", "name_uz": "Qashqadaryo viloyati", "name_ru": "Кашкадарьинская область", "sort": 9},
+    {"code": "SA", "name_uz": "Samarqand viloyati", "name_ru": "Самаркандская область", "sort": 10},
+    {"code": "SI", "name_uz": "Sirdaryo viloyati", "name_ru": "Сырдарьинская область", "sort": 11},
+    {"code": "SU", "name_uz": "Surxondaryo viloyati", "name_ru": "Сурхандарьинская область", "sort": 12},
+    {"code": "TO", "name_uz": "Toshkent viloyati", "name_ru": "Ташкентская область", "sort": 13},
+    {"code": "TK", "name_uz": "Toshkent shahri", "name_ru": "город Ташкент", "sort": 14}
+  ]
+}

@@ -1,0 +1,80 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 03:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: ustozjon/core/errors.py:15
+msgid "Authentication required"
+msgstr "Требуется вход в систему"
+
+#: ustozjon/core/errors.py:16
+msgid "You do not have permission to perform this action"
+msgstr "У вас нет прав на это действие"
+
+#: ustozjon/core/errors.py:17
+msgid "Not found"
+msgstr "Не найдено"
+
+#: ustozjon/core/errors.py:18
+msgid "Invalid input"
+msgstr "Неверные данные"
+
+#: ustozjon/core/errors.py:19
+msgid "This request key was already used with different data"
+msgstr "Этот ключ запроса уже использован с другими данными"
+
+#: ustozjon/core/errors.py:20
+msgid "Parental consent is required"
+msgstr "Требуется согласие родителя"
+
+#: ustozjon/core/errors.py:21
+msgid "Too many requests. Please try again later"
+msgstr "Слишком много запросов. Попробуйте позже"
+
+#: ustozjon/core/errors.py:22
+msgid "Two-factor authentication is required"
+msgstr "Требуется двухфакторная аутентификация"
+
+#: ustozjon/core/errors.py:23
+msgid "Invalid login details"
+msgstr "Неверные данные для входа"
+
+#: ustozjon/core/errors.py:24
+msgid "Too many attempts. Please try again later"
+msgstr "Слишком много попыток. Попробуйте позже"
+
+#: ustozjon/core/errors.py:25
+msgid "The code is invalid or has expired"
+msgstr "Код неверен или истёк"
+
+#: ustozjon/core/errors.py:26
+msgid "Method not allowed"
+msgstr "Метод не разрешён"
+
+#: ustozjon/core/errors.py:27
+msgid "An account with this phone number already exists"
+msgstr "Аккаунт с этим номером телефона уже существует"
+
+#: ustozjon/core/errors.py:28
+msgid "This username or nickname is already taken"
+msgstr "Этот логин или никнейм уже занят"
+
+#: ustozjon/core/errors.py:29
+msgid "Something went wrong"
+msgstr "Что-то пошло не так"
