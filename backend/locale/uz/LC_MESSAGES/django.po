@@ -215,3 +215,6 @@ msgstr "Ustozjon akkauntingizga kirish usuli (%(method)s) qo‘shildi. Agar bu s
 msgid "A sign-in method (%(method)s) was removed from your Ustozjon account. If this was not you, contact support."
 msgstr "Ustozjon akkauntingizdan kirish usuli (%(method)s) olib tashlandi. Agar bu siz bo‘lmasangiz, yordam xizmatiga murojaat qiling."
 
+
+msgid "This export is no longer available. Please request a new one"
+msgstr "Bu eksport endi mavjud emas. Iltimos, yangisini so‘rang"

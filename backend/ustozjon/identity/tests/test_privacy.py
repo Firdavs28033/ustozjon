@@ -61,7 +61,7 @@ def test_export_contains_parent_and_children_and_is_private(api, make_parent, ma
     assert "password" not in str(body).lower()
     assert len(body["parent"]["consents"]) == 2
     assert [m["provider"] for m in body["parent"]["login_methods"]] == ["EMAIL"]
-    assert "export.parent@example.test" not in str(body)  # masked while exports are unencrypted (F-05)
+    assert "export.parent@example.test" not in str(body)  # masked (data minimisation)
     dispatch_pending()
     assert Notification.objects.filter(recipient=parent, kind="DATA_EXPORT_READY").exists()
     assert AuditEvent.objects.filter(action="identity.data_export.downloaded").exists()

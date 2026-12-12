@@ -36,6 +36,7 @@ TITLES: dict[str, Any] = {
     "auth_invalid": _("This sign-in request is invalid or has expired. Please start again"),
     "link_failed": _("This sign-in method cannot be added to your account"),
     "last_login_method": _("You cannot remove your only sign-in method"),
+    "export_unavailable": _("This export is no longer available. Please request a new one"),
     "error": _("Something went wrong"),
 }
 

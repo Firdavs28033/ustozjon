@@ -9,6 +9,8 @@ x-backend-env: &backend-env
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-dev-only-insecure-secret}
   FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:-3q0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
   AUDIT_HASH_SALT: ${AUDIT_HASH_SALT:-local-dev-only-salt}
+  # Export encryption key ring (F-05): "<key id>:<secret>[,...]", first entry encrypts. Placeholder is dev-only.
+  DATA_EXPORT_KEYS: ${DATA_EXPORT_KEYS:-dev1:local-dev-only-data-export-secret}
   DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
   DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:3000,http://localhost:3001
   POSTGRES_HOST: postgres

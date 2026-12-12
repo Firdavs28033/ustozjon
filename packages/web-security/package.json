@@ -1,0 +1,19 @@
+{
+  "name": "@ustozjon/web-security",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/csp.ts"
+  },
+  "scripts": {
+    "lint": "echo 'web-security: no lint rules beyond typecheck'",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12",
+    "@types/node": "^22.0.0"
+  }
+}
