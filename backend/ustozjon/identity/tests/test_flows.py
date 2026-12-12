@@ -14,6 +14,15 @@ from ustozjon.identity.models import ConsentRecord, OtpChallenge, User, UserKind
 
 pytestmark = pytest.mark.django_db
 
+
+@pytest.fixture(autouse=True)
+def _sms_sign_up_enabled(db) -> None:  # type: ignore[no-untyped-def]
+    """These tests cover the legacy phone + SMS OTP path, which ships disabled (flag `auth_sms`, ADR-0012)."""
+    from ustozjon.platform.services import set_flag
+
+    set_flag("auth_sms", enabled=True)
+
+
 PHONE = "+998901112233"
 
 

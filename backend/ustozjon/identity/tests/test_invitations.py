@@ -12,8 +12,19 @@ from rest_framework.test import APIClient
 
 from conftest import STAFF_PASSWORD, login_parent, login_staff, totp_now
 from ustozjon.core.services import dispatch_pending
-from ustozjon.identity.models import GuardianInvite, ParentChildLink, RoleCode, StaffInvite, User
+from ustozjon.identity import crypto
+from ustozjon.identity.models import (
+    AuthIdentity,
+    AuthProvider,
+    GuardianInvite,
+    ParentChildLink,
+    RoleCode,
+    StaffInvite,
+    User,
+)
+from ustozjon.identity.passwordless import subject_hash
 from ustozjon.notifications.models import Notification
+from ustozjon.platform.services import set_flag
 
 pytestmark = pytest.mark.django_db
 
@@ -46,6 +57,7 @@ def family(make_parent, make_child, consent_docs):  # type: ignore[no-untyped-de
 
 
 def test_guardian_invite_full_flow(family) -> None:  # type: ignore[no-untyped-def]
+    set_flag("auth_sms", enabled=True)  # phone invitations exist only while SMS delivery is enabled
     pc, sc, child, second = family["pc"], family["sc"], family["child"], family["second"]
     r = pc.post(
         f"/api/v1/parent/children/{child.public_id}/guardian-invites/", {"phone": second.phone_e164}, format="json"
@@ -55,7 +67,7 @@ def test_guardian_invite_full_flow(family) -> None:  # type: ignore[no-untyped-d
     token = _token_from_mail()
     invite = GuardianInvite.objects.get()
     assert token not in invite.token_hash
-    assert second.phone_e164 not in invite.phone_hash
+    assert second.phone_e164 not in invite.recipient_hash
 
     # Before acceptance the second parent cannot see the child.
     assert sc.get(f"/api/v1/parent/children/{child.public_id}/").status_code == 404
@@ -84,6 +96,7 @@ def test_guardian_invite_full_flow(family) -> None:  # type: ignore[no-untyped-d
 
 
 def test_guardian_invite_rejects_wrong_phone_and_expiry(family, make_parent) -> None:  # type: ignore[no-untyped-def]
+    set_flag("auth_sms", enabled=True)
     pc, child = family["pc"], family["child"]
     pc.post(f"/api/v1/parent/children/{child.public_id}/guardian-invites/", {"phone": "+998935550000"}, format="json")
     token = _token_from_mail()
@@ -101,6 +114,54 @@ def test_guardian_invite_rejects_wrong_phone_and_expiry(family, make_parent) -> 
     with time_machine.travel(timezone.now() + timedelta(hours=73)):
         r = client.post("/api/v1/parent/guardian-invites/accept/", {"token": token}, format="json")
     assert r.json()["code"] in {"invite_invalid", "consent_required"}
+
+
+def _email_identity(user: User, email: str) -> None:
+    AuthIdentity.objects.create(
+        user=user,
+        provider=AuthProvider.EMAIL,
+        subject_hash=subject_hash(AuthProvider.EMAIL, email),
+        subject_encrypted=crypto.encrypt(email),
+        verified_at=timezone.now(),
+    )
+
+
+def test_guardian_invite_by_email(family) -> None:  # type: ignore[no-untyped-def]
+    """Default channel (ADR-0012): the invitee must hold a verified e-mail sign-in method for that address."""
+    pc, sc, child, second = family["pc"], family["sc"], family["child"], family["second"]
+    url = f"/api/v1/parent/children/{child.public_id}/guardian-invites/"
+    r = pc.post(url, {"email": "Second.Guardian@Example.test"}, format="json")
+    assert r.status_code == 201
+    assert mail.outbox[-1].to == ["second.guardian@example.test"]
+    token = _token_from_mail()
+    invite = GuardianInvite.objects.get()
+    assert invite.channel == "EMAIL"
+    assert "example.test" not in invite.recipient_hash
+
+    # An unverified profile e-mail never matches; only a verified sign-in method (an AuthIdentity) does.
+    second.email = "second.guardian@example.test"
+    second.save(update_fields=["email"])
+    assert sc.post("/api/v1/parent/guardian-invites/accept/", {"token": token}, format="json").json()["code"] == (
+        "invite_invalid"
+    )
+    _email_identity(second, "second.guardian@example.test")
+    r = sc.post("/api/v1/parent/guardian-invites/accept/", {"token": token}, format="json")
+    assert r.status_code == 200
+    assert r.json()["status"] == "PENDING_INVITE"
+
+
+def test_guardian_invite_recipient_rules(family) -> None:  # type: ignore[no-untyped-def]
+    pc, child, primary = family["pc"], family["child"], family["primary"]
+    url = f"/api/v1/parent/children/{child.public_id}/guardian-invites/"
+    # SMS delivery is disabled by default, so phone invitations are refused.
+    assert pc.post(url, {"phone": "+998935550000"}, format="json").status_code == 400
+    # Exactly one recipient.
+    assert pc.post(url, {}, format="json").status_code == 400
+    assert pc.post(url, {"email": "a@example.test", "phone": "+998935550000"}, format="json").status_code == 400
+    # Not oneself.
+    _email_identity(primary, "me@example.test")
+    assert pc.post(url, {"email": "me@example.test"}, format="json").status_code == 400
+    assert not GuardianInvite.objects.exists()
 
 
 def test_only_primary_parent_can_invite_or_approve(family) -> None:  # type: ignore[no-untyped-def]
@@ -197,6 +258,7 @@ def test_signed_in_endpoints_are_throttled(family, monkeypatch) -> None:  # type
         SimpleRateThrottle, "THROTTLE_RATES", {**SimpleRateThrottle.THROTTLE_RATES, "guardian_invite_user": "2/day"}
     )
     cache.clear()
+    set_flag("auth_sms", enabled=True)
     pc, child, second = family["pc"], family["child"], family["second"]
     url = f"/api/v1/parent/children/{child.public_id}/guardian-invites/"
     codes = [pc.post(url, {"phone": second.phone_e164}, format="json").status_code for _ in range(3)]

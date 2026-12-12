@@ -6,17 +6,28 @@ Every API endpoint must have an entry. For each (endpoint, method) the test call
 Business-level outcomes (400 validation, 409, 429) count as "not refused".
 """
 
+import uuid
 from collections.abc import Callable
 from datetime import timedelta
 from typing import Any
 
 import pytest
+from django.core.cache import cache
 from django.urls import URLPattern, URLResolver, get_resolver
 from django.utils import timezone
 from rest_framework.test import APIClient
 
 from conftest import login_child, login_parent, login_staff
-from ustozjon.identity.models import ConsentRecord, DataRequest, ParentChildLink, RoleCode, StaffInvite, UserSession
+from ustozjon.identity import crypto
+from ustozjon.identity.models import (
+    AuthIdentity,
+    ConsentRecord,
+    DataRequest,
+    ParentChildLink,
+    RoleCode,
+    StaffInvite,
+    UserSession,
+)
 from ustozjon.notifications.models import Notification
 
 pytestmark = pytest.mark.django_db
@@ -50,9 +61,19 @@ MATRIX: dict[tuple[str, str], tuple[str, set[str]]] = {
     ("geo-regions", "get"): ("/api/v1/geo/regions/", ALL),
     ("geo-districts", "get"): ("/api/v1/geo/regions/TK/districts/", ALL),
     ("auth-csrf", "get"): ("/api/v1/auth/csrf/", ALL),
-    ("auth-otp-request", "post"): ("/api/v1/auth/otp/request/", ALL),
-    ("auth-parent-register", "post"): ("/api/v1/auth/parent/register/", ALL),
+    # Phone + SMS sign-up stays behind the disabled `auth_sms` flag (ADR-0012): refused (404) for everyone.
+    ("auth-otp-request", "post"): ("/api/v1/auth/otp/request/", set()),
+    ("auth-parent-register", "post"): ("/api/v1/auth/parent/register/", set()),
     ("auth-login", "post"): ("/api/v1/auth/login/", ALL),
+    ("auth-methods", "get"): ("/api/v1/auth/methods/", ALL),
+    ("auth-telegram-start", "post"): ("/api/v1/auth/telegram/start/", ALL),
+    ("auth-email-start", "post"): ("/api/v1/auth/email/start/", ALL),
+    ("auth-challenge-status", "get"): ("/api/v1/auth/challenges/{challenge}/", ALL),
+    ("auth-challenge-complete", "post"): ("/api/v1/auth/challenges/{challenge}/complete/", ALL),
+    ("auth-challenge-cancel", "post"): ("/api/v1/auth/challenges/{challenge}/cancel/", ALL),
+    ("auth-parent-register-passwordless", "post"): ("/api/v1/auth/parent/register/passwordless/", ALL),
+    ("me-login-methods", "get"): ("/api/v1/me/login-methods/", PARENTS),
+    ("me-login-method-detail", "delete"): ("/api/v1/me/login-methods/{login_method}/", {PARENT_LINKED}),
     ("auth-logout", "post"): ("/api/v1/auth/logout/", AUTHENTICATED),
     ("auth-student-login", "post"): ("/api/v1/auth/student/login/", ALL),
     ("auth-student-handoff", "post"): ("/api/v1/auth/student/handoff/", ALL),
@@ -91,7 +112,8 @@ MATRIX: dict[tuple[str, str], tuple[str, set[str]]] = {
 }
 
 # Endpoints that are not part of the API surface tested here.
-EXCLUDED_URL_NAMES = {"schema"}
+# The Telegram webhook is authenticated by Telegram's secret header, not by a user; covered in test_passwordless.py.
+EXCLUDED_URL_NAMES = {"schema", "auth-telegram-webhook"}
 
 
 def _iter_names(patterns: list[Any]) -> set[str]:
@@ -196,6 +218,20 @@ def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
         invited_by=make_staff(RoleCode.SUPER_ADMIN),
     )
     assert ParentChildLink.objects.filter(parent=parent_linked.parent_profile).exists()
+    login_method = AuthIdentity.objects.create(
+        user=parent_linked,
+        provider="EMAIL",
+        subject_hash="m" * 64,
+        subject_encrypted=crypto.encrypt("p@example.test"),
+        verified_at=timezone.now(),
+    )
+    AuthIdentity.objects.create(
+        user=parent_linked,
+        provider="TELEGRAM",
+        subject_hash="t" * 64,
+        subject_encrypted=crypto.encrypt("1001"),
+        verified_at=timezone.now(),
+    )
     return {
         "clients": clients,
         "vars": {
@@ -207,6 +243,8 @@ def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
             "export": export.public_id,
             "deletion": deletion.public_id,
             "invite": invite.public_id,
+            "login_method": login_method.public_id,
+            "challenge": uuid.uuid4(),
         },
     }
 
@@ -222,6 +260,7 @@ def test_authorization_matrix(world: dict[str, Any], key: tuple[str, str]) -> No
     failures = []
     # Run allowed actors last so state-changing calls (logout, revoke) do not affect refused checks.
     for actor in sorted(ALL, key=lambda a: (a in allowed, a)):
+        cache.clear()  # throttles are not under test here; each actor starts with a fresh budget
         client: APIClient = world["clients"][actor]
         call: Callable[..., Any] = getattr(client, method)
         response = call(path, {}, format="json") if method in {"post", "patch", "put"} else call(path)

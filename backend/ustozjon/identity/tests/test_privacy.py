@@ -11,9 +11,21 @@ from rest_framework.test import APIClient
 from conftest import CHILD_PIN, PARENT_PASSWORD, login_child, login_parent
 from ustozjon.core.models import AuditEvent
 from ustozjon.core.services import dispatch_pending
-from ustozjon.identity import privacy
-from ustozjon.identity.models import ConsentRecord, DataRequest, ParentChildLink, User
+from ustozjon.identity import crypto, privacy
+from ustozjon.identity.models import AuthIdentity, AuthProvider, ConsentRecord, DataRequest, ParentChildLink, User
+from ustozjon.identity.passwordless import subject_hash
 from ustozjon.notifications.models import Notification
+
+
+def _email_identity(user: User, email: str) -> None:
+    AuthIdentity.objects.create(
+        user=user,
+        provider=AuthProvider.EMAIL,
+        subject_hash=subject_hash(AuthProvider.EMAIL, email),
+        subject_encrypted=crypto.encrypt(email),
+        verified_at=timezone.now(),
+    )
+
 
 pytestmark = pytest.mark.django_db
 
@@ -32,6 +44,7 @@ def _post(client: APIClient, body: dict, key: str = "test-key-0001"):  # type: i
 def test_export_contains_parent_and_children_and_is_private(api, make_parent, make_child, consent_docs) -> None:
     parent = make_parent()
     make_child(parent)
+    _email_identity(parent, "export.parent@example.test")
     login_parent(api, parent)
     _consent(api, consent_docs)
     r = _post(api, {"kind": "EXPORT", "subject": "ACCOUNT"})
@@ -47,6 +60,8 @@ def test_export_contains_parent_and_children_and_is_private(api, make_parent, ma
     assert len(body["children"]) == 1
     assert "password" not in str(body).lower()
     assert len(body["parent"]["consents"]) == 2
+    assert [m["provider"] for m in body["parent"]["login_methods"]] == ["EMAIL"]
+    assert "export.parent@example.test" not in str(body)  # masked while exports are unencrypted (F-05)
     dispatch_pending()
     assert Notification.objects.filter(recipient=parent, kind="DATA_EXPORT_READY").exists()
     assert AuditEvent.objects.filter(action="identity.data_export.downloaded").exists()
@@ -122,6 +137,7 @@ def test_account_deletion_erases_parent_and_only_their_children(api, make_parent
         status=ParentChildLink.Status.ACTIVE,
         created_via=ParentChildLink.CreatedVia.GUARDIAN_INVITE,
     )
+    _email_identity(parent, "erase.parent@example.test")
     login_parent(api, parent)
     _consent(api, consent_docs)
     assert _post(api, {"kind": "DELETE", "subject": "ACCOUNT"}).status_code == 201
@@ -134,6 +150,7 @@ def test_account_deletion_erases_parent_and_only_their_children(api, make_parent
     assert parent.phone_e164 is None
     assert parent.email is None
     assert parent.parent_profile.full_name == ""
+    assert not AuthIdentity.objects.filter(user=parent).exists()  # sign-in methods are removed with the account
     assert solo_child.deleted_at is not None
     assert shared_child.deleted_at is None  # still guarded by the co-parent
     # Consent records remain as evidence, without the parent's personal data.
@@ -168,7 +185,7 @@ def test_erasure_covers_every_declared_pii_field() -> None:
     assert StaffInvite.pii_fields == {"email"}
 
 
-def test_data_requests_require_the_current_password(api, make_parent, consent_docs) -> None:  # type: ignore[no-untyped-def]
+def test_data_requests_require_reauthentication(api, make_parent, consent_docs) -> None:  # type: ignore[no-untyped-def]
     parent = make_parent()
     login_parent(api, parent)
     _consent(api, consent_docs)
@@ -176,10 +193,11 @@ def test_data_requests_require_the_current_password(api, make_parent, consent_do
     assert r.status_code == 403
     assert r.json()["code"] == "reauth_failed"
     assert not DataRequest.objects.exists()
-    r = api.post(
-        "/api/v1/parent/data-requests/",
-        {"kind": "EXPORT", "subject": "ACCOUNT"},
-        format="json",
-        HTTP_IDEMPOTENCY_KEY="test-key-0002",
-    )
-    assert r.status_code == 400
+    body = {"kind": "EXPORT", "subject": "ACCOUNT"}
+    # Without a password, only a recent sign-in counts (passwordless accounts have no password).
+    with time_machine.travel(timezone.now() + timedelta(minutes=11)):
+        r = api.post("/api/v1/parent/data-requests/", body, format="json", HTTP_IDEMPOTENCY_KEY="test-key-0002")
+    assert r.status_code == 403
+    assert r.json()["code"] == "reauth_required"
+    r = api.post("/api/v1/parent/data-requests/", body, format="json", HTTP_IDEMPOTENCY_KEY="test-key-0003")
+    assert r.status_code == 201
