@@ -7,12 +7,12 @@ from rest_framework import serializers
 
 from ustozjon.geo import selectors as geo_selectors
 from ustozjon.identity import services
+from ustozjon.identity.invitations import STAFF_INVITABLE_ROLES
 from ustozjon.identity.models import (
     ConsentDocument,
     ConsentRecord,
     DataRequest,
     ParentChildLink,
-    RoleCode,
     StaffInvite,
     StudentProfile,
     User,
@@ -243,7 +243,7 @@ class GuardianLinkSerializer(serializers.ModelSerializer):  # type: ignore[type-
 
 class StaffInviteCreateSerializer(serializers.Serializer):  # type: ignore[type-arg]
     email = serializers.EmailField()
-    role = serializers.ChoiceField(choices=sorted(r.value for r in RoleCode if r not in ("PARENT", "STUDENT")))
+    role = serializers.ChoiceField(choices=sorted(r.value for r in STAFF_INVITABLE_ROLES))
 
 
 class StaffInviteSerializer(serializers.ModelSerializer):  # type: ignore[type-arg]
@@ -263,6 +263,8 @@ class DataRequestCreateSerializer(serializers.Serializer):  # type: ignore[type-
     kind = serializers.ChoiceField(choices=DataRequest.Kind.choices)
     subject = serializers.ChoiceField(choices=DataRequest.Subject.choices)
     child_id = serializers.UUIDField(required=False, allow_null=True)
+    # Re-authentication for sensitive actions (SECURITY T3): exports contain child data, deletion is irreversible.
+    password = serializers.CharField(write_only=True, max_length=128, trim_whitespace=False)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         if (attrs["subject"] == DataRequest.Subject.CHILD) != bool(attrs.get("child_id")):

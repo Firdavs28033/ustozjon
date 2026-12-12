@@ -30,14 +30,17 @@ from .models import (
 )
 from .services import _assign_role, has_required_child_consent
 
-STAFF_INVITABLE_ROLES = {
-    RoleCode.HEAD_TEACHER,
-    RoleCode.TEACHER,
-    RoleCode.CONTENT_EDITOR,
-    RoleCode.MODERATOR,
-    RoleCode.SUPPORT,
-    RoleCode.SUPER_ADMIN,
-}
+# SUPER_ADMIN is deliberately not invitable: it is created only with server access
+# (`create_staff_user`), so a hijacked admin session cannot mint further admins.
+STAFF_INVITABLE_ROLES = frozenset(
+    {
+        RoleCode.HEAD_TEACHER,
+        RoleCode.TEACHER,
+        RoleCode.CONTENT_EDITOR,
+        RoleCode.MODERATOR,
+        RoleCode.SUPPORT,
+    }
+)
 
 
 def _expires() -> Any:

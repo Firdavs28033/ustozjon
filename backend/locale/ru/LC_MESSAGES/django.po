@@ -98,3 +98,7 @@ msgstr "Требуется заголовок Idempotency-Key"
 #: ustozjon/core/errors.py
 msgid "The password is too weak"
 msgstr "Пароль слишком слабый"
+
+#: ustozjon/core/errors.py
+msgid "The password is incorrect"
+msgstr "Неверный пароль"

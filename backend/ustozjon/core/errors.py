@@ -31,6 +31,7 @@ TITLES: dict[str, Any] = {
     "guardian_limit_reached": _("This child already has the maximum number of guardians"),
     "idempotency_key_required": _("An Idempotency-Key header is required"),
     "weak_password": _("The password is too weak"),
+    "reauth_failed": _("The password is incorrect"),
     "error": _("Something went wrong"),
 }
 

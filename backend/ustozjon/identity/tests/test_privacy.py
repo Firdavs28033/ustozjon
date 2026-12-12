@@ -7,7 +7,7 @@ import time_machine
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from conftest import CHILD_PIN, login_child, login_parent
+from conftest import CHILD_PIN, PARENT_PASSWORD, login_child, login_parent
 from ustozjon.core.models import AuditEvent
 from ustozjon.core.services import dispatch_pending
 from ustozjon.identity import privacy
@@ -24,6 +24,7 @@ def _consent(client: APIClient, docs) -> None:  # type: ignore[no-untyped-def]
 
 
 def _post(client: APIClient, body: dict, key: str = "test-key-0001"):  # type: ignore[no-untyped-def]
+    body = {"password": PARENT_PASSWORD, **body}
     return client.post("/api/v1/parent/data-requests/", body, format="json", HTTP_IDEMPOTENCY_KEY=key)
 
 
@@ -164,3 +165,20 @@ def test_erasure_covers_every_declared_pii_field() -> None:
     assert ParentProfile.pii_fields == {"full_name"}
     assert StudentProfile.pii_fields == {"first_name"}
     assert StaffInvite.pii_fields == {"email"}
+
+
+def test_data_requests_require_the_current_password(api, make_parent, consent_docs) -> None:  # type: ignore[no-untyped-def]
+    parent = make_parent()
+    login_parent(api, parent)
+    _consent(api, consent_docs)
+    r = _post(api, {"kind": "DELETE", "subject": "ACCOUNT", "password": "wrong-password-1"})
+    assert r.status_code == 403
+    assert r.json()["code"] == "reauth_failed"
+    assert not DataRequest.objects.exists()
+    r = api.post(
+        "/api/v1/parent/data-requests/",
+        {"kind": "EXPORT", "subject": "ACCOUNT"},
+        format="json",
+        HTTP_IDEMPOTENCY_KEY="test-key-0002",
+    )
+    assert r.status_code == 400

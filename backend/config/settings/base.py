@@ -152,6 +152,8 @@ REST_FRAMEWORK = {
         "otp_request_phone": "5/hour",
         "otp_verify": "30/hour",
         "student_login_ip": "30/min",
+        "guardian_invite_user": "10/day",
+        "data_request_user": "10/hour",
     },
 }
 

@@ -178,3 +178,26 @@ def test_revoked_staff_invite_cannot_be_used(api, make_staff) -> None:  # type: 
         "/api/v1/auth/staff/accept-invite/", {"token": token, "password": STAFF_PASSWORD}, format="json"
     )
     assert r.json()["code"] == "invite_invalid"
+
+
+def test_super_admin_role_cannot_be_invited(api, make_staff) -> None:  # type: ignore[no-untyped-def]
+    login_staff(api, make_staff(RoleCode.SUPER_ADMIN))
+    r = api.post("/api/v1/studio/staff-invites/", {"email": "boss@example.test", "role": "SUPER_ADMIN"}, format="json")
+    assert r.status_code == 400
+    assert not StaffInvite.objects.exists()
+
+
+def test_signed_in_endpoints_are_throttled(family, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """Regression for security review F-01: throttles must also apply to authenticated callers."""
+    from django.core.cache import cache
+    from rest_framework.throttling import SimpleRateThrottle
+
+    # DRF reads the rates once at import time, so patch the class attribute.
+    monkeypatch.setattr(
+        SimpleRateThrottle, "THROTTLE_RATES", {**SimpleRateThrottle.THROTTLE_RATES, "guardian_invite_user": "2/day"}
+    )
+    cache.clear()
+    pc, child, second = family["pc"], family["child"], family["second"]
+    url = f"/api/v1/parent/children/{child.public_id}/guardian-invites/"
+    codes = [pc.post(url, {"phone": second.phone_e164}, format="json").status_code for _ in range(3)]
+    assert codes == [201, 201, 429]

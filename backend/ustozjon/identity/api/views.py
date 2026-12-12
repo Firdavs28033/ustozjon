@@ -10,7 +10,7 @@ from rest_framework import serializers, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle
+from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
 from ustozjon.core import services as core_services
@@ -27,20 +27,55 @@ from . import serializers as s
 # ---------------------------------------------------------------- throttles (SECURITY T2, OD-17: no 3rd-party CAPTCHA)
 
 
-class AuthIpThrottle(AnonRateThrottle):
+class IpThrottle(SimpleRateThrottle):
+    """Per-IP limit applied to every caller.
+
+    DRF's AnonRateThrottle silently skips authenticated requests, which left signed-in endpoints (guardian
+    invites, TOTP verification) unthrottled (security review F-01).
+    """
+
+    def get_cache_key(self, request: Request, view: Any) -> str | None:
+        return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
+
+
+class UserThrottle(SimpleRateThrottle):
+    """Per-account limit for authenticated actions with external side effects (SMS, exports)."""
+
+    def get_cache_key(self, request: Request, view: Any) -> str | None:
+        if not request.user or not request.user.is_authenticated:
+            return None
+        return self.cache_format % {"scope": self.scope, "ident": request.user.pk}
+
+
+class AuthIpThrottle(IpThrottle):
     scope = "auth_ip"
 
 
-class OtpRequestIpThrottle(AnonRateThrottle):
+class OtpRequestIpThrottle(IpThrottle):
     scope = "otp_request_ip"
 
 
-class OtpVerifyThrottle(AnonRateThrottle):
+class OtpVerifyThrottle(IpThrottle):
     scope = "otp_verify"
 
 
-class StudentLoginIpThrottle(AnonRateThrottle):
+class StudentLoginIpThrottle(IpThrottle):
     scope = "student_login_ip"
+
+
+class GuardianInviteUserThrottle(UserThrottle):
+    """Each invitation sends an SMS: cap per parent to prevent SMS pumping."""
+
+    scope = "guardian_invite_user"
+
+
+class DataRequestUserThrottle(UserThrottle):
+    """Caps new export/deletion requests; listing is not limited."""
+
+    scope = "data_request_user"
+
+    def allow_request(self, request: Request, view: Any) -> bool:
+        return request.method != "POST" or super().allow_request(request, view)
 
 
 class OtpRequestPhoneThrottle(SimpleRateThrottle):
@@ -334,7 +369,7 @@ class ChildHandoffView(APIView):
 
 class GuardianInviteCreateView(APIView):
     permission_classes = [IsParent]
-    throttle_classes = [AuthIpThrottle]
+    throttle_classes = [AuthIpThrottle, GuardianInviteUserThrottle]
 
     @extend_schema(request=s.GuardianInviteCreateSerializer, responses={201: OK})
     @require_flag("guardian_invites")
@@ -453,6 +488,7 @@ class StaffAcceptInviteView(APIView):
 
 class DataRequestListView(APIView):
     permission_classes = [IsParent]
+    throttle_classes = [DataRequestUserThrottle]
 
     @extend_schema(responses=s.DataRequestSerializer(many=True))
     @require_flag("data_requests")
@@ -468,7 +504,10 @@ class DataRequestListView(APIView):
             raise ProblemError("idempotency_key_required")
         ser = s.DataRequestCreateSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
-        d = ser.validated_data
+        d = dict(ser.validated_data)
+        # Never let the password reach the idempotency fingerprint or any stored record.
+        if not request.user.check_password(d.pop("password")):
+            raise ProblemError("reauth_failed", status_code=403)
         parent = _parent(request)
         child = None
         if d.get("child_id"):

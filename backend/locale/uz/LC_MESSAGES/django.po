@@ -96,3 +96,7 @@ msgstr "Idempotency-Key sarlavhasi talab qilinadi"
 #: ustozjon/core/errors.py
 msgid "The password is too weak"
 msgstr "Parol juda zaif"
+
+#: ustozjon/core/errors.py
+msgid "The password is incorrect"
+msgstr "Parol noto‘g‘ri"
