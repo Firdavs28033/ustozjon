@@ -18,7 +18,7 @@ docker compose up --build
 | Student + parent app | http://localhost:3000 | Uzbek (Latin) default, `/ru/…` for Russian |
 | Ustozjon Studio | http://localhost:3001 | staff only; TOTP MFA required |
 | API | http://localhost:8000/api/v1/ | OpenAPI schema at `/api/v1/schema/` (development only) |
-| Mailpit (mail + **MOCK SMS** sink) | http://localhost:8025 | OTP codes appear here as `[MOCK SMS]` messages |
+| Mailpit (local mail + **MOCK Telegram/SMS** sink) | http://localhost:8025 | e-mail sign-in codes; bot messages appear as `[MOCK TELEGRAM]` |
 | PostgreSQL / Redis | localhost:5432 / localhost:6379 | bound to 127.0.0.1 only |
 
 On start the backend applies migrations and runs `seed_dev`: draft consent documents (clearly marked as **not legal
@@ -35,17 +35,22 @@ Use separate browser profiles for the student app and Studio: on `localhost` the
 (R-23).
 
 ## Try the main journey
-1. Open http://localhost:3000 → "Ota-ona sifatida ro‘yxatdan o‘tish".
-2. Enter any `+998…` number, press "Kod yuborish", read the code in Mailpit, finish registration.
+1. Open http://localhost:3000 → "Ota-ona sifatida boshlash" (or http://localhost:3000/login).
+2. "Email orqali kirish" → any `…@example.test` address → read the 6-digit code in Mailpit → enter your name.
+   Telegram with the mock provider: the bot's messages (with buttons) appear in Mailpit; to click a button you post
+   a webhook update yourself (see `frontend/tests/e2e/auth.spec.ts`; set `TELEGRAM_WEBHOOK_SECRET` in `.env`).
+   A real bot: create one with @BotFather (free), put `TELEGRAM_PROVIDER=…AiogramTelegramProvider`,
+   `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_USERNAME` in `.env` (never commit it), run
+   `docker compose --profile telegram up`.
 3. Accept both consents, add a child (nickname, login, 6-digit PIN, birth year, grade).
 4. Log out, open "Men o‘quvchiman" and sign in with the child's login and PIN — or use
    "Shu qurilmada farzandim kirsin" from the parent page.
 
 ## Phase 1 parent workflows
-- **Guardians:** parent page → "Vasiylar" → invite a second `+998…` number. The `[MOCK SMS]` invitation with the
-  link appears in Mailpit. The invitee registers with that number, accepts both consents, opens the link and accepts;
+- **Guardians:** parent page → "Vasiylar" → invite a second parent by e-mail. The invitation e-mail with the link
+  appears in Mailpit. The invitee signs up with that e-mail address, accepts both consents, opens the link and accepts;
   the first parent gets a notification and approves.
-- **Data and privacy:** parent page → "Ma’lumotlar va maxfiylik". Export and deletion need the current password.
+- **Data and privacy:** parent page → "Ma’lumotlar va maxfiylik". Export and deletion need the current password or a sign-in within the last 10 minutes.
   Exports are built by the Celery worker (notification when ready); deletions are scheduled 14 days ahead and can be
   cancelled. `beat` runs `process_due_data_requests` every minute.
 - **Districts:** `seed_dev` loads 14 regions and 209 districts (`load_districts`, marked UNVERIFIED).
@@ -73,8 +78,11 @@ uv run bandit -q -c pyproject.toml -r ustozjon config
 # Web
 pnpm -r lint && pnpm -r typecheck && pnpm -r test && pnpm -r build
 
-# E2E against a running stack (raise the per-IP OTP limit for repeated local runs)
-THROTTLE_OTP_REQUEST_IP=1000/hour docker compose up -d --build --wait
+# E2E against a running stack (raise per-IP auth limits for repeated local runs; the webhook secret lets the
+# tests play the role of Telegram against the mock provider)
+export TELEGRAM_WEBHOOK_SECRET=$(python3 -c "import secrets;print(secrets.token_urlsafe(32))")
+export E2E_TELEGRAM_WEBHOOK_SECRET=$TELEGRAM_WEBHOOK_SECRET
+THROTTLE_OTP_REQUEST_IP=1000/hour THROTTLE_AUTH_START_IP=1000/hour docker compose up -d --build --wait
 pnpm --filter @ustozjon/frontend exec playwright install chromium
 pnpm --filter @ustozjon/frontend e2e
 ```

@@ -45,8 +45,10 @@ This is not a penetration test and claims no compliance.
 
 ## 4. Production blockers found by this review (not defects in Phase 1 scope)
 
-- **P-1** No parent password reset / change flow yet (OTP-based reset planned with OD-04 providers).
-- **P-2** SMS and e-mail are mocks (`MockSmsProvider`, Mailpit). Real providers need an approved budget (OD-04/OD-16).
+- **P-1** Parent password reset is no longer needed for new parents (passwordless, ADR-0012); legacy phone + password
+  accounts can add Telegram or e-mail. Self-service recovery for parents who lose every method is open (R-27).
+- **P-2** E-mail goes to Mailpit locally and Telegram is a mock; a production e-mail provider and a real-bot test
+  (R-28) are needed. SMS stays off (`auth_sms`).
 - **P-3** Consent texts are drafts (`is_legal_draft`); retention of consent and audit records after erasure needs
   legal review (SECURITY §6).
 - **P-4** F-03 (web CSP) and F-05 (export encryption) must be closed before public deployment.
@@ -55,3 +57,15 @@ This is not a penetration test and claims no compliance.
 
 Bandit, Semgrep (CI only; registry blocked in the build sandbox), gitleaks, pip-audit, `pnpm audit`, ruff, mypy
 strict, import-linter (module boundaries). None were disabled. Results are reported in `docs/PHASE_1_STATUS.md`.
+
+## 6. Addendum — authentication revision (ADR-0012, 2026-12-12)
+
+Reviewed the passwordless flows against the owner's threat list; mitigations and tests are in SECURITY.md §8.
+Findings during implementation:
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| F-08 | Low | Semgrep `nan-injection`: session timestamps were read with `float()`. Session data is server-side, but the values are now stored and checked as `int`. | **Fixed** |
+| F-09 | Medium | Guardian invites were bound to a phone, which passwordless parents do not have; matching on the unverified profile e-mail would allow takeover. | **Fixed**: invites by e-mail, accepted only with a verified e-mail `AuthIdentity` (`test_guardian_invite_by_email`). |
+| F-10 | Low | Re-authentication for export/deletion now accepts a sign-in within 10 minutes (passwordless parents have no password). A stolen fresh session can request an export. | Accepted: window is short; export download is audited and only for the requester; export encryption (F-05) still open. |
+| F-11 | Info | GitGuardian flags `("LOGIN", "Login")` model choices in migration 0005 as an "Authentication Tuple" (incident 43108143). These are enum labels, not credentials. | False positive; documented in `GITGUARDIAN_INCIDENTS.md`. |

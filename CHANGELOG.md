@@ -2,7 +2,22 @@
 
 All notable changes to this project are documented here. Format based on Keep a Changelog.
 
-## [Unreleased] — Phase 1, part 2 (same branch and PR #2)
+## [Unreleased] — Phase 1, part 3: authentication revision (same PR #2, ADR-0012)
+### Decided
+- OD-04 revised and approved: passwordless parent sign-in (Telegram one-click, Telegram code, e-mail code); SMS
+  sign-up behind the disabled `auth_sms` flag; Google reserved.
+### Added
+- `AuthIdentity` / `AuthChallenge`, flags `auth_telegram`, `auth_telegram_otp`, `auth_email_otp`, `auth_sms`,
+  `auth_google`; Telegram bot module (aiogram; webhook with secret or polling; mock provider in development).
+- Sign-in page with mascot, login methods page, privacy and help pages; guardian invites by e-mail.
+- Security, integration and Playwright tests (uz + ru).
+### Changed
+- Export/deletion re-authentication: password or a sign-in within the last 10 minutes.
+- Legacy phone + password sign-in moved to `/login/password`; phone sign-up to `/register/phone` (only with `auth_sms`).
+### Not verified
+- Real Telegram with a real bot token (R-28).
+
+## Phase 1, part 2 (same branch and PR #2)
 ### Decided
 - OD-18 approved: team roles (Firdavs — founder/CTO/architect; head teacher — methodology and content owner;
   Claude Code — implementation; ChatGPT — independent review); flexible targets: closed beta March 2027,

@@ -81,3 +81,10 @@ Deletion is implemented by a tested service that walks all `pii=True` fields (DA
 ## 9. Staff
 - Background checks for staff with access to child data or live classes (owner/HR decision) [OPEN].
 - Least-privilege roles; all staff reads of child data audited; quarterly access review.
+
+## 10. Parent sign-in methods (ADR-0012)
+
+Children keep username + PIN; the passwordless methods sign in parents only and never open a child or staff
+session. A Telegram account proves nothing about age or parental status, so parental consent stays an explicit,
+versioned step. The sign-in screen shows no paid-plan promotion; the bot sends no advertising, promotional or
+urgency messages.

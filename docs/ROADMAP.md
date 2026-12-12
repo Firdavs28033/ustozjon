@@ -34,7 +34,7 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
   design tokens; GitHub Actions CI (lint, types, tests, security scans); version spike (ADR-0009 finalization).
 - **Acceptance criteria:**
   - AC1-1 `docker compose up` brings up a working dev stack from a clean clone with documented commands; no paid services.
-  - AC1-2 Parent can register (mock OTP sink in dev, clearly labelled), accept consent, create child; child can log in; all in uz and ru.
+  - AC1-2 Parent can register with any enabled method (Telegram or e-mail code per ADR-0012; Telegram is a mock in dev, clearly labelled), accept consent, create child; child can log in; all in uz and ru.
   - AC1-3 Staff cannot access Studio API without TOTP MFA.
   - AC1-4 Authz matrix tests exist for every endpoint and pass.
   - AC1-5 Feature flag service enforced server-side with tests (disabled → 404).

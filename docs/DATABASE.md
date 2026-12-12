@@ -48,6 +48,9 @@ erDiagram
 | `region`, `district` | code, name_uz, name_ru, sort | data, not code: 14 regions + 209 districts loaded by `load_districts` from `geo/data/districts.json` (**UNVERIFIED** against SOATO, R-25) |
 | `user_session` | session_key_hash, user_id, device_label, created_at, last_seen_at, revoked_at | — |
 | `mfa_device` | user_id, type (`TOTP`), secret_encrypted, confirmed_at | secret encrypted at rest (app-level key) |
+| `auth_identity` | public_id, user_id, provider (`TELEGRAM`/`EMAIL`/`PHONE`/`GOOGLE`), subject_hash, subject_encrypted, verified_at, last_used_at | unique (provider, subject_hash) and (user, provider); subject = numeric Telegram id / e-mail / phone (ADR-0012) |
+| `auth_challenge` | public_id, kind, purpose (`LOGIN`/`LINK`), status, token_hash, binding_hash, subject_hash, subject_encrypted, code_hash, attempts, code_sent_at, expires_at, consumed_at, initiated_by_id, locale, device_label | single use, 5-minute expiry, bound to the browser session |
+| `guardian_invite` (change) | channel (`EMAIL`/`PHONE`), recipient_hash (was phone_hash) | e-mail by default (ADR-0012) |
 
 ## 3. Platform
 | Table | Key columns |
