@@ -5,10 +5,15 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.translation import get_language
 from rest_framework import serializers
 
+from ustozjon.geo import selectors as geo_selectors
 from ustozjon.identity import services
 from ustozjon.identity.models import (
     ConsentDocument,
     ConsentRecord,
+    DataRequest,
+    ParentChildLink,
+    RoleCode,
+    StaffInvite,
     StudentProfile,
     User,
     UserKind,
@@ -197,6 +202,11 @@ class ChildCreateSerializer(serializers.Serializer):  # type: ignore[type-arg]
     def validate_username(self, value: str) -> str:
         return value.lower()
 
+    def validate_district_code(self, value: str | None) -> str | None:
+        if value and geo_selectors.district_by_code(value) is None:
+            raise serializers.ValidationError("unknown_district", code="unknown_district")
+        return value
+
     def validate_birth_year(self, value: int) -> int:
         if not services.validate_birth_year(value):
             raise serializers.ValidationError("age_out_of_range", code="age_out_of_range")
@@ -212,3 +222,68 @@ class ChildUpdateSerializer(serializers.Serializer):  # type: ignore[type-arg]
 
     def validate_pin(self, value: str) -> str:
         return _validate_pin(value)
+
+
+class GuardianInviteCreateSerializer(serializers.Serializer):  # type: ignore[type-arg]
+    phone = serializers.CharField(validators=[phone_validator])
+
+
+class TokenSerializer(serializers.Serializer):  # type: ignore[type-arg]
+    token = serializers.CharField(max_length=100, write_only=True)
+
+
+class GuardianLinkSerializer(serializers.ModelSerializer):  # type: ignore[type-arg]
+    id = serializers.UUIDField(source="public_id", read_only=True)
+    guardian_name = serializers.CharField(source="parent.full_name", read_only=True)
+
+    class Meta:
+        model = ParentChildLink
+        fields = ["id", "guardian_name", "is_primary", "status", "created_via", "created_at"]
+
+
+class StaffInviteCreateSerializer(serializers.Serializer):  # type: ignore[type-arg]
+    email = serializers.EmailField()
+    role = serializers.ChoiceField(choices=sorted(r.value for r in RoleCode if r not in ("PARENT", "STUDENT")))
+
+
+class StaffInviteSerializer(serializers.ModelSerializer):  # type: ignore[type-arg]
+    id = serializers.UUIDField(source="public_id", read_only=True)
+
+    class Meta:
+        model = StaffInvite
+        fields = ["id", "email", "role", "status", "expires_at", "accepted_at", "created_at"]
+
+
+class StaffAcceptSerializer(serializers.Serializer):  # type: ignore[type-arg]
+    token = serializers.CharField(max_length=100, write_only=True)
+    password = serializers.CharField(write_only=True, min_length=12, max_length=128)
+
+
+class DataRequestCreateSerializer(serializers.Serializer):  # type: ignore[type-arg]
+    kind = serializers.ChoiceField(choices=DataRequest.Kind.choices)
+    subject = serializers.ChoiceField(choices=DataRequest.Subject.choices)
+    child_id = serializers.UUIDField(required=False, allow_null=True)
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        if (attrs["subject"] == DataRequest.Subject.CHILD) != bool(attrs.get("child_id")):
+            raise serializers.ValidationError({"child_id": ["required_for_child_subject"]}, code="invalid")
+        return attrs
+
+
+class DataRequestSerializer(serializers.ModelSerializer):  # type: ignore[type-arg]
+    id = serializers.UUIDField(source="public_id", read_only=True)
+    child_id = serializers.UUIDField(source="student.user.public_id", read_only=True, allow_null=True)
+
+    class Meta:
+        model = DataRequest
+        fields = [
+            "id",
+            "kind",
+            "subject",
+            "child_id",
+            "status",
+            "scheduled_for",
+            "completed_at",
+            "expires_at",
+            "created_at",
+        ]

@@ -26,6 +26,11 @@ TITLES: dict[str, Any] = {
     "method_not_allowed": _("Method not allowed"),
     "account_exists": _("An account with this phone number already exists"),
     "username_or_display_name_taken": _("This username or nickname is already taken"),
+    "account_suspended": _("This account is paused. Please ask your parent"),
+    "invite_invalid": _("This invitation is invalid or has expired"),
+    "guardian_limit_reached": _("This child already has the maximum number of guardians"),
+    "idempotency_key_required": _("An Idempotency-Key header is required"),
+    "weak_password": _("The password is too weak"),
     "error": _("Something went wrong"),
 }
 

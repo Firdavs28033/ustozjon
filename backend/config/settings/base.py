@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "ustozjon.platform",
     "ustozjon.geo",
     "ustozjon.identity",
+    "ustozjon.notifications",
 ]
 
 MIDDLEWARE = [
@@ -170,6 +171,7 @@ CELERY_TASK_TIME_LIMIT = 300
 CELERY_TASK_SOFT_TIME_LIMIT = 240
 CELERY_BEAT_SCHEDULE = {
     "dispatch-outbox": {"task": "ustozjon.core.tasks.dispatch_outbox", "schedule": 5.0},
+    "process-data-requests": {"task": "ustozjon.identity.tasks.process_due_data_requests", "schedule": 60.0},
 }
 
 # Email (dev: Mailpit; prod: configured later, OD-07)
@@ -192,6 +194,13 @@ OTP_MAX_ATTEMPTS = 5
 STUDENT_PIN_MAX_FAILURES = 5
 STUDENT_PIN_LOCKOUT_SECONDS = 15 * 60
 STAFF_SESSION_IDLE_SECONDS = 30 * 60
+INVITE_TTL_HOURS = 72
+DELETION_GRACE_DAYS = 14  # CHILD_SAFETY §3: grace period to export before deletion
+DATA_EXPORT_TTL_DAYS = 7
+MAX_GUARDIANS_PER_CHILD = 4
+# Public origins used to build links in invitation messages.
+FRONTEND_ORIGIN = env("FRONTEND_ORIGIN", "http://localhost:3000")
+STUDIO_ORIGIN = env("STUDIO_ORIGIN", "http://localhost:3001")
 
 LOGGING = {
     "version": 1,

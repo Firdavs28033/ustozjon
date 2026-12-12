@@ -24,4 +24,39 @@ urlpatterns = [
     path("parent/children/", v.ChildListView.as_view(), name="parent-children"),
     path("parent/children/<uuid:child_id>/", v.ChildDetailView.as_view(), name="parent-child-detail"),
     path("parent/children/<uuid:child_id>/handoff/", v.ChildHandoffView.as_view(), name="parent-child-handoff"),
+    path(
+        "parent/children/<uuid:child_id>/guardian-invites/",
+        v.GuardianInviteCreateView.as_view(),
+        name="parent-guardian-invite",
+    ),
+    path("parent/children/<uuid:child_id>/guardians/", v.GuardianListView.as_view(), name="parent-guardians"),
+    path(
+        "parent/children/<uuid:child_id>/guardians/<uuid:link_id>/",
+        v.GuardianDetailView.as_view(),
+        name="parent-guardian-detail",
+    ),
+    path(
+        "parent/children/<uuid:child_id>/guardians/<uuid:link_id>/approve/",
+        v.GuardianApproveView.as_view(),
+        name="parent-guardian-approve",
+    ),
+    path("parent/guardian-invites/accept/", v.GuardianInviteAcceptView.as_view(), name="parent-guardian-invite-accept"),
+    path("parent/data-requests/", v.DataRequestListView.as_view(), name="parent-data-requests"),
+    path(
+        "parent/data-requests/<uuid:request_id>/download/",
+        v.DataRequestDownloadView.as_view(),
+        name="parent-data-request-download",
+    ),
+    path(
+        "parent/data-requests/<uuid:request_id>/cancel/",
+        v.DataRequestCancelView.as_view(),
+        name="parent-data-request-cancel",
+    ),
+    path("studio/staff-invites/", v.StaffInviteListView.as_view(), name="studio-staff-invites"),
+    path(
+        "studio/staff-invites/<uuid:invite_id>/revoke/",
+        v.StaffInviteRevokeView.as_view(),
+        name="studio-staff-invite-revoke",
+    ),
+    path("auth/staff/accept-invite/", v.StaffAcceptInviteView.as_view(), name="auth-staff-accept-invite"),
 ]

@@ -7,14 +7,17 @@ Business-level outcomes (400 validation, 409, 429) count as "not refused".
 """
 
 from collections.abc import Callable
+from datetime import timedelta
 from typing import Any
 
 import pytest
 from django.urls import URLPattern, URLResolver, get_resolver
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from conftest import login_child, login_parent, login_staff
-from ustozjon.identity.models import ConsentRecord, ParentChildLink, RoleCode, UserSession
+from ustozjon.identity.models import ConsentRecord, DataRequest, ParentChildLink, RoleCode, StaffInvite, UserSession
+from ustozjon.notifications.models import Notification
 
 pytestmark = pytest.mark.django_db
 
@@ -69,6 +72,22 @@ MATRIX: dict[tuple[str, str], tuple[str, set[str]]] = {
     ("parent-child-detail", "get"): ("/api/v1/parent/children/{child}/", {PARENT_LINKED}),
     ("parent-child-detail", "patch"): ("/api/v1/parent/children/{child}/", {PARENT_LINKED}),
     ("parent-child-handoff", "post"): ("/api/v1/parent/children/{child}/handoff/", {PARENT_LINKED}),
+    ("me-notifications", "get"): ("/api/v1/me/notifications/", AUTHENTICATED),
+    ("me-notifications-read-all", "post"): ("/api/v1/me/notifications/read-all/", AUTHENTICATED),
+    ("me-notification-read", "post"): ("/api/v1/me/notifications/{notification}/read/", {PARENT_LINKED}),
+    ("parent-guardian-invite", "post"): ("/api/v1/parent/children/{child}/guardian-invites/", {PARENT_LINKED}),
+    ("parent-guardians", "get"): ("/api/v1/parent/children/{child}/guardians/", {PARENT_LINKED}),
+    ("parent-guardian-detail", "delete"): ("/api/v1/parent/children/{child}/guardians/{link}/", {PARENT_LINKED}),
+    ("parent-guardian-approve", "post"): ("/api/v1/parent/children/{child}/guardians/{link}/approve/", {PARENT_LINKED}),
+    ("parent-guardian-invite-accept", "post"): ("/api/v1/parent/guardian-invites/accept/", PARENTS),
+    ("parent-data-requests", "get"): ("/api/v1/parent/data-requests/", PARENTS),
+    ("parent-data-requests", "post"): ("/api/v1/parent/data-requests/", PARENTS),
+    ("parent-data-request-download", "get"): ("/api/v1/parent/data-requests/{export}/download/", {PARENT_LINKED}),
+    ("parent-data-request-cancel", "post"): ("/api/v1/parent/data-requests/{deletion}/cancel/", {PARENT_LINKED}),
+    ("studio-staff-invites", "get"): ("/api/v1/studio/staff-invites/", {"super_admin"}),
+    ("studio-staff-invites", "post"): ("/api/v1/studio/staff-invites/", {"super_admin"}),
+    ("studio-staff-invite-revoke", "post"): ("/api/v1/studio/staff-invites/{invite}/revoke/", {"super_admin"}),
+    ("auth-staff-accept-invite", "post"): ("/api/v1/auth/staff/accept-invite/", ALL),
 }
 
 # Endpoints that are not part of the API surface tested here.
@@ -140,15 +159,55 @@ def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
     spare = APIClient()
     login_parent(spare, parent_linked)
     session = UserSession.objects.filter(user=parent_linked, revoked_at=None).order_by("-id").first()
-    consent = ConsentRecord.objects.create(
-        parent=parent_linked.parent_profile,
-        document=consent_docs[0],
-        granted_at=session.created_at,  # type: ignore[union-attr]
+    for doc in consent_docs:
+        if doc.locale == "uz":
+            ConsentRecord.objects.create(parent=parent_linked.parent_profile, document=doc, granted_at=timezone.now())
+    consent = ConsentRecord.objects.filter(parent=parent_linked.parent_profile).first()
+    assert consent is not None
+    co_guardian = make_parent()
+    link = ParentChildLink.objects.create(
+        parent=co_guardian.parent_profile,
+        student=child.student_profile,
+        status=ParentChildLink.Status.PENDING_INVITE,
+        created_via=ParentChildLink.CreatedVia.GUARDIAN_INVITE,
+    )
+    notification = Notification.objects.create(
+        recipient=parent_linked, kind=Notification.Kind.CHILD_ACCOUNT_LOCKED, params={}, dedupe_key="authz"
+    )
+    export = DataRequest.objects.create(
+        requested_by=parent_linked.parent_profile,
+        kind=DataRequest.Kind.EXPORT,
+        subject=DataRequest.Subject.ACCOUNT,
+        status=DataRequest.Status.READY,
+        export_json={"format": "test"},
+    )
+    deletion = DataRequest.objects.create(
+        requested_by=parent_linked.parent_profile,
+        kind=DataRequest.Kind.DELETE,
+        subject=DataRequest.Subject.ACCOUNT,
+        status=DataRequest.Status.SCHEDULED,
+        scheduled_for=timezone.now() + timedelta(days=14),
+    )
+    invite = StaffInvite.objects.create(
+        email="invitee@example.test",
+        role=RoleCode.TEACHER,
+        token_hash="x" * 64,
+        expires_at=timezone.now() + timedelta(days=1),
+        invited_by=make_staff(RoleCode.SUPER_ADMIN),
     )
     assert ParentChildLink.objects.filter(parent=parent_linked.parent_profile).exists()
     return {
         "clients": clients,
-        "vars": {"child": child.public_id, "session": session.public_id, "consent": consent.public_id},  # type: ignore[union-attr]
+        "vars": {
+            "child": child.public_id,
+            "session": session.public_id,  # type: ignore[union-attr]
+            "consent": consent.public_id,
+            "link": link.public_id,
+            "notification": notification.public_id,
+            "export": export.public_id,
+            "deletion": deletion.public_id,
+            "invite": invite.public_id,
+        },
     }
 
 

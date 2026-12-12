@@ -81,7 +81,7 @@ root_packages = ["ustozjon"]
 name = "core is the shared kernel and depends on no domain module"
 type = "forbidden"
 source_modules = ["ustozjon.core"]
-forbidden_modules = ["ustozjon.identity", "ustozjon.platform", "ustozjon.geo"]
+forbidden_modules = ["ustozjon.identity", "ustozjon.platform", "ustozjon.geo", "ustozjon.notifications"]
 
 [[tool.importlinter.contracts]]
 name = "identity uses other modules only through services/selectors"
@@ -96,6 +96,21 @@ type = "forbidden"
 source_modules = ["ustozjon.platform"]
 forbidden_modules = ["ustozjon.identity.models", "ustozjon.geo.models"]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "notifications uses identity only through its selectors"
+type = "forbidden"
+source_modules = ["ustozjon.notifications"]
+forbidden_modules = ["ustozjon.identity.models", "ustozjon.identity.services"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "identity does not depend on notifications (it publishes events instead)"
+type = "forbidden"
+source_modules = ["ustozjon.identity"]
+forbidden_modules = ["ustozjon.notifications"]
+# Integration tests assert the end-to-end effect (identity event -> notification); production code stays decoupled.
+ignore_imports = ["ustozjon.identity.tests.** -> ustozjon.notifications.**"]
 
 [[tool.importlinter.contracts]]
 name = "geo is reference data and depends on no other domain module"

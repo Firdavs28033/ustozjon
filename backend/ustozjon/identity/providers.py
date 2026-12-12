@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 class SmsProvider(Protocol):
     def send_otp(self, phone_e164: str, code: str, locale: str) -> None: ...
 
+    def send_guardian_invite(self, phone_e164: str, link: str, locale: str) -> None: ...
+
 
 class MockSmsProvider:
     """MOCK: no SMS is sent. In development the code is delivered to the local Mailpit inbox.
@@ -31,3 +33,12 @@ class MockSmsProvider:
             recipient_list=["mock-sms@ustozjon.local"],
         )
         logger.info("MOCK SMS OTP delivered to local sink for %s", masked)
+
+    def send_guardian_invite(self, phone_e164: str, link: str, locale: str) -> None:
+        send_mail(
+            subject="[MOCK SMS] Ustozjon guardian invitation",
+            message=f"[MOCK SMS - development only]\nTo: {phone_e164}\nLink: {link}\nLocale: {locale}\n",
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=["mock-sms@ustozjon.local"],
+        )
+        logger.info("MOCK SMS guardian invitation delivered to local sink")

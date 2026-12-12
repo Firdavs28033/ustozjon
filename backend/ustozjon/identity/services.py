@@ -192,6 +192,8 @@ def login_student(request: Any, *, username: str, pin: str) -> User:
     if not user.is_active or not user.check_password(pin):
         _register_failure(user, request)
         raise ProblemError("invalid_credentials", status_code=401)
+    if user.suspended_at is not None:
+        raise ProblemError("account_suspended", status_code=403)  # only revealed after a correct PIN
     _start_session(request, user)
     core.audit("identity.student.login", actor=user, obj=user, request=request)
     return user
@@ -216,7 +218,14 @@ def login_with_handoff(request: Any, *, token: str) -> User:
             .filter(token_hash=crypto.keyed_hash(token, "handoff"), used_at=None)
             .first()
         )
-        if handoff is None or handoff.expires_at < timezone.now() or not handoff.student.user.is_active:
+        user_ = handoff.student.user if handoff else None
+        if (
+            handoff is None
+            or handoff.expires_at < timezone.now()
+            or not user_
+            or not user_.is_active
+            or user_.suspended_at
+        ):
             raise ProblemError("invalid_credentials", status_code=401)
         handoff.used_at = timezone.now()
         handoff.save(update_fields=["used_at", "updated_at"])
@@ -251,11 +260,24 @@ def grant_consent(request: Any, parent: ParentProfile, document: ConsentDocument
 
 
 def withdraw_consent(request: Any, record: ConsentRecord) -> ConsentRecord:
-    if record.withdrawn_at is None:
-        record.withdrawn_at = timezone.now()
-        record.save(update_fields=["withdrawn_at", "updated_at"])
-        core.audit("identity.consent.withdrawn", actor=record.parent.user, obj=record, request=request)
+    """Withdraws every active grant of the same document code (a parent may have accepted it in both locales)."""
+    if record.withdrawn_at is not None:
+        return record
+    now = timezone.now()
+    with transaction.atomic():
+        same = ConsentRecord.objects.filter(
+            parent=record.parent, document__code=record.document.code, withdrawn_at=None
+        ).select_related("document")
+        for rec in same:
+            rec.withdrawn_at = now
+            rec.save(update_fields=["withdrawn_at", "updated_at"])
+            core.audit("identity.consent.withdrawn", actor=record.parent.user, obj=rec, request=request)
         core.publish("consent.withdrawn", {"consent_id": record.pk, "parent_id": record.parent_id})
+        if record.document.required_for_child_profile:
+            from .privacy import on_required_consent_withdrawn  # local import: privacy builds on this module
+
+            on_required_consent_withdrawn(request, record.parent)
+    record.refresh_from_db()
     return record
 
 

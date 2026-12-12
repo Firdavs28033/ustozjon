@@ -57,6 +57,8 @@ class User(AbstractBaseUser, PublicIdModel):
     is_active = models.BooleanField(default=True)
     failed_login_count = models.PositiveSmallIntegerField(default=0)
     locked_until = models.DateTimeField(null=True, blank=True)
+    suspended_at = models.DateTimeField(null=True, blank=True)  # e.g. consent withdrawn, deletion pending
+    deleted_at = models.DateTimeField(null=True, blank=True)  # personal data erased (anonymized row kept)
 
     objects = UserManager()
 
@@ -198,7 +200,7 @@ class StudentProfile(TimeStampedModel):
         constraints = [models.UniqueConstraint(Lower("display_name"), name="student_display_name_unique")]
 
 
-class ParentChildLink(TimeStampedModel):
+class ParentChildLink(PublicIdModel):
     class Status(models.TextChoices):
         ACTIVE = "ACTIVE"
         PENDING_INVITE = "PENDING_INVITE"
@@ -307,6 +309,89 @@ class StudentLoginHandoff(TimeStampedModel):
 
     class Meta:
         db_table = "student_login_handoff"
+
+
+class GuardianInvite(PublicIdModel):
+    """Primary parent invites a second guardian (FR-005). Token and phone are stored only as keyed hashes."""
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING"
+        ACCEPTED = "ACCEPTED"
+        REVOKED = "REVOKED"
+        EXPIRED = "EXPIRED"
+
+    student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE, related_name="guardian_invites")
+    invited_by = models.ForeignKey(ParentProfile, on_delete=models.CASCADE, related_name="sent_guardian_invites")
+    phone_hash = models.CharField(max_length=64)
+    token_hash = models.CharField(max_length=64, unique=True)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    expires_at = models.DateTimeField()
+    accepted_by = models.ForeignKey(
+        ParentProfile, on_delete=models.SET_NULL, null=True, blank=True, related_name="accepted_guardian_invites"
+    )
+    accepted_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "guardian_invite"
+
+
+class StaffInvite(PublicIdModel):
+    """Invitation-only staff accounts (F-06). Token stored as keyed hash; e-mail kept to create the account."""
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING"
+        ACCEPTED = "ACCEPTED"
+        REVOKED = "REVOKED"
+
+    email = models.EmailField()
+    role = models.CharField(max_length=32, choices=RoleCode.choices)
+    token_hash = models.CharField(max_length=64, unique=True)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    expires_at = models.DateTimeField()
+    invited_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name="sent_staff_invites")
+    accepted_user = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="accepted_staff_invite"
+    )
+    accepted_at = models.DateTimeField(null=True, blank=True)
+
+    pii_fields: ClassVar[frozenset[str]] = frozenset({"email"})
+
+    class Meta:
+        db_table = "staff_invite"
+
+
+class DataRequest(PublicIdModel):
+    """Parent data export or deletion request (FR-009, FR-222)."""
+
+    class Kind(models.TextChoices):
+        EXPORT = "EXPORT"
+        DELETE = "DELETE"
+
+    class Subject(models.TextChoices):
+        ACCOUNT = "ACCOUNT"  # the parent account and children without another active guardian
+        CHILD = "CHILD"
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING"
+        READY = "READY"  # export available
+        SCHEDULED = "SCHEDULED"  # deletion waiting for the grace period
+        COMPLETED = "COMPLETED"
+        CANCELLED = "CANCELLED"
+        EXPIRED = "EXPIRED"
+
+    requested_by = models.ForeignKey(ParentProfile, on_delete=models.CASCADE, related_name="data_requests")
+    kind = models.CharField(max_length=8, choices=Kind.choices)
+    subject = models.CharField(max_length=8, choices=Subject.choices)
+    student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE, null=True, blank=True)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    scheduled_for = models.DateTimeField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    export_json = models.JSONField(null=True, blank=True)
+
+    class Meta:
+        db_table = "data_request"
+        indexes = [models.Index(fields=["status", "scheduled_for"])]
 
 
 def pii_fields_of(model: Any) -> frozenset[str]:

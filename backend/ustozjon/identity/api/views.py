@@ -4,6 +4,7 @@ from django.http import Http404
 from django.utils.decorators import method_decorator
 from django.utils.translation import get_language
 from django.views.decorators.csrf import ensure_csrf_cookie
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, inline_serializer
 from rest_framework import serializers, status
 from rest_framework.permissions import IsAuthenticated
@@ -12,10 +13,13 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle
 from rest_framework.views import APIView
 
+from ustozjon.core import services as core_services
+from ustozjon.core.errors import ProblemError
 from ustozjon.core.permissions import AllowAnonymousEndpoint
-from ustozjon.identity import crypto, selectors, services
+from ustozjon.core.services import run_idempotent
+from ustozjon.identity import crypto, invitations, privacy, selectors, services
 from ustozjon.identity.models import ParentProfile
-from ustozjon.identity.permissions import IsParent, IsStaff, IsStaffWithMfa
+from ustozjon.identity.permissions import HasPermissionCode, IsParent, IsStaff, IsStaffWithMfa
 from ustozjon.platform.services import require_flag
 
 from . import serializers as s
@@ -323,3 +327,199 @@ class ChildHandoffView(APIView):
         if child is None:
             raise Http404
         return Response({"token": services.create_handoff(_parent(request), child)}, status=status.HTTP_201_CREATED)
+
+
+# ---------------------------------------------------------------- guardian invitations (FR-005)
+
+
+class GuardianInviteCreateView(APIView):
+    permission_classes = [IsParent]
+    throttle_classes = [AuthIpThrottle]
+
+    @extend_schema(request=s.GuardianInviteCreateSerializer, responses={201: OK})
+    @require_flag("guardian_invites")
+    def post(self, request: Request, child_id: str) -> Response:
+        child = selectors.child_of(_parent(request), child_id)
+        if child is None:
+            raise Http404
+        ser = s.GuardianInviteCreateSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        invitations.create_guardian_invite(request, _parent(request), child, ser.validated_data["phone"])
+        return Response({"ok": True}, status=status.HTTP_201_CREATED)
+
+
+class GuardianListView(APIView):
+    permission_classes = [IsParent]
+
+    @extend_schema(responses=s.GuardianLinkSerializer(many=True))
+    def get(self, request: Request, child_id: str) -> Response:
+        child = selectors.child_of(_parent(request), child_id)
+        if child is None:
+            raise Http404
+        return Response({"results": s.GuardianLinkSerializer(selectors.guardian_links_of(child), many=True).data})
+
+
+class GuardianApproveView(APIView):
+    permission_classes = [IsParent]
+
+    @extend_schema(request=None, responses=s.GuardianLinkSerializer)
+    @require_flag("guardian_invites")
+    def post(self, request: Request, child_id: str, link_id: str) -> Response:
+        child = selectors.child_of(_parent(request), child_id)
+        if child is None:
+            raise Http404
+        link = invitations.approve_guardian_link(request, _parent(request), child, link_id)
+        return Response(s.GuardianLinkSerializer(link).data)
+
+
+class GuardianDetailView(APIView):
+    permission_classes = [IsParent]
+
+    @extend_schema(responses={204: None})
+    def delete(self, request: Request, child_id: str, link_id: str) -> Response:
+        child = selectors.child_of(_parent(request), child_id)
+        if child is None:
+            raise Http404
+        invitations.revoke_guardian_link(request, _parent(request), child, link_id)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class GuardianInviteAcceptView(APIView):
+    permission_classes = [IsParent]
+    throttle_classes = [AuthIpThrottle]
+
+    @extend_schema(request=s.TokenSerializer, responses=s.GuardianLinkSerializer)
+    @require_flag("guardian_invites")
+    def post(self, request: Request) -> Response:
+        ser = s.TokenSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        link = invitations.accept_guardian_invite(request, _parent(request), ser.validated_data["token"])
+        return Response(s.GuardianLinkSerializer(link).data)
+
+
+# ---------------------------------------------------------------- staff invitations (F-06)
+
+
+class StaffInviteListView(APIView):
+    permission_classes = [IsStaffWithMfa, HasPermissionCode("identity.staff.manage")]
+
+    @extend_schema(responses=s.StaffInviteSerializer(many=True))
+    @require_flag("studio")
+    def get(self, request: Request) -> Response:
+        return Response({"results": s.StaffInviteSerializer(selectors.staff_invites()[:100], many=True).data})
+
+    @extend_schema(request=s.StaffInviteCreateSerializer, responses={201: s.StaffInviteSerializer})
+    @require_flag("studio")
+    def post(self, request: Request) -> Response:
+        ser = s.StaffInviteCreateSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        invite = invitations.create_staff_invite(
+            request,
+            request.user,  # type: ignore[arg-type]
+            ser.validated_data["email"],
+            ser.validated_data["role"],
+        )
+        return Response(s.StaffInviteSerializer(invite).data, status=status.HTTP_201_CREATED)
+
+
+class StaffInviteRevokeView(APIView):
+    permission_classes = [IsStaffWithMfa, HasPermissionCode("identity.staff.manage")]
+
+    @extend_schema(request=None, responses=s.StaffInviteSerializer)
+    @require_flag("studio")
+    def post(self, request: Request, invite_id: str) -> Response:
+        invite = selectors.staff_invites().filter(public_id=invite_id).first()
+        if invite is None:
+            raise Http404
+        invitations.revoke_staff_invite(request, request.user, invite)  # type: ignore[arg-type]
+        return Response(s.StaffInviteSerializer(invite).data)
+
+
+class StaffAcceptInviteView(APIView):
+    permission_classes = [AllowAnonymousEndpoint]
+    throttle_classes = [AuthIpThrottle]
+
+    @extend_schema(request=s.StaffAcceptSerializer, responses={201: OK})
+    def post(self, request: Request) -> Response:
+        ser = s.StaffAcceptSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        invitations.accept_staff_invite(request, ser.validated_data["token"], ser.validated_data["password"])
+        # No session is started: the new staff member signs in and sets up TOTP before using Studio.
+        return Response({"ok": True}, status=status.HTTP_201_CREATED)
+
+
+# ---------------------------------------------------------------- data export and deletion (FR-009, FR-222)
+
+
+class DataRequestListView(APIView):
+    permission_classes = [IsParent]
+
+    @extend_schema(responses=s.DataRequestSerializer(many=True))
+    @require_flag("data_requests")
+    def get(self, request: Request) -> Response:
+        qs = selectors.data_requests_of(_parent(request))[:50]
+        return Response({"results": s.DataRequestSerializer(qs, many=True).data})
+
+    @extend_schema(request=s.DataRequestCreateSerializer, responses={201: s.DataRequestSerializer})
+    @require_flag("data_requests")
+    def post(self, request: Request) -> Response:
+        key = request.headers.get("Idempotency-Key", "")
+        if not 8 <= len(key) <= 128:
+            raise ProblemError("idempotency_key_required")
+        ser = s.DataRequestCreateSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        parent = _parent(request)
+        child = None
+        if d.get("child_id"):
+            child = selectors.child_of(parent, str(d["child_id"]))
+            if child is None:
+                raise Http404
+
+        def operation() -> tuple[int, Any]:
+            if d["kind"] == "EXPORT":
+                data_request = privacy.request_export(request, parent, child)
+            else:
+                data_request = privacy.request_deletion(request, parent, child)
+            return status.HTTP_201_CREATED, s.DataRequestSerializer(data_request).data
+
+        code, body = run_idempotent(
+            key=key,
+            actor_id=request.user.pk,  # type: ignore[arg-type]
+            endpoint="parent.data_requests.create",
+            request_data=d,
+            operation=operation,
+        )
+        return Response(body, status=code)
+
+
+class DataRequestDownloadView(APIView):
+    permission_classes = [IsParent]
+
+    @extend_schema(responses={200: OpenApiTypes.OBJECT})
+    @require_flag("data_requests")
+    def get(self, request: Request, request_id: str) -> Response:
+        data_request = (
+            selectors.data_requests_of(_parent(request))
+            .filter(public_id=request_id, kind="EXPORT", status="READY")
+            .first()
+        )
+        if data_request is None:
+            raise Http404
+        core_services.audit("identity.data_export.downloaded", actor=request.user, obj=data_request, request=request)
+        response = Response(data_request.export_json)
+        response["Content-Disposition"] = f'attachment; filename="ustozjon-export-{data_request.public_id}.json"'
+        return response
+
+
+class DataRequestCancelView(APIView):
+    permission_classes = [IsParent]
+
+    @extend_schema(request=None, responses=s.DataRequestSerializer)
+    @require_flag("data_requests")
+    def post(self, request: Request, request_id: str) -> Response:
+        data_request = selectors.data_requests_of(_parent(request)).filter(public_id=request_id).first()
+        if data_request is None:
+            raise Http404
+        privacy.cancel_deletion(request, _parent(request), data_request)
+        return Response(s.DataRequestSerializer(data_request).data)
