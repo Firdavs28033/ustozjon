@@ -19,12 +19,13 @@ jobs:
     services:
       postgres:
         image: postgres:17-alpine
-        env: {POSTGRES_DB: ustozjon, POSTGRES_USER: ustozjon, POSTGRES_PASSWORD: ci-only}
+        env: {POSTGRES_DB: ustozjon, POSTGRES_USER: ustozjon, POSTGRES_PASSWORD: "${{ github.run_id }}-${{ github.run_attempt }}"}
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U ustozjon" --health-interval 5s --health-timeout 3s --health-retries 20
     env:
-      POSTGRES_PASSWORD: ci-only
+      # Throwaway password for the job's ephemeral database container, derived per run (nothing hardcoded).
+      POSTGRES_PASSWORD: "${{ github.run_id }}-${{ github.run_attempt }}"
       POSTGRES_HOST: localhost
     defaults:
       run: {working-directory: backend}
