@@ -18,8 +18,17 @@ x-backend-env: &backend-env
   REDIS_URL: redis://redis:6379/0
   EMAIL_HOST: mailpit
   EMAIL_PORT: "1025"
+  # SMS sign-up stays behind the disabled `auth_sms` flag (ADR-0012); the mock only matters if it is turned on.
   SMS_PROVIDER: ustozjon.identity.providers.MockSmsProvider
   THROTTLE_OTP_REQUEST_IP: ${THROTTLE_OTP_REQUEST_IP:-10/hour}
+  THROTTLE_AUTH_START_IP: ${THROTTLE_AUTH_START_IP:-20/hour}
+  # Telegram login (ADR-0012). By default the MOCK provider drops bot messages into Mailpit; nothing reaches
+  # Telegram. To try a real bot locally: set TELEGRAM_PROVIDER to the aiogram provider, TELEGRAM_BOT_TOKEN and
+  # TELEGRAM_BOT_USERNAME in .env, then `docker compose --profile telegram up`. Never commit a bot token.
+  TELEGRAM_PROVIDER: ${TELEGRAM_PROVIDER:-ustozjon.identity.telegram.providers.MockTelegramProvider}
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+  TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-UstozjonDevBot}
+  TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
 
 services:
   postgres:
@@ -46,7 +55,7 @@ services:
       retries: 20
 
   mailpit:
-    # Local mail sink. The MOCK SMS provider delivers OTP codes here in development.
+    # Local mail sink: e-mail sign-in codes, and the MOCK Telegram/SMS providers' messages in development.
     image: axllent/mailpit:latest
     ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
 
@@ -74,6 +83,15 @@ services:
   beat:
     build: ./backend
     command: celery -A config beat --loglevel=INFO --schedule /tmp/celerybeat-schedule
+    environment: *backend-env
+    depends_on:
+      backend: {condition: service_healthy}
+
+  telegram-bot:
+    # Optional: polls Telegram with a real bot token (refuses to start with the mock provider).
+    profiles: [telegram]
+    build: ./backend
+    command: python manage.py run_telegram_bot
     environment: *backend-env
     depends_on:
       backend: {condition: service_healthy}
