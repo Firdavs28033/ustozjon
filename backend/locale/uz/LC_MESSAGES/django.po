@@ -76,3 +76,23 @@ msgstr "Bu login yoki taxallus band"
 #: ustozjon/core/errors.py:29
 msgid "Something went wrong"
 msgstr "Nimadir xato ketdi"
+
+#: ustozjon/core/errors.py
+msgid "This account is paused. Please ask your parent"
+msgstr "Bu akkaunt to‘xtatilgan. Iltimos, ota-onangizga murojaat qiling"
+
+#: ustozjon/core/errors.py
+msgid "This invitation is invalid or has expired"
+msgstr "Bu taklif yaroqsiz yoki muddati o‘tgan"
+
+#: ustozjon/core/errors.py
+msgid "This child already has the maximum number of guardians"
+msgstr "Bu farzandga biriktirilgan vasiylar soni chegaraga yetgan"
+
+#: ustozjon/core/errors.py
+msgid "An Idempotency-Key header is required"
+msgstr "Idempotency-Key sarlavhasi talab qilinadi"
+
+#: ustozjon/core/errors.py
+msgid "The password is too weak"
+msgstr "Parol juda zaif"

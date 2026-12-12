@@ -78,3 +78,23 @@ msgstr "Этот логин или никнейм уже занят"
 #: ustozjon/core/errors.py:29
 msgid "Something went wrong"
 msgstr "Что-то пошло не так"
+
+#: ustozjon/core/errors.py
+msgid "This account is paused. Please ask your parent"
+msgstr "Этот аккаунт приостановлен. Обратись к родителю"
+
+#: ustozjon/core/errors.py
+msgid "This invitation is invalid or has expired"
+msgstr "Приглашение недействительно или истекло"
+
+#: ustozjon/core/errors.py
+msgid "This child already has the maximum number of guardians"
+msgstr "У ребёнка уже максимальное число опекунов"
+
+#: ustozjon/core/errors.py
+msgid "An Idempotency-Key header is required"
+msgstr "Требуется заголовок Idempotency-Key"
+
+#: ustozjon/core/errors.py
+msgid "The password is too weak"
+msgstr "Пароль слишком слабый"
