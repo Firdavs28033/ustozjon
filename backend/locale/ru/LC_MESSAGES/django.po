@@ -218,3 +218,69 @@ msgstr "Из вашего аккаунта Ustozjon удалён способ в
 
 msgid "This export is no longer available. Please request a new one"
 msgstr "Эта выгрузка больше недоступна. Пожалуйста, запросите новую"
+
+msgid "A title is required"
+msgstr "Укажите название"
+
+msgid "The lesson text is empty"
+msgstr "Текст урока пуст"
+
+msgid "The lesson content contains an element that is not allowed"
+msgstr "В тексте урока есть недопустимый элемент"
+
+msgid "This action is not possible in the current status"
+msgstr "Это действие недоступно в текущем статусе"
+
+msgid "This item is archived"
+msgstr "Этот элемент в архиве"
+
+msgid "The parent item is archived"
+msgstr "Родительский элемент в архиве"
+
+msgid "This code is already in use"
+msgstr "Этот код уже используется"
+
+msgid "This lesson type is not available yet"
+msgstr "Этот тип урока пока недоступен"
+
+msgid "This translation already exists"
+msgstr "Этот перевод уже существует"
+
+msgid "The source text changed. Update the translation first"
+msgstr "Исходный текст изменился. Сначала обновите перевод"
+
+msgid "This lesson is not available in the selected language"
+msgstr "Этот урок недоступен на выбранном языке"
+
+msgid "Write the source-language text first"
+msgstr "Сначала напишите текст на исходном языке"
+
+msgid "The source language cannot change after publication"
+msgstr "После публикации исходный язык изменить нельзя"
+
+msgid "This revision can no longer be edited. Create a new version"
+msgstr "Эту редакцию больше нельзя изменить. Создайте новую версию"
+
+msgid "Someone else changed this text. Reload and try again"
+msgstr "Этот текст изменил другой пользователь. Обновите страницу и повторите"
+
+msgid "You cannot approve your own text"
+msgstr "Нельзя утвердить собственный текст"
+
+msgid "An independent review is required before publication"
+msgstr "Перед публикацией нужна независимая проверка"
+
+msgid "Please add a comment"
+msgstr "Добавьте комментарий"
+
+msgid "A draft version already exists"
+msgstr "Черновая версия уже существует"
+
+msgid "This prerequisite would create a cycle"
+msgstr "Это условие создаст цикл"
+
+msgid "The file is not a supported image (PNG, JPEG, WebP)"
+msgstr "Файл не является поддерживаемым изображением (PNG, JPEG, WebP)"
+
+msgid "The image is too large"
+msgstr "Изображение слишком большое"

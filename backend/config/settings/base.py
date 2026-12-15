@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "ustozjon.geo",
     "ustozjon.identity",
     "ustozjon.notifications",
+    "ustozjon.cms",
 ]
 
 MIDDLEWARE = [
@@ -132,6 +133,26 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Private media storage (OD-29, docs/research/OBJECT_STORAGE_EVALUATION.md). No public URL: files are served only by
+# authorized API endpoints. Swap the backend (e.g. an S3 store) via MEDIA_STORAGE_BACKEND when approved.
+MEDIA_PRIVATE_ROOT = env("MEDIA_PRIVATE_ROOT", str(BASE_DIR / "var" / "media"))
+STORAGES = {
+    "default": {
+        "BACKEND": env("MEDIA_STORAGE_BACKEND", "django.core.files.storage.FileSystemStorage"),
+        "OPTIONS": {"location": MEDIA_PRIVATE_ROOT, "base_url": None},
+    },
+    "media": {
+        "BACKEND": env("MEDIA_STORAGE_BACKEND", "django.core.files.storage.FileSystemStorage"),
+        "OPTIONS": {"location": MEDIA_PRIVATE_ROOT, "base_url": None},
+    },
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+MEDIA_IMAGE_MAX_BYTES = 5 * 1024 * 1024
+MEDIA_IMAGE_MAX_PIXELS = 25_000_000
+# Upload size guard before Django buffers a request body.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],

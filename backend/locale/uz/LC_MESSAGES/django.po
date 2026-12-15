@@ -218,3 +218,69 @@ msgstr "Ustozjon akkauntingizdan kirish usuli (%(method)s) olib tashlandi. Agar 
 
 msgid "This export is no longer available. Please request a new one"
 msgstr "Bu eksport endi mavjud emas. Iltimos, yangisini so‘rang"
+
+msgid "A title is required"
+msgstr "Sarlavha kiritilishi shart"
+
+msgid "The lesson text is empty"
+msgstr "Dars matni bo‘sh"
+
+msgid "The lesson content contains an element that is not allowed"
+msgstr "Dars matnida ruxsat etilmagan element bor"
+
+msgid "This action is not possible in the current status"
+msgstr "Joriy holatda bu amalni bajarib bo‘lmaydi"
+
+msgid "This item is archived"
+msgstr "Bu element arxivlangan"
+
+msgid "The parent item is archived"
+msgstr "Yuqori darajadagi element arxivlangan"
+
+msgid "This code is already in use"
+msgstr "Bu kod allaqachon band"
+
+msgid "This lesson type is not available yet"
+msgstr "Bu dars turi hozircha mavjud emas"
+
+msgid "This translation already exists"
+msgstr "Bu tarjima allaqachon mavjud"
+
+msgid "The source text changed. Update the translation first"
+msgstr "Asl matn o‘zgardi. Avval tarjimani yangilang"
+
+msgid "This lesson is not available in the selected language"
+msgstr "Bu dars tanlangan tilda mavjud emas"
+
+msgid "Write the source-language text first"
+msgstr "Avval asl tildagi matnni yozing"
+
+msgid "The source language cannot change after publication"
+msgstr "Nashrdan keyin asl tilni o‘zgartirib bo‘lmaydi"
+
+msgid "This revision can no longer be edited. Create a new version"
+msgstr "Bu tahrirni endi o‘zgartirib bo‘lmaydi. Yangi versiya yarating"
+
+msgid "Someone else changed this text. Reload and try again"
+msgstr "Bu matnni boshqa kishi o‘zgartirdi. Sahifani yangilab, qayta urining"
+
+msgid "You cannot approve your own text"
+msgstr "O‘zingiz yozgan matnni tasdiqlay olmaysiz"
+
+msgid "An independent review is required before publication"
+msgstr "Nashrdan oldin mustaqil tekshiruv kerak"
+
+msgid "Please add a comment"
+msgstr "Iltimos, izoh qoldiring"
+
+msgid "A draft version already exists"
+msgstr "Qoralama versiya allaqachon mavjud"
+
+msgid "This prerequisite would create a cycle"
+msgstr "Bu talab aylanma bog‘liqlik hosil qiladi"
+
+msgid "The file is not a supported image (PNG, JPEG, WebP)"
+msgstr "Fayl qo‘llab-quvvatlanadigan rasm emas (PNG, JPEG, WebP)"
+
+msgid "The image is too large"
+msgstr "Rasm juda katta"

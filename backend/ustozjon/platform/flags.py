@@ -11,6 +11,8 @@ KNOWN_FLAGS: list[tuple[str, bool, str]] = [
     ("studio", True, "Ustozjon Studio API (staff, MFA required)"),
     ("guardian_invites", True, "Invite a second guardian (FR-005)"),
     ("data_requests", True, "Parent data export and deletion requests (FR-009)"),
+    ("media_library", True, "Studio image uploads for lessons (F-17); rollback switch for Phase 2"),
+    ("learning_content", True, "Students read published lessons (Phase 2 CMS)"),
     ("live_classes", False, "Live classes: disabled until approved"),
     ("video_lessons", False, "Recorded video lessons: later phase"),
     ("ai_tutor", False, "AI Ustozjon: disabled until budget is approved (OD-06)"),

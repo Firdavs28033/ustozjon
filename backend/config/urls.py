@@ -10,6 +10,7 @@ api_v1 = [
     path("", include("ustozjon.geo.api.urls")),
     path("", include("ustozjon.identity.api.urls")),
     path("", include("ustozjon.notifications.api.urls")),
+    path("", include("ustozjon.cms.api.urls")),
 ]
 
 # OpenAPI schema: public in development, staff-with-MFA only elsewhere (API_SPEC).

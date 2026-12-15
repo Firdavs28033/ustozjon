@@ -4,6 +4,7 @@ import json
 from datetime import timedelta
 
 import pytest
+from django.conf import settings
 from django.core.management import call_command
 from django.db import connection
 from django.test import override_settings
@@ -45,7 +46,7 @@ def test_ready_export_is_stored_only_as_ciphertext(make_parent, make_child) -> N
     assert data_request.status == "READY"
     blob = bytes(data_request.export_ciphertext)
     assert blob.startswith(export_crypto.MAGIC)
-    assert data_request.export_key_id == "t1"
+    assert data_request.export_key_id == export_crypto.parse_key_ring(settings.DATA_EXPORT_KEYS)[0][0]
     # Nothing identifying is readable in the stored column: not the phone, the child's login or the format marker.
     with connection.cursor() as cursor:
         cursor.execute("SELECT export_ciphertext FROM data_request WHERE id = %s", [data_request.pk])
