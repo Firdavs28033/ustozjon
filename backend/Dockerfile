@@ -17,7 +17,8 @@ RUN uv sync --frozen --no-install-project
 COPY . .
 # Compile translations with Babel (pure Python, no system gettext needed).
 RUN pybabel compile -d locale -D django
-RUN useradd --create-home --uid 10001 app && chown -R app /app
+# Private media root (lesson images); a named volume in compose.yaml keeps it across restarts.
+RUN mkdir -p /app/var/media && useradd --create-home --uid 10001 app && chown -R app /app
 USER app
 
 EXPOSE 8000
