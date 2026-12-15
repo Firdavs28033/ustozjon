@@ -9,6 +9,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   typescript: { strict: true, typeCheck: false },
+  // Workspace packages are shipped as TypeScript source.
+  build: { transpile: ['@ustozjon/content-renderer'] },
   // CSP settings (server-only; override with NUXT_CSP_CONNECT_SRC, NUXT_CSP_UPGRADE_INSECURE_REQUESTS,
   // NUXT_CSP_REPORT_URI). The policy itself is built in packages/web-security (docs/security/CSP.md).
   runtimeConfig: { csp: { connectSrc: '', upgradeInsecureRequests: false, reportUri: '' } },

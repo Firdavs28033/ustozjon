@@ -6,6 +6,8 @@ export interface Problem {
   code: string
   status: number
   errors?: Record<string, string[]>
+  /** Locales in which a requested lesson is published (translation_unavailable). */
+  available_locales?: string[]
 }
 
 export class ApiError extends Error {
@@ -44,7 +46,12 @@ export function useApi() {
     } catch (err: unknown) {
       const data = (err as { data?: Partial<Problem> }).data
       const status = (err as { statusCode?: number }).statusCode ?? 0
-      throw new ApiError({ code: data?.code ?? 'generic', status, errors: data?.errors })
+      throw new ApiError({
+        code: data?.code ?? 'generic',
+        status,
+        errors: data?.errors,
+        available_locales: data?.available_locales,
+      })
     }
   }
 

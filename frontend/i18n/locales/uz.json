@@ -101,7 +101,30 @@
     "reauth_required": "Xavfsizlik uchun qaytadan kiring (so‘nggi 10 daqiqa ichida).",
     "auth_invalid": "Kod noto‘g‘ri, muddati o‘tgan yoki bu so‘rov boshqa qurilmada boshlangan. Qaytadan urinib ko‘ring.",
     "link_failed": "Bu kirish usulini qo‘shib bo‘lmadi. U boshqa akkauntga bog‘langan bo‘lishi mumkin.",
-    "last_login_method": "Oxirgi kirish usulini o‘chirib bo‘lmaydi. Avval boshqa usul qo‘shing."
+    "last_login_method": "Oxirgi kirish usulini o‘chirib bo‘lmaydi. Avval boshqa usul qo‘shing.",
+    "title_required": "Sarlavha kiriting.",
+    "body_required": "Dars matni bo‘sh.",
+    "invalid_document": "Dars matnida ruxsat etilmagan element bor.",
+    "invalid_transition": "Bu holatda bu amalni bajarib bo‘lmaydi.",
+    "archived": "Element arxivda.",
+    "parent_archived": "Yuqori bo‘lim arxivda.",
+    "code_taken": "Bu kod band.",
+    "lesson_type_unavailable": "Bu dars turi hali mavjud emas.",
+    "translation_exists": "Bu tildagi tarjima allaqachon bor.",
+    "translation_outdated": "Asosiy matn o‘zgargan: avval tarjimani yangilang.",
+    "translation_unavailable": "Dars bu tilda hali mavjud emas.",
+    "source_missing": "Asosiy til matni topilmadi.",
+    "source_locale_locked": "Asosiy tilni o‘zgartirib bo‘lmaydi.",
+    "not_editable": "Bu versiyani tahrirlab bo‘lmaydi.",
+    "edit_conflict": "Boshqa xodim shu matnni o‘zgartirgan. Sahifani yangilang.",
+    "reviewer_is_author": "Muallif o‘z darsini tasdiqlay olmaydi.",
+    "review_required": "Avval ko‘rib chiqish va tasdiqlash kerak.",
+    "comment_required": "Izoh yozing.",
+    "draft_exists": "Ochiq qoralama allaqachon bor.",
+    "prerequisite_cycle": "Bu bog‘lanish aylana hosil qiladi.",
+    "image_invalid": "Rasm fayli yaroqsiz.",
+    "image_too_large": "Rasm juda katta.",
+    "export_unavailable": "Eksport mavjud emas yoki muddati o‘tgan."
   },
   "notifications": {
     "title": "Bildirishnomalar",
@@ -266,6 +289,29 @@
       "EMAIL": "Email",
       "PHONE": "Telefon",
       "GOOGLE": "Google"
+    }
+  },
+  "learn": {
+    "loading": "Yuklanmoqda…",
+    "pickCourse": "Kursni tanlang va sarguzashtni boshlang!",
+    "noCourses": "Hozircha kurslar yo‘q. Ustozlar ularni tez orada qo‘shadi.",
+    "untitled": "Nomsiz",
+    "grade": "{n}-sinf",
+    "backToCourses": "Barcha kurslar",
+    "backToCourse": "Kursga qaytish",
+    "emptyCourse": "Bu kursda hali darslar yo‘q.",
+    "emptyTopic": "Bu mavzuda hali darslar yo‘q.",
+    "notInLanguage": "Bu dars hali {lang} tilida yo‘q.",
+    "openIn": "{lang} tilida ochish",
+    "readingIn": "Siz bu darsni {lang} tilida o‘qiyapsiz.",
+    "lang": {
+      "uz": "o‘zbek",
+      "ru": "rus"
+    },
+    "callout": {
+      "info": "Ma’lumot",
+      "tip": "Maslahat",
+      "warning": "Diqqat"
     }
   }
 }
