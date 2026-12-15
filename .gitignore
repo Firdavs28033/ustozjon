@@ -42,3 +42,4 @@ uploads/
 *.mo
 staticfiles/
 backend/var/
+dump.rdb

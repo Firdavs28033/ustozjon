@@ -63,6 +63,9 @@ Feature IDs refer to [`governance/FEATURE_INVENTORY.md`](governance/FEATURE_INVE
 - **Rollback:** feature branches; no production; migrations reversible.
 
 ## Phase 2 — Ustozjon Studio, Course CMS, translation management, publishing
+- **Status (2026-12-15): implemented on PR #3, awaiting the owner's review and merge approval.** Report:
+  [`PHASE_2_REPORT.md`](PHASE_2_REPORT.md). Only TEXT lessons are implemented; QUIZ/INTERACTIVE stay placeholders
+  until their engines (Phases 4/5, R-29).
 - **Scope:** F-12–F-17. Content hierarchy, lesson types registry (TEXT, QUIZ, INTERACTIVE), structured editor with
   KaTeX, per-locale translation workflow, versioning/diff/restore, publishing, image media library.
 - **Acceptance criteria:**

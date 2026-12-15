@@ -5,8 +5,9 @@ Ustozjon is a bilingual (Uzbek Latin default, Russian), child-safe educational p
 preparation in Uzbekistan. It is an independent product: never imply government affiliation or guaranteed admission.
 
 ## Current phase
-**Phase 0 approved and merged (2026-12-12). Phase 1 in progress** (owner's start approval 2026-12-12; local
-development environment only). Phase 2 needs separate explicit approval. Check `docs/ROADMAP.md` and `CHANGELOG.md`
+**Phases 0 and 1 approved and merged (2026-12-12). Phase 2 (Studio & Course CMS) in progress** on PR #3
+(owner's conditional approval 2026-12-12; local development environment only). Phase 3 needs separate explicit
+approval. Check `docs/ROADMAP.md` and `CHANGELOG.md`
 for the active phase before any task. Do not start the next phase without the owner's explicit approval.
 
 ## Permanent rules

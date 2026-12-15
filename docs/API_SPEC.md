@@ -97,7 +97,11 @@ Legend: R read, W write, A approve/publish, — none, (own) only own/linked obje
 |---|---|---|
 | GET | `/student/roadmap/` | current roadmap version, nodes, unlock state |
 | GET | `/student/next-activities/` | recommendations with reasons |
-| GET | `/student/lessons/{id}/` | published translation in student locale; 404 if not available |
+| GET | `/learn/courses/` | **Phase 2:** published courses (flag `learning_content`, role STUDENT) |
+| GET | `/learn/courses/{id}/` | **Phase 2:** outline; lesson titles only in the requested `?locale=`, other languages listed in `available_locales` |
+| GET | `/learn/lessons/{id}/?locale=` | **Phase 2:** live revision in that locale; 404 `translation_unavailable` + `available_locales` if missing; never another locale silently |
+| GET | `/learn/media/{id}/` | **Phase 2:** image only if a visible live lesson uses it |
+| GET | `/student/lessons/{id}/` | (superseded by `/learn/lessons/{id}/` in Phase 2) |
 | POST | `/student/activities/{id}/complete/` | Idempotency-Key |
 | GET/POST | `/student/diagnostics/`… | start/answer/finish |
 | GET | `/student/mastery/` | per-competency summary |
@@ -135,6 +139,31 @@ Legend: R read, W write, A approve/publish, — none, (own) only own/linked obje
 (flag `billing`), `POST /billing/webhooks/{provider}/` (provider-signed, IP allowlist where provider documents it).
 
 ### 3.7 Studio (`/api/v1/studio/…`, separate origin)
+
+**Implemented in Phase 2 (Course CMS).** All Studio CMS endpoints require staff + MFA + `cms.content.read` and the
+`studio` flag; write actions check the permission named below on the server. Errors are RFC 9457 problems.
+
+| Method | Path | Permission | Notes |
+|---|---|---|---|
+| GET | `/studio/cms/tree/` | read | Whole structure + lesson summaries + the caller's `cms.*` codes (UI hints only) |
+| GET | `/studio/cms/lesson-types/` | read | Registry: implemented / placeholder / planned phase |
+| GET | `/studio/cms/review-queue/` | read | Translations IN_REVIEW / APPROVED |
+| GET, POST | `/studio/cms/{subjects,courses,modules,topics}/` | `cms.structure.manage` (POST) | `translations: {uz:{title,description}, ru:{…}}` |
+| GET, PATCH | `/studio/cms/{kind}s/{id}/` | `cms.structure.manage` | |
+| POST | `/studio/cms/{kind}s/{id}/{publish,unpublish,archive,restore}/` | `cms.structure.publish` (restore: manage) | |
+| POST | `/studio/cms/{kind}s/reorder/` | `cms.structure.manage` | `{parent, ids}` permutation |
+| GET, POST, DELETE | `/studio/cms/topics/{id}/prerequisites/[{requires}/]` | `cms.structure.manage` | Same course; cycles → 409 `prerequisite_cycle` |
+| POST | `/studio/cms/lessons/`, `/studio/cms/lessons/reorder/` | `cms.content.edit` | Unimplemented types only as placeholders |
+| GET, PATCH | `/studio/cms/lessons/{id}/` | read / edit | |
+| POST | `/studio/cms/lessons/{id}/{archive,unarchive,new-version}/` | publish / publish / edit | |
+| GET | `/studio/cms/lessons/{id}/history/` | read | Versions + append-only transition journal |
+| POST | `/studio/cms/lessons/{id}/translations/` | edit | Adds a locale to the latest version |
+| GET, PATCH | `/studio/cms/translations/{id}/` | read / edit | PATCH needs `revision` (optimistic lock → 409 `edit_conflict`); body validated (ADR-0011) |
+| POST | `/studio/cms/translations/{id}/{submit,withdraw,approve,request-changes,publish,unpublish,rollback}/` | edit / review / publish | Reviewer ≠ author; outdated or unreviewed cannot publish |
+| POST | `/studio/cms/media/` | `cms.media.upload` + flag `media_library` | PNG/JPEG/WebP ≤ 5 MB, re-encoded, EXIF stripped |
+| GET | `/studio/cms/media/{id}/` | read | Private image bytes (`nosniff`, sandbox CSP) |
+
+Planned for later phases (unchanged design):
 CRUD for subjects, courses, modules, topics, lessons, versions, translations; `POST …/transitions/` for workflow;
 `GET …/versions/{a}/diff/{b}/`; questions and `POST /studio/question-imports/` (validate → preview → commit);
 exam templates; roadmaps (`POST /studio/roadmaps/{id}/validate/` returns cycle errors); game configs; mission and

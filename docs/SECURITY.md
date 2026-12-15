@@ -101,3 +101,38 @@ payments, uploads); notification duties per legal advice; post-incident review.
 Telegram does not prove phone ownership, age or parental status. Account recovery in Phase 1 is support-assisted
 only (staff verify the parent through another linked method or the children's data they can describe; no
 self-service recovery yet, R-27). Parents are encouraged to link two methods.
+
+## 9. Phase 2 controls: web CSP, export encryption, course content and media
+
+**Web CSP (F-03, closed).** Both Nuxt apps send a per-response nonce policy without `unsafe-eval` or broad
+allowlists; details, exceptions (`style-src 'unsafe-inline'`) and tests in [`security/CSP.md`](security/CSP.md).
+
+**Data export encryption (F-05, closed).**
+- Ready exports are stored only as AES-256-GCM ciphertext (`DataRequest.export_ciphertext`, magic `UZX1`, random
+  96-bit nonce). The key is derived with HKDF-SHA256 from the entry of `DATA_EXPORT_KEYS` named by
+  `export_key_id`; associated data binds the request id and the requester id, so a blob moved to another request
+  fails authentication.
+- Keys live only in the server environment (`DATA_EXPORT_KEYS="kid:secret,…"`; never in git or the database).
+  System checks refuse a malformed ring (E010) and placeholder or < 32-character secrets in production (E011).
+- **Rotation:** put the new key first (it encrypts), keep old ids until every export made with them has expired
+  (7 days), then remove them. An export whose key was removed reads as `410 export_unavailable` and is audited.
+- **Access:** only the requesting parent can download (object policy + recent re-authentication for the request);
+  every download and every unreadable export is audited. **Expiry/deletion:** ciphertext is cleared on expiry, on
+  account erasure (parent and child) and by the scheduled cleanup.
+
+**Course content (Phase 2).**
+- Lesson bodies are validated JSON documents (ADR-0011: node/mark whitelist, size/depth limits, forbidden LaTeX
+  commands, images only by asset id). Both apps render them with the shared whitelist renderer
+  (`packages/content-renderer`): no HTML strings, KaTeX `trust: false`, lazy-loaded. XSS corpus tests cover the
+  validator and the renderer.
+- Workflow rules are enforced on the server: per-role permissions, reviewer ≠ author/last editor, only reviewed and
+  non-outdated translations of implemented types can be published, published rows are immutable, every transition
+  is in the append-only `WorkflowTransition` journal and the audit log.
+- The student API returns only live revisions of fully published paths, never another language in place of the
+  requested one, and never placeholder lesson types.
+
+**Media (T8).** Uploads are content-sniffed (PNG/JPEG/WebP only), limited to 5 MB and 25 MP, verified and
+re-encoded with Pillow (EXIF and polyglot payloads dropped), stored under random keys in a private directory with
+no public URL (OD-29: local filesystem adapter). Images are served only through authorized views with
+`X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'none'; sandbox` and private caching;
+students only get images used by a visible live lesson.
