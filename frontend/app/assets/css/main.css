@@ -4,6 +4,7 @@
    U+02BB (ʻ) and U+2018/U+2019 used in Uzbek Latin, and the cyrillic subset covers Russian (verified with fontTools). */
 @import '@fontsource/nunito/400.css';
 @import '@fontsource/nunito/700.css';
+@import '@ustozjon/content-renderer/content.css';
 
 @theme {
   --color-brand: var(--uz-color-brand);

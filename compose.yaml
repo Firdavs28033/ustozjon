@@ -1,5 +1,5 @@
 # Ustozjon local development stack (Phase 1). Free, local-only services; no cloud resources (OD-07).
-# Object storage for media is added in Phase 2 (OD-29: MinIO community images were retired upstream).
+# Media: local filesystem adapter on a named volume (OD-29). S3-compatible storage (SeaweedFS) is a later, reversible swap.
 # Usage: docker compose up --build   (see docs/DEVELOPMENT.md)
 # Default credentials below are LOCAL DEVELOPMENT ONLY placeholders; override them in .env.
 
@@ -9,6 +9,8 @@ x-backend-env: &backend-env
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-dev-only-insecure-secret}
   FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:-3q0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
   AUDIT_HASH_SALT: ${AUDIT_HASH_SALT:-local-dev-only-salt}
+  # Export encryption key ring (F-05): "<key id>:<secret>[,...]", first entry encrypts. Placeholder is dev-only.
+  DATA_EXPORT_KEYS: ${DATA_EXPORT_KEYS:-dev1:local-dev-only-data-export-secret}
   DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
   DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:3000,http://localhost:3001
   POSTGRES_HOST: postgres
@@ -16,6 +18,8 @@ x-backend-env: &backend-env
   POSTGRES_USER: ustozjon
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
   REDIS_URL: redis://redis:6379/0
+  # Private lesson media (OD-29: local filesystem adapter). Never served directly; only through authorized API views.
+  MEDIA_PRIVATE_ROOT: /app/var/media
   EMAIL_HOST: mailpit
   EMAIL_PORT: "1025"
   # SMS sign-up stays behind the disabled `auth_sms` flag (ADR-0012); the mock only matters if it is turned on.
@@ -62,6 +66,7 @@ services:
   backend:
     build: ./backend
     environment: *backend-env
+    volumes: [media:/app/var/media]
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       postgres: {condition: service_healthy}
@@ -77,6 +82,7 @@ services:
     build: ./backend
     command: celery -A config worker --loglevel=INFO
     environment: *backend-env
+    volumes: [media:/app/var/media]
     depends_on:
       backend: {condition: service_healthy}
 
@@ -114,3 +120,4 @@ services:
 
 volumes:
   pgdata:
+  media:

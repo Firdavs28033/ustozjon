@@ -558,8 +558,9 @@ class DataRequestDownloadView(APIView):
         )
         if data_request is None:
             raise Http404
+        payload = privacy.read_export(data_request)
         core_services.audit("identity.data_export.downloaded", actor=request.user, obj=data_request, request=request)
-        response = Response(data_request.export_json)
+        response = Response(payload)
         response["Content-Disposition"] = f'attachment; filename="ustozjon-export-{data_request.public_id}.json"'
         return response
 

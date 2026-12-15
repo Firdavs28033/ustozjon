@@ -88,6 +88,20 @@ erDiagram
 | `lesson_type` | code (`TEXT`,`QUIZ`,`INTERACTIVE`,`VIDEO`,`AI_SESSION`,`AUDIO`,`DOCUMENT`,`LIVE`), enabled_flag_key | registry; type enablement via flags |
 | `workflow_transition` | object_type, object_id, from_status, to_status, actor_id, comment | append-only |
 
+**As implemented in Phase 2** (`backend/ustozjon/cms/`, migration `cms.0001_initial`; deviations from the plan above):
+- Structure labels (subject/course/module/topic) are a validated `translations` JSON column
+  `{uz: {title, description}, ru: {…}}` instead of separate `*_translation` tables: they are short labels without a
+  review workflow, and the per-locale review applies to lesson text only. Structure nodes have `status`
+  (DRAFT/PUBLISHED/ARCHIVED), `sort`, `published_at`, `archived_at`.
+- `topic_prerequisite(topic, requires)` unique, no self-reference, same course, cycle-checked in the service.
+- `lesson_type` is a code registry (`cms/lesson_types.py`), not a table; flags gate delivery.
+- `lesson_translation` also stores `lesson_id` (denormalized) for the partial unique constraint *one PUBLISHED row
+  per (lesson, locale)*, plus `content_hash`, `source_hash` (OUTDATED detection), `edit_revision` (optimistic lock),
+  `ai_assisted`, `last_edited_by`, `publisher`, `review_comment`. Once published, only status/archive fields may
+  change (model guard + tests); new edits create a new `lesson_version`.
+- `workflow_transition` is append-only and keyed by lesson/locale/version; `media_asset` stores private storage
+  keys, sha256, dimensions and uploader; lesson translations reference assets through an M2M table.
+
 ## 5. Media
 | Table | Key columns |
 |---|---|

@@ -16,6 +16,7 @@ dependencies = [
     "uuid6>=2025.0.1",
     "gunicorn>=23",
     "aiogram>=3.34,<3.35",
+    "pillow>=12.0",
 ]
 
 [dependency-groups]
@@ -112,6 +113,21 @@ source_modules = ["ustozjon.identity"]
 forbidden_modules = ["ustozjon.notifications"]
 # Integration tests assert the end-to-end effect (identity event -> notification); production code stays decoupled.
 ignore_imports = ["ustozjon.identity.tests.** -> ustozjon.notifications.**"]
+
+[[tool.importlinter.contracts]]
+name = "cms uses identity only through its permission classes and the actor's permission codes"
+type = "forbidden"
+source_modules = ["ustozjon.cms"]
+forbidden_modules = ["ustozjon.identity.models", "ustozjon.identity.services", "ustozjon.notifications", "ustozjon.platform.models"]
+allow_indirect_imports = true
+# Tests create synthetic staff users with role codes.
+ignore_imports = ["ustozjon.cms.tests.** -> ustozjon.identity.models"]
+
+[[tool.importlinter.contracts]]
+name = "other modules do not reach into cms internals"
+type = "forbidden"
+source_modules = ["ustozjon.identity", "ustozjon.notifications", "ustozjon.platform", "ustozjon.geo", "ustozjon.core"]
+forbidden_modules = ["ustozjon.cms"]
 
 [[tool.importlinter.contracts]]
 name = "geo is reference data and depends on no other domain module"

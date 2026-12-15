@@ -36,6 +36,29 @@ TITLES: dict[str, Any] = {
     "auth_invalid": _("This sign-in request is invalid or has expired. Please start again"),
     "link_failed": _("This sign-in method cannot be added to your account"),
     "last_login_method": _("You cannot remove your only sign-in method"),
+    "title_required": _("A title is required"),
+    "body_required": _("The lesson text is empty"),
+    "invalid_document": _("The lesson content contains an element that is not allowed"),
+    "invalid_transition": _("This action is not possible in the current status"),
+    "archived": _("This item is archived"),
+    "parent_archived": _("The parent item is archived"),
+    "code_taken": _("This code is already in use"),
+    "lesson_type_unavailable": _("This lesson type is not available yet"),
+    "translation_exists": _("This translation already exists"),
+    "translation_outdated": _("The source text changed. Update the translation first"),
+    "translation_unavailable": _("This lesson is not available in the selected language"),
+    "source_missing": _("Write the source-language text first"),
+    "source_locale_locked": _("The source language cannot change after publication"),
+    "not_editable": _("This revision can no longer be edited. Create a new version"),
+    "edit_conflict": _("Someone else changed this text. Reload and try again"),
+    "reviewer_is_author": _("You cannot approve your own text"),
+    "review_required": _("An independent review is required before publication"),
+    "comment_required": _("Please add a comment"),
+    "draft_exists": _("A draft version already exists"),
+    "prerequisite_cycle": _("This prerequisite would create a cycle"),
+    "image_invalid": _("The file is not a supported image (PNG, JPEG, WebP)"),
+    "image_too_large": _("The image is too large"),
+    "export_unavailable": _("This export is no longer available. Please request a new one"),
     "error": _("Something went wrong"),
 }
 
@@ -43,10 +66,18 @@ TITLES: dict[str, Any] = {
 class ProblemError(exceptions.APIException):
     """Raise from services/views to return a Problem Details response with a stable code."""
 
-    def __init__(self, code: str, status_code: int = status.HTTP_400_BAD_REQUEST, detail: str | None = None) -> None:
+    def __init__(
+        self,
+        code: str,
+        status_code: int = status.HTTP_400_BAD_REQUEST,
+        detail: str | None = None,
+        extensions: dict[str, Any] | None = None,
+    ) -> None:
         self.status_code = status_code
         super().__init__(detail=detail or str(TITLES.get(code, TITLES["error"])), code=code)
         self.problem_code = code
+        # RFC 9457 extension members: machine-readable, never user input echoed back.
+        self.extensions = extensions or {}
 
 
 def _code_for(exc: Exception, response_status: int) -> str:
@@ -95,6 +126,8 @@ def problem_details_exception_handler(exc: Exception, context: dict[str, Any]) -
     }
     if isinstance(exc, exceptions.ValidationError):
         body["errors"] = _field_errors(exc.detail)
+    if isinstance(exc, ProblemError):
+        body.update({k: v for k, v in exc.extensions.items() if k not in body})
     response.data = body
     response.content_type = PROBLEM_CONTENT_TYPE
     return response

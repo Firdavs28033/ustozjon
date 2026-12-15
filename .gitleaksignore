@@ -1,0 +1,5 @@
+# Reviewed false positives only (one exact finding per line; never a whole file or rule).
+# 2026-12-15: rule generic-api-key matched a plain-English list of test names in the Phase 2 report (reworded in
+# the next commit) and the explanatory comment that quoted it. Old commits stay in history, hence fingerprints.
+d8c87c818805907a4510765fc1e4bc1cab92cbea:docs/PHASE_2_REPORT.md:generic-api-key:45
+4188be2eec58dd7a6b4f991addb08a576e66523a:.gitleaksignore:generic-api-key:2

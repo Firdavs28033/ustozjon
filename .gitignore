@@ -41,3 +41,5 @@ uploads/
 # Compiled translations are built in CI/Docker
 *.mo
 staticfiles/
+backend/var/
+dump.rdb

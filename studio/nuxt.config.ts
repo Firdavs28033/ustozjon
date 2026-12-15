@@ -9,6 +9,13 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   typescript: { strict: true, typeCheck: false },
+  // Workspace packages are shipped as TypeScript source.
+  build: { transpile: ['@ustozjon/content-renderer'] },
+  // Components are referenced by file name (e.g. <NodeForm>, not <CmsNodeForm>) even inside sub-folders.
+  components: [{ path: '~/components', pathPrefix: false }],
+  // CSP settings (server-only; override with NUXT_CSP_CONNECT_SRC, NUXT_CSP_UPGRADE_INSECURE_REQUESTS,
+  // NUXT_CSP_REPORT_URI). The policy itself is built in packages/web-security (docs/security/CSP.md).
+  runtimeConfig: { csp: { connectSrc: '', upgradeInsecureRequests: false, reportUri: '' } },
   // Dev/preview: Nitro proxies /api/** to Django so cookies stay same-site. No secrets reach the browser.
   routeRules: {
     '/api/**': { proxy: { to: `${process.env.NUXT_API_ORIGIN ?? 'http://localhost:8000'}/api/**` } },
@@ -41,6 +48,7 @@ export default defineNuxtConfig({
           'X-Frame-Options': 'DENY',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+          'Cross-Origin-Opener-Policy': 'same-origin',
         },
       },
     },

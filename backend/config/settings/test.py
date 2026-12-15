@@ -5,6 +5,8 @@ import os
 os.environ.setdefault("DJANGO_SECRET_KEY", "test-only-insecure-key-not-for-production")
 os.environ.setdefault("FIELD_ENCRYPTION_KEY", "3q0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")  # test-only key
 os.environ.setdefault("AUDIT_HASH_SALT", "test-only-salt")
+os.environ.setdefault("MEDIA_PRIVATE_ROOT", __import__("tempfile").mkdtemp(prefix="ustozjon-test-media-"))
+os.environ.setdefault("DATA_EXPORT_KEYS", "t1:test-only-data-export-secret-not-for-production")
 
 from .base import *  # noqa: E402, F403
 from .base import REST_FRAMEWORK  # noqa: E402

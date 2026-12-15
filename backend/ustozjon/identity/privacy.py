@@ -18,6 +18,7 @@ from django.utils import timezone
 from ustozjon.core import services as core
 from ustozjon.core.errors import ProblemError
 
+from . import export_crypto
 from .models import (
     AuthChallenge,
     AuthIdentity,
@@ -139,8 +140,8 @@ def build_export_payload(data_request: DataRequest) -> dict[str, Any]:
         "preferred_locale": user.preferred_locale,
         "created_at": user.created_at.isoformat(),
         "sessions": _sessions(user),
-        # Masked like in the cabinet: the export is not yet encrypted at rest (F-05), so it carries no full
-        # e-mail address or Telegram id beyond what the profile itself already holds.
+        # Masked like in the cabinet (data minimisation): the export carries no full e-mail address or Telegram id
+        # beyond what the profile itself already holds. The export itself is encrypted at rest (F-05).
         "login_methods": [
             {
                 "provider": m["provider"],
@@ -170,6 +171,36 @@ def build_export_payload(data_request: DataRequest) -> dict[str, Any]:
     return payload
 
 
+def _export_aad(data_request: DataRequest) -> bytes:
+    return export_crypto.associated_data(data_request.public_id, data_request.requested_by.user.public_id)
+
+
+def read_export(data_request: DataRequest) -> dict[str, Any]:
+    """Decrypt a READY, unexpired export for its requester. Raises ProblemError when it is gone or unreadable.
+
+    Authorization (requester only) is the caller's job; the associated data additionally binds the ciphertext to
+    this request and this parent, so a copied or swapped ciphertext never decrypts.
+    """
+    if (
+        data_request.kind != DataRequest.Kind.EXPORT
+        or data_request.status != DataRequest.Status.READY
+        or data_request.export_ciphertext is None
+        or (data_request.expires_at is not None and data_request.expires_at <= timezone.now())
+    ):
+        raise ProblemError("export_unavailable", status_code=410)
+    try:
+        return export_crypto.decrypt_payload(
+            data_request.export_key_id, data_request.export_ciphertext, aad=_export_aad(data_request)
+        )
+    except export_crypto.ExportCryptoError as exc:
+        core.audit("identity.data_export.unreadable", obj=data_request, diff={"reason": type(exc).__name__})
+        raise ProblemError("export_unavailable", status_code=410) from None
+
+
+def _clear_export_fields() -> dict[str, Any]:
+    return {"export_ciphertext": None, "export_key_id": ""}
+
+
 def complete_export(data_request_id: int) -> None:
     with transaction.atomic():
         data_request = (
@@ -180,11 +211,22 @@ def complete_export(data_request_id: int) -> None:
         )
         if data_request is None:
             return  # already processed (idempotent)
-        data_request.export_json = build_export_payload(data_request)
+        data_request.export_key_id, data_request.export_ciphertext = export_crypto.encrypt_payload(
+            build_export_payload(data_request), aad=_export_aad(data_request)
+        )
         data_request.status = DataRequest.Status.READY
         data_request.completed_at = timezone.now()
         data_request.expires_at = timezone.now() + timedelta(days=settings.DATA_EXPORT_TTL_DAYS)
-        data_request.save(update_fields=["export_json", "status", "completed_at", "expires_at", "updated_at"])
+        data_request.save(
+            update_fields=[
+                "export_ciphertext",
+                "export_key_id",
+                "status",
+                "completed_at",
+                "expires_at",
+                "updated_at",
+            ]
+        )
         core.publish(
             "identity.data_export_ready",
             {"parent_user_id": data_request.requested_by.user_id, "request_public_id": str(data_request.public_id)},
@@ -253,6 +295,12 @@ def cancel_deletion(request: Any, parent: ParentProfile, data_request: DataReque
     return data_request
 
 
+def _wipe_ready_exports(qs: Any) -> None:
+    qs.filter(kind=DataRequest.Kind.EXPORT, status=DataRequest.Status.READY).update(
+        status=DataRequest.Status.EXPIRED, **_clear_export_fields()
+    )
+
+
 def _erase_user(user: User) -> None:
     """Anonymize a user and its profiles by walking pii_fields; remove credentials and sessions."""
     tag = uuid.uuid4().hex[:12]
@@ -270,6 +318,13 @@ def _erase_user(user: User) -> None:
     AuthChallenge.objects.filter(initiated_by=user).delete()
     if hasattr(user, "student_profile"):
         profile = user.student_profile
+        # Ready exports that contain this child (its own export or any guardian's account export) are wiped before
+        # the links are revoked, so no readable copy outlives the erasure.
+        guardian_ids = ParentChildLink.objects.filter(student=profile).values_list("parent_id", flat=True)
+        _wipe_ready_exports(
+            DataRequest.objects.filter(student=profile)
+            | DataRequest.objects.filter(requested_by_id__in=list(guardian_ids), subject=DataRequest.Subject.ACCOUNT)
+        )
         for field in StudentProfile.pii_fields:
             setattr(profile, field, "")
         profile.display_name = f"deleted-{tag}"
@@ -284,6 +339,7 @@ def _erase_user(user: User) -> None:
         ParentChildLink.objects.filter(student=profile).update(status=ParentChildLink.Status.REVOKED)
     if hasattr(user, "parent_profile"):
         profile_p = user.parent_profile
+        _wipe_ready_exports(DataRequest.objects.filter(requested_by=profile_p))
         for field in ParentProfile.pii_fields:
             setattr(profile_p, field, "")
         profile_p.save()
@@ -311,8 +367,9 @@ def execute_deletion(data_request_id: int) -> bool:
             _erase_user(parent.user)
         data_request.status = DataRequest.Status.COMPLETED
         data_request.completed_at = timezone.now()
-        data_request.export_json = None
-        data_request.save(update_fields=["status", "completed_at", "export_json", "updated_at"])
+        data_request.export_ciphertext = None
+        data_request.export_key_id = ""
+        data_request.save(update_fields=["status", "completed_at", "export_ciphertext", "export_key_id", "updated_at"])
     return True
 
 
@@ -327,7 +384,7 @@ def process_due() -> dict[str, int]:
     erased = sum(1 for pk in due if execute_deletion(pk))
     expired = DataRequest.objects.filter(
         kind=DataRequest.Kind.EXPORT, status=DataRequest.Status.READY, expires_at__lte=now
-    ).update(status=DataRequest.Status.EXPIRED, export_json=None)
+    ).update(status=DataRequest.Status.EXPIRED, **_clear_export_fields())
     return {"erased": erased, "exports_expired": expired}
 
 

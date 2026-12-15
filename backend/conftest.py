@@ -134,3 +134,68 @@ def login_staff(client: APIClient, user: User, *, with_mfa: bool = True) -> None
         assert r.status_code == 200, r.content
         r = client.post("/api/v1/staff/mfa/totp/verify/", {"code": totp_now(user)}, format="json")
         assert r.status_code == 200, r.content
+
+
+# ---------------------------------------------------------------- CMS fixtures (synthetic content)
+
+
+def doc(*paragraphs: str) -> dict[str, Any]:
+    """Minimal lesson body document with one paragraph per argument."""
+    return {
+        "type": "doc",
+        "content": [{"type": "paragraph", "content": [{"type": "text", "text": p}]} for p in paragraphs],
+    }
+
+
+def png_bytes(width: int = 8, height: int = 8) -> bytes:
+    import io
+
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGB", (width, height), (91, 54, 201)).save(out, format="PNG")
+    return out.getvalue()
+
+
+@pytest.fixture
+def cms_content(make_staff: Callable[..., User]) -> dict[str, Any]:
+    """A published Subject → Course → Module → Topic chain with one lesson live in Uzbek (uz) only, plus a draft
+    Russian translation, a planned VIDEO placeholder and an image used by the live revision."""
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from ustozjon.cms import media
+    from ustozjon.cms import services as cms
+
+    head = make_staff(RoleCode.HEAD_TEACHER)
+    editor = make_staff(RoleCode.CONTENT_EDITOR)
+    image = media.upload_image(head, SimpleUploadedFile("a.png", png_bytes(), content_type="image/png"))
+    subject = cms.create_node(head, "subject", parent=None, translations={"uz": {"title": "Matematika"}}, code="math")
+    course = cms.create_node(
+        head, "course", parent=subject, translations={"uz": {"title": "Kurs"}, "ru": {"title": "Курс"}}
+    )
+    module = cms.create_node(head, "module", parent=course, translations={"uz": {"title": "Modul"}})
+    topic = cms.create_node(head, "topic", parent=module, translations={"uz": {"title": "Kasrlar"}})
+    for node in (subject, course, module, topic):
+        cms.node_action(head, node, "publish")
+    body = doc("Kasr — butunning bir qismi.")
+    body["content"].append({"type": "image", "attrs": {"asset": str(image.public_id), "alt": "kasr"}})
+    lesson = cms.create_lesson(head, topic, lesson_type="TEXT", source_locale="uz", title="Kasrlar", body=body)
+    uz = lesson.translations.get(locale="uz")
+    cms.translation_action(head, uz, "submit")
+    cms.translation_action(editor, uz, "approve")
+    cms.translation_action(head, uz, "publish")
+    ru = cms.add_translation(head, lesson, locale="ru", title="Дроби", body=doc("Дробь — часть целого."))
+    video = cms.create_lesson(head, topic, lesson_type="VIDEO", source_locale="uz", title="Video dars", body=None)
+    return {
+        "head": head,
+        "editor": editor,
+        "subject": subject,
+        "course": course,
+        "module": module,
+        "topic": topic,
+        "lesson": lesson,
+        "uz": uz,
+        "ru": ru,
+        "video": video,
+        "image": image,
+    }

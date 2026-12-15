@@ -1,0 +1,27 @@
+{
+  "name": "@ustozjon/content-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./content.css": "./src/content.css"
+  },
+  "scripts": {
+    "lint": "echo 'content-renderer: no lint rules beyond typecheck'",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "katex": "^0.19.1"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12",
+    "vue": "^3.5.47"
+  }
+}

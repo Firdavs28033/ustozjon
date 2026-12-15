@@ -2,7 +2,24 @@
 
 All notable changes to this project are documented here. Format based on Keep a Changelog.
 
-## [Unreleased] — Phase 1, part 3: authentication revision (same PR #2, ADR-0012)
+## [Unreleased] — Phase 2: Ustozjon Studio and Course CMS (PR #3)
+### Security
+- Nonce-based Content-Security-Policy for both Nuxt apps (F-03 closed, `docs/security/CSP.md`).
+- Data exports encrypted at rest with AES-256-GCM and an external key ring `DATA_EXPORT_KEYS` (F-05 closed).
+### Added
+- `cms` module: Subject → Course → Module → Topic → Lesson, topic prerequisites, lesson type registry, lesson
+  versions, per-locale translations with Draft → In review → Approved → Published → Archived, rollback, OUTDATED
+  detection, append-only workflow journal, private image media (re-encoded).
+- Studio teacher UI: structure tree with ordering and drag and drop, rich-text editor (formulas, images, callouts),
+  side-by-side translation, previews, review queue, version history and diff.
+- Student pages: course list, course outline, lesson reader in the selected language.
+- Shared packages `@ustozjon/web-security` (CSP) and `@ustozjon/content-renderer` (whitelist renderer, lazy KaTeX).
+- Playwright: 15-step CMS journey (uz + ru) with axe and CSP checks; i18n test for missing keys.
+- OD-29 evaluation (`docs/research/OBJECT_STORAGE_EVALUATION.md`).
+### Changed
+- compose: named `media` volume; `DATA_EXPORT_KEYS` and `MEDIA_PRIVATE_ROOT` settings.
+
+## Phase 1, part 3: authentication revision (same PR #2, ADR-0012)
 ### Decided
 - OD-04 revised and approved: passwordless parent sign-in (Telegram one-click, Telegram code, e-mail code); SMS
   sign-up behind the disabled `auth_sms` flag; Google reserved.

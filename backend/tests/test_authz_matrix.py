@@ -18,7 +18,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from conftest import login_child, login_parent, login_staff
-from ustozjon.identity import crypto
+from ustozjon.identity import crypto, privacy
 from ustozjon.identity.models import (
     AuthIdentity,
     ConsentRecord,
@@ -111,6 +111,62 @@ MATRIX: dict[tuple[str, str], tuple[str, set[str]]] = {
     ("auth-staff-accept-invite", "post"): ("/api/v1/auth/staff/accept-invite/", ALL),
 }
 
+# ---- Phase 2: Studio / CMS (permission codes in identity/rbac.py) and student content API
+CMS_READERS = {"super_admin", "head_teacher", "teacher", "content_editor"}
+CMS_EDITORS = {"head_teacher", "teacher", "content_editor"}
+CMS_REVIEWERS = {"head_teacher", "content_editor"}
+CMS_PUBLISHERS = {"head_teacher"}
+STUDENTS = {STUDENT_SELF, STUDENT_OTHER}
+MATRIX.update(
+    {
+        ("studio-cms-tree", "get"): ("/api/v1/studio/cms/tree/", CMS_READERS),
+        ("studio-cms-lesson-types", "get"): ("/api/v1/studio/cms/lesson-types/", CMS_READERS),
+        ("studio-cms-review-queue", "get"): ("/api/v1/studio/cms/review-queue/", CMS_READERS),
+        ("studio-cms-topic-prerequisites", "post"): (
+            "/api/v1/studio/cms/topics/{topic}/prerequisites/",
+            CMS_PUBLISHERS,
+        ),
+        ("studio-cms-topic-prerequisite", "delete"): (
+            "/api/v1/studio/cms/topics/{topic2}/prerequisites/{topic}/",
+            CMS_PUBLISHERS,
+        ),
+        ("studio-cms-lessons", "get"): ("/api/v1/studio/cms/lessons/?topic={topic}", CMS_READERS),
+        ("studio-cms-lessons", "post"): ("/api/v1/studio/cms/lessons/", CMS_EDITORS),
+        ("studio-cms-lessons-reorder", "post"): ("/api/v1/studio/cms/lessons/reorder/", CMS_EDITORS),
+        ("studio-cms-lesson", "get"): ("/api/v1/studio/cms/lessons/{lesson}/", CMS_READERS),
+        ("studio-cms-lesson", "patch"): ("/api/v1/studio/cms/lessons/{lesson}/", CMS_EDITORS),
+        ("studio-cms-lesson-history", "get"): ("/api/v1/studio/cms/lessons/{lesson}/history/", CMS_READERS),
+        ("studio-cms-lesson-translations", "post"): ("/api/v1/studio/cms/lessons/{lesson}/translations/", CMS_EDITORS),
+        ("studio-cms-lesson-action", "post"): ("/api/v1/studio/cms/lessons/{lesson}/new-version/", CMS_EDITORS),
+        ("studio-cms-translation", "get"): ("/api/v1/studio/cms/translations/{translation}/", CMS_READERS),
+        ("studio-cms-translation", "patch"): ("/api/v1/studio/cms/translations/{translation}/", CMS_EDITORS),
+        ("studio-cms-translation-action", "post"): (
+            "/api/v1/studio/cms/translations/{translation}/submit/",
+            CMS_EDITORS,
+        ),
+        ("studio-cms-media", "post"): ("/api/v1/studio/cms/media/", CMS_EDITORS),
+        ("studio-cms-media-file", "get"): ("/api/v1/studio/cms/media/{image}/", CMS_READERS),
+        ("learn-courses", "get"): ("/api/v1/learn/courses/", STUDENTS),
+        ("learn-course", "get"): ("/api/v1/learn/courses/{course}/", STUDENTS),
+        ("learn-lesson", "get"): ("/api/v1/learn/lessons/{lesson}/", STUDENTS),
+        ("learn-media", "get"): ("/api/v1/learn/media/{image}/", STUDENTS),
+    }
+)
+for _kind in ("subject", "course", "module", "topic"):
+    MATRIX.update(
+        {
+            (f"studio-cms-{_kind}s", "get"): (f"/api/v1/studio/cms/{_kind}s/", CMS_READERS),
+            (f"studio-cms-{_kind}s", "post"): (f"/api/v1/studio/cms/{_kind}s/", CMS_PUBLISHERS),
+            (f"studio-cms-{_kind}s-reorder", "post"): (f"/api/v1/studio/cms/{_kind}s/reorder/", CMS_PUBLISHERS),
+            (f"studio-cms-{_kind}", "get"): (f"/api/v1/studio/cms/{_kind}s/{{{_kind}}}/", CMS_READERS),
+            (f"studio-cms-{_kind}", "patch"): (f"/api/v1/studio/cms/{_kind}s/{{{_kind}}}/", CMS_PUBLISHERS),
+            (f"studio-cms-{_kind}-action", "post"): (
+                f"/api/v1/studio/cms/{_kind}s/{{{_kind}}}/unpublish/",
+                CMS_PUBLISHERS,
+            ),
+        }
+    )
+
 # Endpoints that are not part of the API surface tested here.
 # The Telegram webhook is authenticated by Telegram's secret header, not by a user; covered in test_passwordless.py.
 EXCLUDED_URL_NAMES = {"schema", "auth-telegram-webhook"}
@@ -156,7 +212,7 @@ def test_every_view_method_has_a_matrix_entry() -> None:
 
 
 @pytest.fixture
-def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
+def world(make_parent, make_child, make_staff, consent_docs, cms_content) -> dict[str, Any]:
     parent_linked = make_parent()
     child = make_child(parent_linked)
     other_child = make_child(make_parent())
@@ -200,9 +256,8 @@ def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
         requested_by=parent_linked.parent_profile,
         kind=DataRequest.Kind.EXPORT,
         subject=DataRequest.Subject.ACCOUNT,
-        status=DataRequest.Status.READY,
-        export_json={"format": "test"},
     )
+    privacy.complete_export(export.pk)  # encrypted, READY
     deletion = DataRequest.objects.create(
         requested_by=parent_linked.parent_profile,
         kind=DataRequest.Kind.DELETE,
@@ -232,6 +287,12 @@ def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
         subject_encrypted=crypto.encrypt("1001"),
         verified_at=timezone.now(),
     )
+    from ustozjon.cms import services as cms
+
+    cms_topic2 = cms.create_node(
+        cms_content["head"], "topic", parent=cms_content["module"], translations={"uz": {"title": "Ikkinchi"}}
+    )
+    cms.add_prerequisite(cms_content["head"], cms_topic2, cms_content["topic"])
     return {
         "clients": clients,
         "vars": {
@@ -245,6 +306,9 @@ def world(make_parent, make_child, make_staff, consent_docs) -> dict[str, Any]:
             "invite": invite.public_id,
             "login_method": login_method.public_id,
             "challenge": uuid.uuid4(),
+            **{k: cms_content[k].public_id for k in ("subject", "course", "module", "topic", "lesson", "image")},
+            "translation": cms_content["ru"].public_id,
+            "topic2": cms_topic2.public_id,
         },
     }
 

@@ -396,7 +396,9 @@ class DataRequest(PublicIdModel):
     scheduled_for = models.DateTimeField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
     expires_at = models.DateTimeField(null=True, blank=True)
-    export_json = models.JSONField(null=True, blank=True)
+    # Ready export, encrypted with AES-256-GCM (export_crypto). Never stored in plaintext; cleared on expiry/erasure.
+    export_ciphertext = models.BinaryField(null=True, blank=True, editable=False)
+    export_key_id = models.CharField(max_length=32, blank=True)
 
     class Meta:
         db_table = "data_request"

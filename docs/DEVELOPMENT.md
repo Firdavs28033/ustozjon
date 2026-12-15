@@ -65,6 +65,22 @@ A signed-in `SUPER_ADMIN` (after MFA) invites other staff at http://localhost:30
 Sign in at http://localhost:3001, set up TOTP with an authenticator app, then Studio opens. Without MFA every
 Studio API call returns `403 mfa_required`.
 
+## Course content in Studio (Phase 2)
+A `HEAD_TEACHER` (or `SUPER_ADMIN`-invited `TEACHER` / `CONTENT_EDITOR`) signs in at http://localhost:3001 and opens
+**Kontent**:
+1. Add a subject (Fan), then a course, module and topic inside it (Fan → Kurs → Modul → Mavzu → Dars). Titles can
+   be entered in one or both languages. Publish each level with **Nashr etish**.
+2. Add a lesson to a topic. Only implemented types (TEXT) can be published; other types are kept as placeholders and
+   never shown to students.
+3. Write the lesson (formulas with the **Formula** button, images with **Rasm**), save, add the other language next
+   to the source text, preview both languages, then **Ko‘rib chiqishga yuborish**.
+4. A *different* staff member with review permission approves (reviewer ≠ author); a head teacher publishes.
+5. Students see the lesson at http://localhost:3000/student in the selected language.
+
+Lesson images are stored privately under `MEDIA_PRIVATE_ROOT` (compose: named volume `media`). Data exports are
+encrypted with `DATA_EXPORT_KEYS` (`kid:secret[,…]`, first key encrypts; dev placeholder in `compose.yaml`, production
+needs real secrets of ≥ 32 characters, see SECURITY.md §9).
+
 ## Tests and checks
 ```bash
 # Backend (needs PostgreSQL; set POSTGRES_* env vars if not using the defaults)
@@ -85,6 +101,8 @@ export E2E_TELEGRAM_WEBHOOK_SECRET=$TELEGRAM_WEBHOOK_SECRET
 THROTTLE_OTP_REQUEST_IP=1000/hour THROTTLE_AUTH_START_IP=1000/hour docker compose up -d --build --wait
 pnpm --filter @ustozjon/frontend exec playwright install chromium
 pnpm --filter @ustozjon/frontend e2e
+# The Phase 2 CMS journey creates synthetic staff with `create_staff_user` through E2E_MANAGE
+# (default: `docker compose exec -T backend python manage.py`) and checks CSP and axe (WCAG 2.1 AA) on its pages.
 ```
 CI (`.github/workflows/ci.yml`) runs all of the above plus gitleaks, Semgrep and dependency audits on every pull
 request.
