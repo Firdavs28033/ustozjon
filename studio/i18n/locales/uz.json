@@ -3,10 +3,15 @@
     "appName": "Ustozjon Studio",
     "logout": "Chiqish",
     "independent": "Faqat xodimlar uchun. Barcha harakatlar audit jurnaliga yoziladi.",
-    "back": "Orqaga"
+    "back": "Orqaga",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "loading": "Yuklanmoqda…"
   },
   "lang": {
-    "label": "Til"
+    "label": "Til",
+    "uz": "O‘zbekcha",
+    "ru": "Русский"
   },
   "login": {
     "title": "Xodimlar kirishi",
@@ -25,9 +30,22 @@
   },
   "home": {
     "title": "Studio",
-    "welcome": "Xush kelibsiz! Kontent boshqaruvi 2-bosqichda qo‘shiladi.",
+    "welcome": "Kurslar, mavzular va darslarni shu yerda boshqarasiz.",
     "roles": "Rollar: {roles}",
-    "staffInvites": "Xodimlarni taklif qilish"
+    "staffInvites": "Xodimlarni taklif qilish",
+    "statsLabel": "Qisqacha statistika",
+    "stats": {
+      "courses": "Kurslar",
+      "topics": "Mavzular",
+      "lessons": "Darslar",
+      "live": "Nashr etilgan darslar"
+    },
+    "quick": "Tezkor havolalar",
+    "openContent": "Kontent tuzilmasini ochish",
+    "openReview": "Ko‘rib chiqish navbati",
+    "laterFeatures": "Testlar, interaktiv mashqlar, video va jonli darslar keyingi bosqichlarda qo‘shiladi.",
+    "tasks": "Ko‘rib chiqish kutilmoqda",
+    "noTasks": "Hozircha ko‘rib chiqiladigan dars yo‘q."
   },
   "errors": {
     "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
@@ -56,7 +74,30 @@
     "reauth_required": "Xavfsizlik uchun qaytadan kiring (so‘nggi 10 daqiqa ichida).",
     "auth_invalid": "Kod noto‘g‘ri, muddati o‘tgan yoki bu so‘rov boshqa qurilmada boshlangan. Qaytadan urinib ko‘ring.",
     "link_failed": "Bu kirish usulini qo‘shib bo‘lmadi. U boshqa akkauntga bog‘langan bo‘lishi mumkin.",
-    "last_login_method": "Oxirgi kirish usulini o‘chirib bo‘lmaydi. Avval boshqa usul qo‘shing."
+    "last_login_method": "Oxirgi kirish usulini o‘chirib bo‘lmaydi. Avval boshqa usul qo‘shing.",
+    "title_required": "Sarlavha kiriting.",
+    "body_required": "Dars matni bo‘sh.",
+    "invalid_document": "Dars matnida ruxsat etilmagan element bor.",
+    "invalid_transition": "Bu holatda bu amalni bajarib bo‘lmaydi.",
+    "archived": "Element arxivda.",
+    "parent_archived": "Yuqori bo‘lim arxivda.",
+    "code_taken": "Bu kod band.",
+    "lesson_type_unavailable": "Bu dars turi hali mavjud emas.",
+    "translation_exists": "Bu tildagi tarjima allaqachon bor.",
+    "translation_outdated": "Asosiy matn o‘zgargan: avval tarjimani yangilang.",
+    "translation_unavailable": "Dars bu tilda hali mavjud emas.",
+    "source_missing": "Asosiy til matni topilmadi.",
+    "source_locale_locked": "Asosiy tilni o‘zgartirib bo‘lmaydi.",
+    "not_editable": "Bu versiyani tahrirlab bo‘lmaydi.",
+    "edit_conflict": "Boshqa xodim shu matnni o‘zgartirgan. Sahifani yangilang.",
+    "reviewer_is_author": "Muallif o‘z darsini tasdiqlay olmaydi.",
+    "review_required": "Avval ko‘rib chiqish va tasdiqlash kerak.",
+    "comment_required": "Izoh yozing.",
+    "draft_exists": "Ochiq qoralama allaqachon bor.",
+    "prerequisite_cycle": "Bu bog‘lanish aylana hosil qiladi.",
+    "image_invalid": "Rasm fayli yaroqsiz.",
+    "image_too_large": "Rasm juda katta.",
+    "export_unavailable": "Eksport mavjud emas yoki muddati o‘tgan."
   },
   "roles": {
     "SUPER_ADMIN": "Super administrator",
@@ -96,5 +137,244 @@
     "submit": "Parolni o‘rnatish",
     "done": "Akkaunt yaratildi. Endi kirishingiz mumkin.",
     "mismatch": "Parollar mos emas."
+  },
+  "nav": {
+    "label": "Studio bo‘limlari",
+    "menu": "Menyu",
+    "skip": "Asosiy qismga o‘tish",
+    "tagline": "Kontent studiyasi",
+    "home": "Bosh sahifa",
+    "content": "Kontent",
+    "review": "Ko‘rib chiqish",
+    "staffInvites": "Xodimlar"
+  },
+  "status": {
+    "DRAFT": "Qoralama",
+    "IN_REVIEW": "Ko‘rib chiqilmoqda",
+    "APPROVED": "Tasdiqlangan",
+    "PUBLISHED": "Nashr etilgan",
+    "ARCHIVED": "Arxivda",
+    "NONE": "Tarjima yo‘q",
+    "OUTDATED": "Manba o‘zgargan"
+  },
+  "kind": {
+    "subject": "Fan",
+    "course": "Kurs",
+    "module": "Modul",
+    "topic": "Mavzu",
+    "lesson": "Dars"
+  },
+  "lessonType": {
+    "TEXT": "Matnli dars",
+    "VIDEO": "Video dars",
+    "AUDIO": "Audio dars",
+    "DOCUMENT": "Hujjat",
+    "INTERACTIVE": "Interaktiv mashq",
+    "QUIZ": "Test",
+    "AI_SESSION": "AI mashg‘ulot",
+    "LIVE": "Jonli dars"
+  },
+  "callout": {
+    "info": "Ma’lumot",
+    "tip": "Maslahat",
+    "warning": "Diqqat"
+  },
+  "cms": {
+    "aiAssisted": "AI yordamida yozilgan — diqqat bilan tekshiring",
+    "actions": {
+      "archive": "Arxivlash",
+      "create": "Yaratish",
+      "edit": "Tahrirlash",
+      "publish": "Nashr etish",
+      "restore": "Qaytarish",
+      "save": "Saqlash",
+      "unpublish": "Nashrdan olish"
+    },
+    "content": {
+      "title": "Kontent",
+      "hierarchy": "Fan → Kurs → Modul → Mavzu → Dars"
+    },
+    "create": {
+      "subject": "Fan qo‘shish",
+      "course": "Kurs qo‘shish",
+      "module": "Modul qo‘shish",
+      "topic": "Mavzu qo‘shish",
+      "lesson": "Dars qo‘shish"
+    },
+    "empty": {
+      "title": "Hali fan yo‘q. Birinchi fanni qo‘shing.",
+      "course": "Bu fanda hali kurs yo‘q.",
+      "module": "Bu kursda hali modul yo‘q.",
+      "topic": "Bu modulda hali mavzu yo‘q.",
+      "lesson": "Bu mavzuda hali dars yo‘q.",
+      "subject": "Tuzilmani fan qo‘shishdan boshlang: masalan, Matematika.",
+      "askHeadTeacher": "Fanlar va kurslarni bosh o‘qituvchi yaratadi."
+    },
+    "form": {
+      "title": "Nomi",
+      "description": "Tavsif",
+      "oneLanguageHint": "Kamida bitta tilda nom kiriting. Ikkinchi tilni keyin qo‘shishingiz mumkin.",
+      "code": "Kod",
+      "codeHint": "Lotin harflari, raqamlar va chiziqcha, masalan math.",
+      "examSubject": "Imtihon fani",
+      "examRef": "Imtihon spetsifikatsiyasi havolasi",
+      "examRefHint": "Rasmiy hujjat tasdiqlangandan keyin to‘ldiring.",
+      "grade": "Sinf",
+      "lessonType": "Dars turi",
+      "placeholderOnly": "faqat joy egallovchi",
+      "laterPhase": "{phase}-bosqichda",
+      "sourceLanguage": "Asosiy til"
+    },
+    "prerequisites": {
+      "title": "Oldingi mavzular",
+      "hint": "Bu mavzudan oldin o‘rganilishi kerak bo‘lgan mavzular (shu kurs ichida).",
+      "add": "Qo‘shish",
+      "choose": "Mavzuni tanlang",
+      "remove": "Olib tashlash"
+    },
+    "tree": {
+      "moveUp": "Yuqoriga",
+      "moveDown": "Pastga",
+      "onlyIn": "faqat {lang}",
+      "untitled": "Nomsiz",
+      "expand": "Ochish",
+      "collapse": "Yopish"
+    },
+    "edit": {
+      "subject": "Fanni tahrirlash",
+      "course": "Kursni tahrirlash",
+      "module": "Modulni tahrirlash",
+      "topic": "Mavzuni tahrirlash"
+    }
+  },
+  "editor": {
+    "toolbar": "Matn formatlash",
+    "bold": "Qalin",
+    "italic": "Kursiv",
+    "underline": "Tagiga chizilgan",
+    "strike": "Ustiga chizilgan",
+    "h2": "Sarlavha",
+    "h3": "Kichik sarlavha",
+    "bulletList": "Belgili ro‘yxat",
+    "orderedList": "Raqamli ro‘yxat",
+    "blockquote": "Iqtibos",
+    "callout": "Maslahat bloki",
+    "hr": "Ajratuvchi chiziq",
+    "undo": "Bekor qilish",
+    "redo": "Qaytarish",
+    "short": {
+      "bold": "Q",
+      "italic": "K",
+      "underline": "T",
+      "strike": "S",
+      "h2": "H2",
+      "h3": "H3",
+      "bulletList": "•",
+      "orderedList": "1.",
+      "blockquote": "❝",
+      "callout": "!",
+      "hr": "―",
+      "undo": "↶",
+      "redo": "↷"
+    },
+    "formula": "Formula",
+    "image": "Rasm",
+    "latex": "LaTeX formula",
+    "latexPlaceholder": "masalan, \\frac{1}{2}",
+    "latexHint": "Formula ko‘rinishi pastda chiqadi. Havola va buyruqlar taqiqlangan.",
+    "insertInline": "Qatorga qo‘shish",
+    "insertBlock": "Alohida qatorga qo‘shish",
+    "imageFile": "Rasm fayli (PNG, JPEG, WebP, 5 MB gacha)",
+    "imageAlt": "Rasm tavsifi",
+    "imageAltHint": "Ko‘rmaydigan o‘quvchilar uchun rasmni qisqa tasvirlang.",
+    "upload": "Yuklash"
+  },
+  "lesson": {
+    "breadcrumbs": "Yo‘l",
+    "version": "Versiya {n}",
+    "sourceLanguage": "Asosiy til: {lang}",
+    "newVersion": "Yangi versiya",
+    "placeholderNote": "Bu dars turi hali ishlamaydi. Dars joy egallovchi sifatida saqlanadi va o‘quvchining o‘qishini to‘xtatmaydi.",
+    "archivedNote": "Dars arxivda. O‘quvchilar uni ko‘rmaydi.",
+    "liveVersion": "Nashrda: v{n}, {date}",
+    "notLive": "Nashr etilmagan",
+    "views": "Ko‘rinish",
+    "tab": {
+      "edit": "Tahrirlash",
+      "preview": "Oldindan ko‘rish",
+      "history": "Tarix"
+    },
+    "errorAt": "Xato joyi: {path}",
+    "languages": "Tillar",
+    "missing": "yo‘q",
+    "noTranslation": "Tarjima hali yo‘q: {lang}.",
+    "addTranslation": "Tarjima qo‘shish: {lang}",
+    "sourceText": "Asosiy matn",
+    "outdated": "Asosiy til matni o‘zgargan. Tarjimani yangilab, qayta saqlang.",
+    "reviewComment": "Ko‘rib chiquvchi izohi",
+    "titleLabel": "Sarlavha ({lang})",
+    "bodyLabel": "Dars matni ({lang})",
+    "meta": "Muallif: {author} · Oxirgi tahrir: {editor}",
+    "reviewedBy": "Ko‘rib chiqdi: {email}",
+    "unsaved": "Saqlanmagan o‘zgarishlar bor.",
+    "workflow": "Holatni o‘zgartirish",
+    "comment": "Izoh (o‘zgartirish so‘ralganda majburiy)",
+    "previewIn": "Ko‘rinish: {lang}",
+    "previewNote": "O‘quvchi darsni xuddi shunday ko‘radi.",
+    "hasLive": "Bu tilda nashr etilgan versiya bor; yangi o‘zgarishlar tasdiqlangandan keyingina almashtiriladi.",
+    "sourceTextIn": "Asosiy matn ({lang})",
+    "saved": "Saqlandi.",
+    "done": {
+      "submit": "Ko‘rib chiqishga yuborildi.",
+      "withdraw": "Qoralamaga qaytarildi.",
+      "approve": "Tasdiqlandi.",
+      "request_changes": "O‘zgartirish so‘raldi.",
+      "publish": "Nashr etildi. O‘quvchilar endi bu darsni ko‘radi.",
+      "unpublish": "Nashrdan olindi.",
+      "rollback": "Oldingi versiya qayta nashr etildi.",
+      "new_version": "Yangi versiya yaratildi."
+    }
+  },
+  "workflow": {
+    "submit": "Ko‘rib chiqishga yuborish",
+    "withdraw": "Qoralamaga qaytarish",
+    "approve": "Tasdiqlash",
+    "request_changes": "O‘zgartirish so‘rash",
+    "publish": "Nashr etish",
+    "unpublish": "Nashrdan olish",
+    "rollback": "Shu versiyani qaytarish"
+  },
+  "history": {
+    "version": "Versiya {n}",
+    "versionShort": "v{n}",
+    "restoredFrom": "v{n} dan tiklangan",
+    "restore": "Shu versiyadan tiklash",
+    "rollback": "Nashrni shu versiyaga qaytarish",
+    "compare": "Oldingi versiya bilan solishtirish",
+    "diffLabel": "v{from} → v{to} ({lang})",
+    "journal": "Harakatlar jurnali",
+    "action": {
+      "created": "Yaratildi",
+      "updated": "Yangilandi",
+      "edited": "Tahrirlandi",
+      "submit": "Ko‘rib chiqishga yuborildi",
+      "withdraw": "Qoralamaga qaytarildi",
+      "approve": "Tasdiqlandi",
+      "request_changes": "O‘zgartirish so‘raldi",
+      "publish": "Nashr etildi",
+      "unpublish": "Nashrdan olindi",
+      "rollback": "Oldingi versiya qaytarildi",
+      "superseded": "Yangi versiya bilan almashtirildi",
+      "new_version": "Yangi versiya yaratildi",
+      "restored": "Versiya tiklandi",
+      "archive": "Arxivlandi",
+      "restore": "Arxivdan qaytarildi"
+    }
+  },
+  "review": {
+    "title": "Ko‘rib chiqish navbati",
+    "hint": "Muallif o‘z darsini tasdiqlay olmaydi: tasdiqlash uchun boshqa xodim kerak.",
+    "empty": "Navbat bo‘sh.",
+    "author": "Muallif: {email}"
   }
 }

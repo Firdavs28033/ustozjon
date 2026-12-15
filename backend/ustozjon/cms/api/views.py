@@ -69,7 +69,10 @@ class StudioTreeView(APIView):
     @extend_schema(responses=OBJ)
     @require_flag("studio")
     def get(self, request: Request) -> Response:
-        return Response({"results": selectors.studio_tree()})
+        # Permission codes let the UI hide actions the user cannot take; the server re-checks every action.
+        user: Any = request.user
+        perms = sorted(code for code in user.permission_codes() if code.startswith("cms."))
+        return Response({"results": selectors.studio_tree(), "permissions": perms})
 
 
 class LessonTypeListView(APIView):

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+definePageMeta({ layout: 'studio' })
 interface Invite {
   id: string
   email: string

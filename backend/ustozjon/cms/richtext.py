@@ -41,6 +41,8 @@ BLOCK = frozenset(
     }
 )
 INLINE = frozenset({"text", "hardBreak", "mathInline"})
+# Blocks allowed inside list items, blockquotes and callouts (no nested callouts).
+NESTED = BLOCK - {"callout"}
 
 
 class DocumentError(ValueError):

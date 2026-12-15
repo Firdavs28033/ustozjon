@@ -4,6 +4,7 @@
    U+02BB (ʻ) and U+2018/U+2019 used in Uzbek Latin, and the cyrillic subset covers Russian (verified with fontTools). */
 @import '@fontsource/nunito/400.css';
 @import '@fontsource/nunito/700.css';
+@import '@ustozjon/content-renderer/content.css';
 
 @theme {
   --color-brand: var(--uz-color-brand);
@@ -36,3 +37,15 @@ body { font-size: 15px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+
+/* Rich-text editor surface (TipTap/ProseMirror). */
+.uz-editor { min-height: 18rem; padding: 1rem; outline: none; }
+.uz-editor:focus-visible { outline: 2px solid var(--uz-color-focus-ring); outline-offset: -2px; }
+.uz-editor p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--uz-color-text-placeholder); float: left; height: 0; pointer-events: none; }
+.uz-math-node { cursor: pointer; border-radius: 0.4rem; padding: 0 0.15rem; }
+.uz-math-node.is-selected { outline: 2px solid var(--uz-color-brand); }
+.ProseMirror-selectednode { outline: 2px solid var(--uz-color-brand); border-radius: 0.5rem; }
+
+/* Student-facing preview card: mirrors the colorful student lesson page so teachers see what students see. */
+.uz-student-card { background: #fff; border-radius: 1.5rem; padding: 1.25rem; box-shadow: 0 2px 12px rgb(91 54 201 / 0.08); border: 2px solid var(--uz-color-surface-violet); }
