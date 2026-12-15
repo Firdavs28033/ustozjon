@@ -42,7 +42,7 @@ pixel bomb, re-encode, EXIF/polyglot) — all covered by passing tests.
 | ruff, ruff format, mypy (105 files), import-linter (8 contracts), bandit, `makemigrations --check` | clean |
 | Web lint + typecheck (all packages) | clean |
 | Vitest | design-tokens 25, web-security 9, content-renderer 15, studio 6, frontend 6 — all passed |
-| Playwright (whole suite, 1 worker) | 19 passed (incl. CMS uz + ru, CSP, auth, parent/child journeys, encrypted export download) |
+| Playwright (whole suite, 1 worker) | 19 passed (incl. CMS uz + ru, CSP, sign-in and parent-child journeys, encrypted export download) |
 | gitleaks 8.28.0 (git range + working tree) | no leaks |
 | `pnpm audit --audit-level high` | passes; 6 **moderate** advisories in dev tooling (`glob`, `minimatch`, transitive) |
 | Semgrep | runs in CI only (registry blocked locally) |
