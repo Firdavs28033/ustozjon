@@ -302,7 +302,7 @@
     "emptyCourse": "Bu kursda hali darslar yo‘q.",
     "emptyTopic": "Bu mavzuda hali darslar yo‘q.",
     "notInLanguage": "Bu dars hali {lang} tilida yo‘q.",
-    "openIn": "{lang} tilida ochish",
+    "openIn": "Darsni {lang} tilida ochish",
     "readingIn": "Siz bu darsni {lang} tilida o‘qiyapsiz.",
     "lang": {
       "uz": "o‘zbek",

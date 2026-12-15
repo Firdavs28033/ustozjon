@@ -1,6 +1,7 @@
 import { createHmac, randomBytes } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type APIRequestContext, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import uz from '../../i18n/locales/uz.json' with { type: 'json' }
 import ru from '../../i18n/locales/ru.json' with { type: 'json' }
@@ -22,6 +23,15 @@ const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNoaGgAAAMEAYFL09IQAAAAAElFTkSuQmCC',
   'base64',
 )
+
+/** WCAG 2.1 AA automated check (axe-core): no serious or critical violations on the page as it is now. */
+async function expectAccessible(page: Page, label: string) {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  const blocking = violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)
+  expect(blocking, `axe violations on ${label}`).toEqual([])
+}
 
 function createStaff(email: string, role: 'HEAD_TEACHER' | 'CONTENT_EDITOR'): string {
   const password = randomBytes(18).toString('base64url')
@@ -49,9 +59,15 @@ function totp(secretBase32: string, now = Date.now()): string {
   return String(code).padStart(6, '0')
 }
 
+/** CSP violations reported in any Studio page (editor with KaTeX, TipTap, previews). */
+const studioViolations: string[] = []
+
 async function staffLogin(browser: Browser, prefix: string, m: typeof suz, email: string, password: string) {
   const context = await browser.newContext()
   const page = await context.newPage()
+  page.on('console', (msg) => {
+    if (/Content Security Policy/i.test(msg.text())) studioViolations.push(msg.text())
+  })
   await page.goto(`${STUDIO}${prefix}/`)
   await page.getByLabel(m.login.email).fill(email)
   await page.getByLabel(m.login.password).fill(password)
@@ -203,6 +219,8 @@ for (const [code, msg, m] of [['uz', uz, suz], ['ru', ru, sru]] as const) {
       await expect(node.locator(`[data-status="PUBLISHED"]`).first()).toBeVisible()
     }
 
+    await expectAccessible(hp, 'Studio content tree')
+
     // A planned VIDEO lesson (placeholder) and a draft lesson in the same topic: neither may block or leak.
     await topic.getByTestId('add-lesson').click()
     await hp.locator('#lesson-title').fill(`Video ${suffix}`)
@@ -239,6 +257,7 @@ for (const [code, msg, m] of [['uz', uz, suz], ['ru', ru, sru]] as const) {
     await writeBody(hp, m, 'Дробь обозначает часть целого.', '\\frac{1}{2}+\\frac{1}{4}=\\frac{3}{4}')
 
     // 8. Preview both languages with the student renderer (KaTeX rendered, no raw LaTeX).
+    await expectAccessible(hp, 'Studio lesson editor')
     await hp.getByTestId('tab-preview').click()
     const previews = hp.getByTestId('lesson-preview')
     await expect(previews).toHaveCount(2)
@@ -290,6 +309,7 @@ for (const [code, msg, m] of [['uz', uz, suz], ['ru', ru, sru]] as const) {
     for (const action of ['created', 'submit', 'approve', 'publish'] as const) {
       await expect(journal.getByText(m.history.action[action], { exact: true }).first()).toBeVisible()
     }
+    await expectAccessible(hp, 'Studio lesson history')
     await head.context.close()
 
     // 11-13. The student reads the published lesson in the selected language; drafts and the planned video
@@ -305,6 +325,7 @@ for (const [code, msg, m] of [['uz', uz, suz], ['ru', ru, sru]] as const) {
     await expect(sp.getByTestId('course-title')).toHaveText(names.course[code])
     const outline = sp.getByTestId('outline-lesson')
     await expect(outline).toHaveCount(1)
+    await expectAccessible(sp, 'student course outline')
     await expect(outline.first()).toHaveText(lesson[code])
     await outline.first().getByRole('link').click()
     await expect(sp.getByTestId('lesson-title')).toHaveText(lesson[code])
@@ -315,6 +336,7 @@ for (const [code, msg, m] of [['uz', uz, suz], ['ru', ru, sru]] as const) {
       await expect(img).toHaveAttribute('alt', 'Doira yarmi')
       await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
     }
+    await expectAccessible(sp, 'student lesson')
     // The other language is offered explicitly, never substituted.
     const other = code === 'uz' ? 'ru' : 'uz'
     await sp.getByRole('link', { name: msg.learn.openIn.replace('{lang}', msg.learn.lang[other]) }).click()
@@ -323,6 +345,7 @@ for (const [code, msg, m] of [['uz', uz, suz], ['ru', ru, sru]] as const) {
     const hidden = await sp.request.get(`/api/v1/learn/lessons/${draftLessonId}/`)
     expect(hidden.status()).toBe(404)
     expect(violations).toEqual([])
+    expect(studioViolations).toEqual([])
     await studentContext.close()
   })
 }

@@ -15,6 +15,6 @@
 .uz-callout-warning { background: #fff3d6; border-color: #e8c46b; }
 .uz-callout-label { font-weight: 700; font-size: 0.9rem; }
 .uz-figure { display: flex; flex-direction: column; gap: 0.35rem; }
-.uz-figure img { max-width: 100%; height: auto; border-radius: 0.75rem; }
+.uz-figure img { width: auto; max-width: 100%; height: auto; border-radius: 0.75rem; }
 .uz-figure figcaption { font-size: 0.9rem; color: var(--uz-color-ink-muted); }
 .uz-math-block { display: block; overflow-x: auto; padding: 0.25rem 0; text-align: center; }
