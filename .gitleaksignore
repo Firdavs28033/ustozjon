@@ -1,0 +1,4 @@
+# Reviewed false positives only (one exact finding per line; never a whole file or rule).
+# 2026-12-15: generic-api-key matched ordinary prose ("CSP, auth, parent/child journeys") in the Phase 2 report;
+# the line was reworded in the next commit, but the old commit stays in history.
+d8c87c818805907a4510765fc1e4bc1cab92cbea:docs/PHASE_2_REPORT.md:generic-api-key:45
